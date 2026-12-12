@@ -1,0 +1,9 @@
+{
+  "tabWidth": 4,
+  "overrides": [
+    {
+      "files": ["*.json", "*.yml", ".prettierrc"],
+      "options": { "tabWidth": 2 }
+    }
+  ]
+}
