@@ -1,9 +1,18 @@
 {
   "name": "dojo-lms-pw-e2e",
   "version": "1.0.0",
-  "main": "index.js",
   "scripts": {
-    "prepare": "husky"
+    "prepare": "husky",
+    "app:build": "npm --prefix ../dojo.lms.lite run build",
+    "test": "playwright test",
+    "test:fresh": "npm run app:build && npm test",
+    "test:ui": "playwright test --ui",
+    "test:report": "playwright show-report",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run lint && npm run format:check && npm run typecheck"
   },
   "repository": {
     "type": "git",
@@ -20,7 +29,8 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.66.0",
-    "@types/node": "^26.6.12",
+    "@types/node": "^22.20.8",
+    "dotenv": "^18.0.10",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-playwright": "^2.12.2",
@@ -43,7 +53,8 @@
       "prettier --write"
     ]
   },
-  "dependencies": {
-    "dotenv": "^18.0.10"
+  "private": true,
+  "engines": {
+    "node": ">=22.17.0"
   }
 }

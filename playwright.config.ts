@@ -8,6 +8,11 @@ import dotenv from "dotenv";
 import path from "path";
 dotenv.config({ path: path.resolve(import.meta.dirname, ".env") });
 
+const baseURL = process.env.BASE_URL;
+if (!baseURL) {
+    throw new Error("BASE_URL is not set. Copy .env.example to .env.");
+}
+
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
@@ -26,9 +31,9 @@ export default defineConfig({
     /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
     use: {
         /* Base URL to use in actions like `await page.goto('')`. */
-        baseURL: "http://127.0.0.1:3106",
+        baseURL,
 
-        /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
+        /* Keep a trace for every failed attempt. See https://playwright.dev/docs/trace-viewer */
         trace: "retain-on-failure",
     },
 
@@ -74,7 +79,7 @@ export default defineConfig({
     webServer: {
         command: "node scripts/e2e-server.mjs",
         cwd: "../dojo.lms.lite",
-        url: "http://127.0.0.1:3106/api/health",
+        url: `${baseURL}/api/health`,
         reuseExistingServer: false,
         timeout: 60_000,
     },

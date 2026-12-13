@@ -1,0 +1,2 @@
+# Use LF line endings on every machine, regardless of core.autocrlf
+* text=auto eol=lf
