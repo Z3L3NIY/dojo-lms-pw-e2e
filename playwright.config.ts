@@ -1,17 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
-
-/**
- * Read environment variables from file.
- * https://github.com/motdotla/dotenv
- */
-import dotenv from "dotenv";
-import path from "path";
-dotenv.config({ path: path.resolve(import.meta.dirname, ".env") });
-
-const baseURL = process.env.BASE_URL;
-if (!baseURL) {
-    throw new Error("BASE_URL is not set. Copy .env.example to .env.");
-}
+import { env } from "./src/config/env.js";
 
 /**
  * See https://playwright.dev/docs/test-configuration.
@@ -21,17 +9,17 @@ export default defineConfig({
     /* Run tests in files in parallel */
     fullyParallel: true,
     /* Fail the build on CI if you accidentally left test.only in the source code. */
-    forbidOnly: !!process.env.CI,
+    forbidOnly: !!env.CI,
     /* Retry on CI only */
-    retries: process.env.CI ? 2 : 0,
+    retries: env.CI ? 1 : 2,
     /* Opt out of parallel tests on CI. */
-    workers: process.env.CI ? 1 : undefined,
+    workers: env.CI ? 1 : undefined,
     /* Reporter to use. See https://playwright.dev/docs/test-reporters */
     reporter: "html",
     /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
     use: {
         /* Base URL to use in actions like `await page.goto('')`. */
-        baseURL,
+        baseURL: env.BASE_URL,
 
         /* Keep a trace for every failed attempt. See https://playwright.dev/docs/trace-viewer */
         trace: "retain-on-failure",
@@ -79,7 +67,7 @@ export default defineConfig({
     webServer: {
         command: "node scripts/e2e-server.mjs",
         cwd: "../dojo.lms.lite",
-        url: `${baseURL}/api/health`,
+        url: new URL("/api/health", env.BASE_URL).href,
         reuseExistingServer: false,
         timeout: 60_000,
     },

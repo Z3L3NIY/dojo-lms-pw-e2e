@@ -52,7 +52,7 @@ You need Node.js 22.17 or newer.
 | `npm run check`       | Check lint, formatting and types, the same as CI |
 | `npm run format`      | Format all files                                 |
 
-To run one file in one browser: `npm test -- tests/example.spec.ts --project=chromium`
+To run one file in one browser: `npm test -- tests/e2e/login/login.spec.ts --project=chromium`
 
 ## How the app is started
 
@@ -62,6 +62,6 @@ Playwright uses the app's last build, not its current source code. After you cha
 
 ## Troubleshooting
 
-- **`BASE_URL is not set`:** the `.env` file is missing or incomplete. Copy `.env.example` to `.env`.
+- **`Missing environment variables`:** the `.env` file is missing or incomplete. Copy `.env.example` to `.env`, or add the listed variables to your existing `.env`.
 - **`spawn ... ENOENT` when the tests start:** the app folder is missing. Check that `dojo.lms.lite` is next to this repository.
 - **`Cannot find module ... server.js`:** the app hasn't been built. Run `npm run app:build`.
