@@ -1,14 +1,31 @@
 import { env } from "../../../src/config/env.js";
 import { test, expect } from "../../../src/fixtures/fixtures.js";
 
-test("Sign-In page opens by link in header", async ({ page }) => {
-    //open main page
-    //click Sign In
-    //wait page to load
-    //check locators
-    await page.goto("/sign-in");
+test("Sign-In page opens by link in header", async ({
+    page,
+    headerComponent,
+    signInPage,
+    coursesPage,
+}) => {
+    await coursesPage.open();
+    await headerComponent.locators.signInLink.click();
 
-    await expect(page).toHaveTitle("Dojo LMS Lite");
+    await expect(page).toHaveURL("/sign-in");
+    await expect(signInPage.locators.heading).toBeVisible();
+    await expect(signInPage.locators.signInButton).toBeVisible();
+});
+
+test("Sign-In page opens by Sign Up page link", async ({
+    page,
+    signInPage,
+    signUpPage,
+}) => {
+    await signUpPage.open();
+    await signUpPage.locators.signInLink.click();
+
+    await expect(page).toHaveURL("/sign-in");
+    await expect(signInPage.locators.heading).toBeVisible();
+    await expect(signInPage.locators.signInButton).toBeVisible();
 });
 
 test("Admin can sign in", async ({ page, signInPage, headerComponent }) => {
@@ -41,8 +58,33 @@ test("Sign-In with empty fields is blocked", async ({
     await expect(headerComponent.locators.signInLink).toBeVisible();
 });
 
-//sign in with existing (pre-created) user
+test("Pre-registered user can sign in", async ({
+    page,
+    signInPage,
+    headerComponent,
+    userToSignUp,
+    registeredUser,
+    dashboardPage,
+}) => {
+    await signInPage.open();
+    await signInPage.signIn(userToSignUp);
 
-//The "Уже маєте обліковий запис? Увійти" link goes to /sign-in.
+    await expect(page).toHaveURL("/dashboard");
+    await expect(headerComponent.locators.username).toHaveText(
+        userToSignUp.name,
+    );
+    await expect(headerComponent.locators.signOutButton).toBeVisible();
+    await expect(headerComponent.locators.dashboardLink).toBeVisible();
+    await expect(headerComponent.locators.signInLink).toBeHidden();
+    await expect(headerComponent.locators.signUpLink).toBeHidden();
+    await expect(headerComponent.locators.manageCoursesLink).toBeHidden();
+    await expect(dashboardPage.locators.greeting).toContainText(
+        userToSignUp.name,
+    );
+});
 
-//The header Увійти goes to the right page
+// Registered email with wrong password
+// Unregistered email
+// Signed-in user opens /sign-in
+// Guest opens /dashboard
+// Email typed in uppercase

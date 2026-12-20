@@ -16,6 +16,6 @@ export class SignInPage extends BasePage {
     public async signIn({ email = "", password = "" }) {
         await this.locators.emailInput.fill(email);
         await this.locators.passwordInput.fill(password);
-        await this.locators.loginButton.click();
+        await this.locators.signInButton.click();
     }
 }

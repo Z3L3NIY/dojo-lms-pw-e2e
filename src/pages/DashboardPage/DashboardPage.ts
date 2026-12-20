@@ -10,4 +10,8 @@ export class DashboardPage extends BasePage {
     constructor(page: Page) {
         super(page);
     }
+
+    async open() {
+        await this.page.goto("/dashboard");
+    }
 }

@@ -8,6 +8,7 @@ import {
     UserController,
     type UserResponse,
 } from "../controllers/UserController.js";
+import { CoursesPage } from "../pages/CoursesPage/CoursesPage.js";
 
 const SESSION_COOKIE = "dojo_session";
 
@@ -17,6 +18,7 @@ type CustomFixtures = {
     signInPage: SignInPage;
     signUpPage: SignUpPage;
     dashboardPage: DashboardPage;
+    coursesPage: CoursesPage;
 
     headerComponent: HeaderComponent;
 
@@ -41,6 +43,11 @@ const test = base.extend<CustomFixtures>({
         const dashboardPage = new DashboardPage(page);
 
         await use(dashboardPage);
+    },
+    coursesPage: async ({ page }, use) => {
+        const coursesPage = new CoursesPage(page);
+
+        await use(coursesPage);
     },
 
     headerComponent: async ({ page }, use) => {

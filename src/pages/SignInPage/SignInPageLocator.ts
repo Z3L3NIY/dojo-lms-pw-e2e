@@ -12,7 +12,7 @@ export class SignInPageLocator extends BasePageLocator {
     readonly passwordInput: Locator = this.page.getByRole("textbox", {
         name: "Пароль",
     });
-    readonly loginButton: Locator = this.page.getByRole("button", {
+    readonly signInButton: Locator = this.page.getByRole("button", {
         name: "Увійти",
     });
     readonly signUpLink: Locator = this.page.getByRole("link", {
