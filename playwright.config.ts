@@ -10,10 +10,10 @@ export default defineConfig({
     fullyParallel: true,
     /* Fail the build on CI if you accidentally left test.only in the source code. */
     forbidOnly: !!env.CI,
-    /* Retry on CI only */
-    retries: env.CI ? 1 : 2,
-    /* Opt out of parallel tests on CI. */
-    workers: env.CI ? 1 : undefined,
+    /* Retry on CI only, so flaky tests are visible locally. */
+    retries: env.CI ? 1 : 0,
+    /* The app hashes at most 2 passwords at once and answers 429 to the rest. More workers make sign-up and sign-in fail. */
+    workers: 2,
     /* Reporter to use. See https://playwright.dev/docs/test-reporters */
     reporter: "html",
     /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
