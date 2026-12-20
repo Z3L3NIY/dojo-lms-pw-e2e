@@ -7,6 +7,11 @@ export interface CreateUserRequest {
     password: string;
 }
 
+export interface SignInRequest {
+    email: string;
+    password: string;
+}
+
 export interface UserResponse {
     user: {
         id: string;
@@ -25,6 +30,13 @@ export class UserController {
 
     async createUser(body: CreateUserRequest): Promise<APIResponse> {
         return this.request.post("/api/auth/sign-up", {
+            data: body,
+            headers: { Origin: new URL(env.BASE_URL).origin },
+        });
+    }
+
+    async signIn(body: SignInRequest): Promise<APIResponse> {
+        return this.request.post("/api/auth/sign-in", {
             data: body,
             headers: { Origin: new URL(env.BASE_URL).origin },
         });
