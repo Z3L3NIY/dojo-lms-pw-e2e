@@ -1,4 +1,3 @@
-// sign-up.data.ts
 import type { UserCredentials } from "../../../src/utils/create-user-credentials.js";
 
 type Field = "name" | "email" | "password";

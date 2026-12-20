@@ -15,6 +15,9 @@ export class SignInPageLocator extends BasePageLocator {
     readonly signInButton: Locator = this.page.getByRole("button", {
         name: "Увійти",
     });
+    readonly errorMessage: Locator = this.page
+        .getByRole("main")
+        .getByRole("alert");
     readonly signUpLink: Locator = this.page.getByRole("link", {
         name: "Створити обліковий запис",
     });

@@ -1,18 +1,24 @@
 import { test as base, expect, type Cookie } from "@playwright/test";
 import { SignInPage } from "../pages/SignInPage/SignInPage.js";
 import { SignUpPage } from "../pages/SignUpPage/SignUpPage.js";
-import { HeaderComponent } from "../components/HeaderComponent/HeaderComponent.js";
 import { DashboardPage } from "../pages/DashboardPage/DashboardPage.js";
-import { createUserCredentials } from "../utils/create-user-credentials.js";
+import { CoursesPage } from "../pages/CoursesPage/CoursesPage.js";
+import { HeaderComponent } from "../components/HeaderComponent/HeaderComponent.js";
 import {
     UserController,
     type UserResponse,
 } from "../controllers/UserController.js";
-import { CoursesPage } from "../pages/CoursesPage/CoursesPage.js";
+import {
+    createUserCredentials,
+    type UserCredentials,
+} from "../utils/create-user-credentials.js";
 
 const SESSION_COOKIE = "dojo_session";
 
-type RegisteredUser = UserResponse["user"] & { sessionCookie: Cookie };
+type RegisteredUser = UserResponse["user"] & {
+    password: string;
+    sessionCookie: Cookie;
+};
 
 type CustomFixtures = {
     signInPage: SignInPage;
@@ -22,7 +28,9 @@ type CustomFixtures = {
 
     headerComponent: HeaderComponent;
 
-    userToSignUp: { name: string; email: string; password: string };
+    userController: UserController;
+
+    unregisteredUser: UserCredentials;
 
     registeredUser: RegisteredUser;
     signedInUser: RegisteredUser;
@@ -56,19 +64,26 @@ const test = base.extend<CustomFixtures>({
         await use(headerComponent);
     },
 
-    userToSignUp: async ({}, use) => {
+    userController: async ({ request }, use) => {
+        const userController = new UserController(request);
+
+        await use(userController);
+    },
+
+    unregisteredUser: async ({}, use) => {
         await use(createUserCredentials());
     },
 
-    registeredUser: async ({ request, userToSignUp }, use) => {
-        const response = await new UserController(request).createUser(
-            userToSignUp,
-        );
+    registeredUser: async (
+        { request, userController, unregisteredUser },
+        use,
+    ) => {
+        const response = await userController.signUp(unregisteredUser);
         expect(response.status()).toBe(201);
 
         const { user }: UserResponse = await response.json();
-        expect(user.name).toBe(userToSignUp.name);
-        expect(user.email).toBe(userToSignUp.email);
+        expect(user.name).toBe(unregisteredUser.name);
+        expect(user.email).toBe(unregisteredUser.email);
 
         const { cookies } = await request.storageState();
         const sessionCookie = cookies.find(
@@ -78,13 +93,18 @@ const test = base.extend<CustomFixtures>({
             throw new Error(`Sign-up did not set the ${SESSION_COOKIE} cookie`);
         }
 
-        await use({ ...user, sessionCookie });
+        await use({
+            ...user,
+            password: unregisteredUser.password,
+            sessionCookie,
+        });
     },
 
     signedInUser: async ({ context, registeredUser }, use) => {
         await context.addCookies([registeredUser.sessionCookie]);
 
-        await use(registeredUser);
+        const signedInUser = registeredUser;
+        await use(signedInUser);
     },
 });
 

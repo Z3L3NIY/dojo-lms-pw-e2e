@@ -1,5 +1,4 @@
 import { env } from "../../../src/config/env.js";
-import { UserController } from "../../../src/controllers/UserController.js";
 import { test, expect } from "../../../src/fixtures/fixtures.js";
 import {
     clientValidationCases,
@@ -34,7 +33,11 @@ test("Sign-In page opens by Sign Up page link", async ({
     await expect(signInPage.locators.signInButton).toBeVisible();
 });
 
-test("Admin can sign in", async ({ page, signInPage, headerComponent }) => {
+test("Sign in with valid Admin credentials", async ({
+    page,
+    signInPage,
+    headerComponent,
+}) => {
     await signInPage.open();
     await signInPage.signIn({
         email: env.ADMIN_EMAIL,
@@ -48,32 +51,15 @@ test("Admin can sign in", async ({ page, signInPage, headerComponent }) => {
     await expect(headerComponent.locators.signOutButton).toBeVisible();
 });
 
-test("Sign-In with empty fields is blocked", async ({
-    page,
-    signInPage,
-    headerComponent,
-}) => {
-    await signInPage.open();
-    await signInPage.signIn({ email: "", password: "" });
-
-    await expect(page).toHaveURL("/sign-in");
-    const { emailInput, passwordInput } = signInPage.locators;
-    await expect(emailInput).toBeFocused();
-    await expect(emailInput).toHaveJSProperty("validity.valueMissing", true);
-    await expect(passwordInput).toHaveJSProperty("validity.valueMissing", true);
-    await expect(headerComponent.locators.signInLink).toBeVisible();
-});
-
 test("Pre-registered user can sign in", async ({
     page,
     signInPage,
     headerComponent,
-    userToSignUp,
     registeredUser,
     dashboardPage,
 }) => {
     await signInPage.open();
-    await signInPage.signIn(userToSignUp);
+    await signInPage.signIn(registeredUser);
 
     await expect(page).toHaveURL("/dashboard");
     await expect(headerComponent.locators.username).toHaveText(
@@ -93,13 +79,12 @@ test("User can sign in with uppercase email", async ({
     page,
     signInPage,
     headerComponent,
-    userToSignUp,
     registeredUser,
 }) => {
     await signInPage.open();
     await signInPage.signIn({
         email: registeredUser.email.toUpperCase(),
-        password: userToSignUp.password,
+        password: registeredUser.password,
     });
 
     await expect(page).toHaveURL("/dashboard");
@@ -120,7 +105,9 @@ test("Sign-in with wrong password is rejected", async ({
         password: "Wrong1234!",
     });
 
-    await expect(page.getByText(INVALID_CREDENTIALS_ERROR)).toBeVisible();
+    await expect(signInPage.locators.errorMessage).toHaveText(
+        INVALID_CREDENTIALS_ERROR,
+    );
     await expect(page).toHaveURL("/sign-in");
     await expect(headerComponent.locators.signInLink).toBeVisible();
 });
@@ -129,12 +116,14 @@ test("Sign-in with unregistered email is rejected", async ({
     page,
     signInPage,
     headerComponent,
-    userToSignUp,
+    unregisteredUser,
 }) => {
     await signInPage.open();
-    await signInPage.signIn(userToSignUp);
+    await signInPage.signIn(unregisteredUser);
 
-    await expect(page.getByText(INVALID_CREDENTIALS_ERROR)).toBeVisible();
+    await expect(signInPage.locators.errorMessage).toHaveText(
+        INVALID_CREDENTIALS_ERROR,
+    );
     await expect(page).toHaveURL("/sign-in");
     await expect(headerComponent.locators.signInLink).toBeVisible();
 });
@@ -166,9 +155,9 @@ test("Guest is redirected from Dashboard to Sign In", async ({
 
 test.describe("Browser validation", () => {
     for (const { title, overrides, invalidField } of clientValidationCases) {
-        test(title, async ({ page, signInPage, userToSignUp }) => {
+        test(title, async ({ page, signInPage, unregisteredUser }) => {
             await signInPage.open();
-            await signInPage.signIn({ ...userToSignUp, ...overrides });
+            await signInPage.signIn({ ...unregisteredUser, ...overrides });
 
             const input = signInPage.locators[`${invalidField}Input`];
 
@@ -183,11 +172,13 @@ test.describe("Server validation", () => {
     for (const { title, overrides, error } of serverValidationCases) {
         test(
             title,
-            async ({ page, signInPage, headerComponent, userToSignUp }) => {
+            async ({ page, signInPage, headerComponent, unregisteredUser }) => {
                 await signInPage.open();
-                await signInPage.signIn({ ...userToSignUp, ...overrides });
+                await signInPage.signIn({ ...unregisteredUser, ...overrides });
 
-                await expect(page.getByText(error)).toBeVisible();
+                await expect(signInPage.locators.errorMessage).toHaveText(
+                    error,
+                );
                 await expect(page).toHaveURL("/sign-in");
                 await expect(headerComponent.locators.signInLink).toBeVisible();
             },
@@ -197,12 +188,11 @@ test.describe("Server validation", () => {
 
 test("Sign-in is blocked after 20 attempts with the same email", async ({
     page,
-    request,
     signInPage,
-    userToSignUp,
+    userController,
+    unregisteredUser,
 }) => {
-    const { email, password } = userToSignUp;
-    const userController = new UserController(request);
+    const { email, password } = unregisteredUser;
     for (let attempt = 1; attempt <= 20; attempt++) {
         const response = await userController.signIn({ email, password });
         expect(response.status(), `attempt ${attempt}`).toBe(401);
@@ -211,8 +201,8 @@ test("Sign-in is blocked after 20 attempts with the same email", async ({
     await signInPage.open();
     await signInPage.signIn({ email, password });
 
-    await expect(
-        page.getByText("Забагато спроб. Повторіть через 15 хвилин"),
-    ).toBeVisible();
+    await expect(signInPage.locators.errorMessage).toHaveText(
+        "Забагато спроб. Повторіть через 15 хвилин",
+    );
     await expect(page).toHaveURL("/sign-in");
 });

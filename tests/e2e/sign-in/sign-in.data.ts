@@ -2,7 +2,6 @@ import type { UserCredentials } from "../../../src/utils/create-user-credentials
 
 type SignInCredentials = Pick<UserCredentials, "email" | "password">;
 
-// Shown for both a wrong password and an unknown email, so the form does not reveal which emails are registered
 export const INVALID_CREDENTIALS_ERROR = "Неправильний email або пароль";
 
 export const clientValidationCases: {

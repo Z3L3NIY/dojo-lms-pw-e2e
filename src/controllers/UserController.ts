@@ -1,7 +1,7 @@
 import type { APIRequestContext, APIResponse } from "@playwright/test";
 import { env } from "../config/env.js";
 
-export interface CreateUserRequest {
+export interface SignUpRequest {
     name: string;
     email: string;
     password: string;
@@ -28,7 +28,7 @@ export class UserController {
         this.request = request;
     }
 
-    async createUser(body: CreateUserRequest): Promise<APIResponse> {
+    async signUp(body: SignUpRequest): Promise<APIResponse> {
         return this.request.post("/api/auth/sign-up", {
             data: body,
             headers: { Origin: new URL(env.BASE_URL).origin },
