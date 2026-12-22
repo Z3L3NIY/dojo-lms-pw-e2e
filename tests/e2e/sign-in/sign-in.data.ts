@@ -1,4 +1,4 @@
-import type { UserCredentials } from "../../../src/utils/create-user-credentials.js";
+import type { UserCredentials } from "../../../utils/create-user-credentials.js";
 
 type SignInCredentials = Pick<UserCredentials, "email" | "password">;
 
