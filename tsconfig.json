@@ -1,11 +1,9 @@
 {
   "compilerOptions": {
-    "skipDefaultLibCheck": true,
     "target": "ES2022",
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
     "types": ["node"],
-    "esModuleInterop": true,
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": false,

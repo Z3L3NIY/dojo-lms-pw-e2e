@@ -1,6 +1,6 @@
-import { HeaderComponent } from "../../../app/components/HeaderComponent/HeaderComponent.js";
+import { HeaderComponent } from "../../../app/ui/components/HeaderComponent/HeaderComponent.js";
 import { test, expect } from "../../fixtures/fixtures.js";
-import { DashboardPage } from "../../../app/pages/DashboardPage/DashboardPage.js";
+import { DashboardPage } from "../../../app/ui/pages/DashboardPage/DashboardPage.js";
 
 test("Session survives reload", async ({
     page,
