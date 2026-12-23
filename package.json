@@ -4,6 +4,7 @@
   "scripts": {
     "prepare": "husky",
     "app:build": "npm --prefix ../dojo.lms.lite run build",
+    "app:serve": "cd ../dojo.lms.lite && node scripts/e2e-server.mjs",
     "test": "playwright test",
     "test:fresh": "npm run app:build && npm test",
     "test:ui": "playwright test --ui",

@@ -56,6 +56,7 @@ Some of the tests are AI-generated. You can run them like any other test, but yo
 | `npm run test:ui`     | Open Playwright's UI mode                        |
 | `npm run test:report` | Open the last HTML report                        |
 | `npm run app:build`   | Rebuild the app without running tests            |
+| `npm run app:serve`   | Start the app at port 3106 without running tests |
 | `npm run check`       | Check lint, formatting and types, the same as CI |
 | `npm run format`      | Format all files                                 |
 
