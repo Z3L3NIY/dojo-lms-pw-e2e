@@ -9,10 +9,7 @@ Fixtures give each test what it needs and clean up after it. They replace `befor
 `new XPage(page)` in tests. If you're unsure about an API (scope, `option`, `mergeTests`, teardown order), check
 https://playwright.dev/docs/test-fixtures; don't guess.
 
-`references/fixtures-example.md` holds the complete code of every file below except `api.ts` (which is in the
-`api-controller-creator` skill, `references/ExampleController.md`), checked against the running app. Until
-the "Current state" checklist in `AGENTS.md` is done, `tests/fixtures/` may still be one old `fixtures.ts`: follow the
-example, not the old code. If a file you need isn't migrated yet, say so before you build on it.
+`references/fixtures-example.md` holds short templates for the common changes. The complete code is in the files below.
 
 ## Files
 
@@ -40,7 +37,7 @@ Helpers without fixtures live in `app/utils/` (`@utils`): `getSession`, `knownCo
 
 - **`signedInAs`** takes the session from `.auth/<email>.json`. Before every test it's checked with `GET /dashboard`
   (200 = valid, 307 = not) and renewed through the API if needed. Each run has a new database, so the first test of a
-  run always signs in again.
+  run always signs in again. Signing in again doesn't end earlier sessions, so two workers may renew one at once.
 - **Never sign out of a seeded account's cached session** (`signedInAs`, or `openBrowserAs` with a seeded account).
   Signing out ends the session on the server, and a parallel test may be using it. Tests that sign out use
   `signedInStudent`, or sign in through the UI, which creates a session of its own.
@@ -128,8 +125,6 @@ A page object isn't finished until it's in `tests/fixtures/pages.ts`, in the sam
 The fixture is named after the class, with a lower-case first letter. Append at the end, in the same order in both
 places. **The type check doesn't notice a missing step 3**; the test then fails with
 `Test has unknown parameter "lessonPage"`.
-
-If existing tests still build this page with `new`, tell the user; migrate them only if that's part of the task.
 
 ## Writing a new fixture
 

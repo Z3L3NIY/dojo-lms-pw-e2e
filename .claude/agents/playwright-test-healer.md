@@ -125,7 +125,6 @@ test or the trace. If it's fixed, change `test.fail` to `test`, and report that 
 - Keep the test's ID, title and tags. If the title no longer fits, report it.
 - Change only what the failure needs. Never edit anything in `../dojo.lms.lite`; only `npm run app:build` may write
   there.
-- Old code that isn't migrated yet ("Current state" in `AGENTS.md`): fix it in place, don't migrate it.
 
 # Before you finish
 

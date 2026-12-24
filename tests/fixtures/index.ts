@@ -1,0 +1,15 @@
+import { mergeTests } from "@playwright/test";
+import { test as apiTest } from "./api";
+import { test as authTest } from "./auth";
+import { test as cleanupTest } from "./cleanup";
+import { test as consoleTest } from "./console";
+import { test as pagesTest } from "./pages";
+
+export const test = mergeTests(
+    pagesTest,
+    authTest,
+    cleanupTest,
+    consoleTest,
+    apiTest,
+);
+export { expect } from "@playwright/test";

@@ -1,45 +1,35 @@
-import { HeaderComponent } from "../../../app/ui/components/HeaderComponent/HeaderComponent.js";
-import { test, expect } from "../../fixtures/fixtures.js";
-import { DashboardPage } from "../../../app/ui/pages/DashboardPage/DashboardPage.js";
+import { expect, test } from "@fixtures";
 
-test("Session survives reload", async ({
-    page,
-    signedInUser,
-    dashboardPage,
-    headerComponent,
-}) => {
-    await dashboardPage.open();
-    await expect(headerComponent.locators.username).toHaveText(
-        signedInUser.name,
-    );
+test.describe("Session persistence", () => {
+    test(
+        "[E2E-0401] Session survives reload and opening new tab",
+        { tag: ["@e2e", "@session"] },
+        async ({ page, signedInStudent, dashboardPage, openNewTab }) => {
+            await test.step("Open the dashboard", async () => {
+                await dashboardPage.open();
+                await expect(dashboardPage.header.locators.username).toHaveText(
+                    signedInStudent.name,
+                );
+            });
 
-    await page.reload();
+            await test.step("Reload the page", async () => {
+                await page.reload();
 
-    await expect(page).toHaveURL("/dashboard");
-    await expect(headerComponent.locators.username).toHaveText(
-        signedInUser.name,
-    );
-});
+                await expect(page).toHaveURL("/dashboard");
+                await expect(dashboardPage.header.locators.username).toHaveText(
+                    signedInStudent.name,
+                );
+            });
 
-test("Session survives opening new tab", async ({
-    context,
-    signedInUser,
-    dashboardPage,
-    headerComponent,
-}) => {
-    await dashboardPage.open();
-    await expect(headerComponent.locators.username).toHaveText(
-        signedInUser.name,
-    );
+            await test.step("Open the dashboard in a new tab", async () => {
+                const newTab = await openNewTab();
+                await newTab.dashboardPage.open();
 
-    const newTab = await context.newPage();
-    const newDashboardPage = new DashboardPage(newTab);
-    const newHeaderComponent = new HeaderComponent(newTab);
-
-    await newDashboardPage.open();
-
-    await expect(newTab).toHaveURL("/dashboard");
-    await expect(newHeaderComponent.locators.username).toHaveText(
-        signedInUser.name,
+                await expect(newTab.page).toHaveURL("/dashboard");
+                await expect(
+                    newTab.dashboardPage.header.locators.username,
+                ).toHaveText(signedInStudent.name);
+            });
+        },
     );
 });

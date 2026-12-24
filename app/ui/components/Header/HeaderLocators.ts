@@ -1,17 +1,14 @@
 import type { Locator } from "@playwright/test";
-import { BaseComponentLocator } from "../BaseComponent/BaseComponentLocator.js";
+import { BaseComponentLocators } from "../BaseComponentLocators";
 
-export class HeaderComponentLocator extends BaseComponentLocator {
-    readonly root: Locator = this.page.getByRole("banner");
-    readonly nav: Locator = this.root.getByRole("navigation", {
-        name: "Головна навігація",
-    });
+// The app has no data-test attributes: locators use roles and Ukrainian accessible names.
+export class HeaderLocators extends BaseComponentLocators {
     readonly brandLink: Locator = this.root.getByRole("link", { name: "dojo" });
     readonly coursesLink: Locator = this.root.getByRole("link", {
         name: "Курси",
     });
 
-    // Unique locators available for a Guest (anyone not logged in)
+    // Guest only
     readonly signInLink: Locator = this.root.getByRole("link", {
         name: "Увійти",
     });
@@ -19,19 +16,17 @@ export class HeaderComponentLocator extends BaseComponentLocator {
         name: "Зареєструватися",
     });
 
-    // Unique locators for any logged in user
+    // Signed-in users only
     readonly dashboardLink: Locator = this.root.getByRole("link", {
         name: "Моє навчання",
     });
+    // CSS: the name is a plain <span> whose text differs for every user
     readonly username: Locator = this.root.locator(".username");
     readonly signOutButton: Locator = this.root.getByRole("button", {
         name: "Вийти",
     });
 
-    // Unique locators available for a Student
-    // None
-
-    // Unique locators available for an Admin
+    // Admin only
     readonly manageCoursesLink: Locator = this.root.getByRole("link", {
         name: "Керування курсами",
     });

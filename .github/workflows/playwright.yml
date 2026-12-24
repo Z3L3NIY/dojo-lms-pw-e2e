@@ -43,10 +43,12 @@ jobs:
         run: npm test
         env:
           BASE_URL: http://127.0.0.1:3106
-          # Not secrets: the app's scripts/e2e-server.mjs creates this account
+          # Not secrets: the app's scripts/e2e-server.mjs creates these accounts
           # in a temporary test database.
           ADMIN_EMAIL: admin@dojo.test
           ADMIN_PASSWORD: Admin-demo-2026!
+          STUDENT_EMAIL: student@dojo.test
+          STUDENT_PASSWORD: Student-demo-2026!
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:

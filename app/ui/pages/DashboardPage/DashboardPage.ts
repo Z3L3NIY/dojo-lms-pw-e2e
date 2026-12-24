@@ -1,17 +1,23 @@
-import type { Page } from "@playwright/test";
-import { BasePage } from "../BasePage/BasePage.js";
-import { DashboardPageLocator } from "./DashboardPageLocator.js";
+import { CourseCard } from "@components";
+import { BasePage } from "../BasePage";
+import { DashboardPageLocators } from "./DashboardPageLocators";
 
 export class DashboardPage extends BasePage {
-    readonly locators: DashboardPageLocator = new DashboardPageLocator(
+    readonly url = "/dashboard";
+
+    readonly locators: DashboardPageLocators = new DashboardPageLocators(
         this.page,
     );
 
-    constructor(page: Page) {
-        super(page);
-    }
-
-    async open() {
-        await this.page.goto("/dashboard");
+    courseCard(title: string): CourseCard {
+        return new CourseCard(
+            this.locators.courseCards.filter({
+                has: this.page.getByRole("heading", {
+                    name: title,
+                    level: 2,
+                    exact: true,
+                }),
+            }),
+        );
     }
 }

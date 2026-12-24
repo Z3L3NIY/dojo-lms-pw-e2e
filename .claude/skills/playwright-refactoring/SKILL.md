@@ -5,7 +5,7 @@ description: Move, rename, split or migrate existing code in this Playwright rep
 
 # Refactoring
 
-`AGENTS.md` says where code belongs, and the other skills hold the target code. This skill says how to get existing
+`AGENTS.md` says where code belongs, and the other skills show how it looks. This skill says how to get existing
 code there without losing tests or checks.
 
 ## Rules
@@ -63,34 +63,3 @@ code there without losing tests or checks.
    `testId`. Search the repo for used IDs first.
 3. Add tags and `test.step`. Data used by several of the new files stays in the area's one `<area>.data.ts`.
 4. Delete the old file once its last test has moved.
-
-## Migration order
-
-For the "Current state" checklist in `AGENTS.md`. Each step builds on the ones before it. Delete this section together
-with the checklist.
-
-| Step                 | Checklist items                              | Target code                                                         |
-| -------------------- | -------------------------------------------- | ------------------------------------------------------------------- |
-| 1. Imports, tooling  | `tsconfig.json`, `.gitignore`                | `AGENTS.md`                                                         |
-| 2. API               | API                                          | `api-controller-creator`                                            |
-| 3. Env and data      | Data, CI                                     | `api-controller-creator` ("Test data"), `AGENTS.md`                 |
-| 4. Components, pages | Components, Pages                            | `page-object-creator`; `signUp` with its wait: `playwright-network` |
-| 5. Fixtures          | Fixtures, with `app/utils/` and `api.ts`     | `playwright-fixtures`; `api.ts`: `api-controller-creator`           |
-| 6. Specs             | Specs, empty spec files, ESLint              | "Splitting a spec file" above                                       |
-| 7. Docs              | README; skill examples cut down to templates | —                                                                   |
-
-- **Step 1:** add an alias together with its barrel, not before. `@config` can come first.
-- **Step 2:** the old `signUp` and `signIn` return the raw response. Their callers need `signUpRequest` and
-  `signInRequest`, above all the test with 20 rejected sign-ins: the typed `signIn` throws on 401.
-- **Step 2:** create only the controllers and methods that tests or fixtures use now.
-- **Step 3:** comes after the API, because the data uses its types. `env.ts` rejects a missing `STUDENT_*`, so add the
-  variables to `.env.example`, the CI workflow and the local `.env` in the same step. New students get
-  `@example.test` e-mails, because `test.com` is a real domain.
-- **Step 4:** replace `headerComponent` with the page's `header` in the specs too.
-- **Step 5:** replace `userController` with `guestApi`, and register the users that sign-up tests create with `cleanup`.
-- **Step 6:** delete the empty spec files. New tests come later, from a plan.
-- **Step 7:** what stays in each example: `ExampleController.md`: one endpoint (types, both methods), the upload, the
-  specs; `fixtures-example.md`: registering a page, one fixture with setup and cleanup, the specs; `ExamplePage.md` and
-  `ExampleComponent.md`: one page, one single and one repeated component; `ExampleNetworkWait.md`: everything.
-- **Step 7:** also remove the notes about unmigrated code from the skills (search `.claude/` for `Current state`,
-  `migrated` and `When the real files exist`).

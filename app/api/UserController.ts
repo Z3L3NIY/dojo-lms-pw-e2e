@@ -1,44 +1,41 @@
-import type { APIRequestContext, APIResponse } from "@playwright/test";
-import { env } from "../config/env.js";
+import type { APIResponse } from "@playwright/test";
+import { BaseController, type RequestOptions } from "./BaseController";
+import type { Credentials, SignUpData, User } from "./UserController.types";
 
-export interface SignUpRequest {
-    name: string;
-    email: string;
-    password: string;
-}
-
-export interface SignInRequest {
-    email: string;
-    password: string;
-}
-
-export interface UserResponse {
-    user: {
-        id: string;
-        name: string;
-        email: string;
-        role: "ADMIN" | "STUDENT";
-    };
-}
-
-export class UserController {
-    private request: APIRequestContext;
-
-    constructor(request: APIRequestContext) {
-        this.request = request;
+export class UserController extends BaseController {
+    /** Also signs in: the request context gets the new user's session. */
+    async signUp(data: SignUpData): Promise<User> {
+        const response = await this.signUpRequest(data);
+        await this.checkStatus(response, 201);
+        const { user } = (await response.json()) as { user: User };
+        return user;
     }
 
-    async signUp(body: SignUpRequest): Promise<APIResponse> {
-        return this.request.post("/api/auth/sign-up", {
-            data: body,
-            headers: { Origin: new URL(env.BASE_URL).origin },
-        });
+    async signUpRequest(
+        data: unknown,
+        options?: RequestOptions,
+    ): Promise<APIResponse> {
+        return this.send("POST", "/api/auth/sign-up", { data }, options);
     }
 
-    async signIn(body: SignInRequest): Promise<APIResponse> {
-        return this.request.post("/api/auth/sign-in", {
-            data: body,
-            headers: { Origin: new URL(env.BASE_URL).origin },
-        });
+    async signIn(credentials: Credentials): Promise<User> {
+        const response = await this.signInRequest(credentials);
+        await this.checkStatus(response, 200);
+        const { user } = (await response.json()) as { user: User };
+        return user;
+    }
+
+    async signInRequest(
+        data: unknown,
+        options?: RequestOptions,
+    ): Promise<APIResponse> {
+        return this.send("POST", "/api/auth/sign-in", { data }, options);
+    }
+
+    async deleteUserRequest(
+        userId: string,
+        options?: RequestOptions,
+    ): Promise<APIResponse> {
+        return this.send("DELETE", `/api/users/${userId}`, {}, options);
     }
 }

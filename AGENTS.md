@@ -98,8 +98,7 @@ through their `index.ts`, and these aliases exist: `@pages`, `@components`, `@ap
   tests. Tests get controllers from the fixtures in `api.ts`, never with `new`. Details: `api-controller-creator` skill.
 - **`app/config/`** (`@config`): `env`, the validated environment variables (`BASE_URL`, `ADMIN_*`, `STUDENT_*`,
   `FAIL_ON_CONSOLE_ERRORS`), defined in `env.ts`. `.env.example` lists every variable.
-- **`app/utils/`** (`@utils`): generic helpers without test data (session caching, console filtering). Created with
-  its first helper.
+- **`app/utils/`** (`@utils`): generic helpers without test data (session caching, console filtering).
 - **`tests/fixtures/`** (`@fixtures`): one file per concern, merged in `index.ts`: `pages.ts` (page objects), `auth.ts`
   (signed-in users, new students), `api.ts` (controllers per user), `cleanup.ts` (deletes a test's users and courses),
   `console.ts` (console errors). **Register every new page object in `pages.ts` and every new controller in `api.ts`.**
@@ -169,31 +168,5 @@ contains typographic characters such as `’`.
 
 Where existing code differs from the rules above, follow the rules; don't copy the old pattern.
 
-- [ ] `tsconfig.json`: `module: "Preserve"`, `moduleResolution: "bundler"`, aliases; `app/config/index.ts`; remove `.js`
-      import endings.
-- [ ] Pages: `BasePage.ts`/`BasePageLocators.ts` at the layer root, `url` + `open()`, plural `…Locators`, barrels;
-      remove `getUrl`/`getCurrentPage`; remove the sign-in locators copied into `CoursesPageLocator` and `loginButton`
-      from `DashboardPageLocator`.
-- [ ] Components: `Header/` without suffix, root in `BaseComponent`, header owned by `BasePage`, `headerComponent`
-      fixture removed; a `CourseCard` component replaces the `course…(title)` methods in `DashboardPageLocator` (match
-      the title with `exact: true`; the current code doesn't).
-- [ ] Fixtures: split `tests/fixtures/fixtures.ts` into `pages.ts`, `auth.ts`, `api.ts`, `cleanup.ts`, `console.ts`
-      and `index.ts`; rename `unregisteredUser`/`registeredUser`/`signedInUser`; multi-tab tests without
-      `new XPage(page)`. The target code is in the `playwright-fixtures` skill (`references/fixtures-example.md`; `api.ts`
-      is in the `api-controller-creator` example).
-- [ ] CI: add `STUDENT_EMAIL` and `STUDENT_PASSWORD` to the test step in `.github/workflows/playwright.yml`. Otherwise
-      CI fails as soon as `env.ts` requires them.
-- [ ] API: `BaseController`, `UserController` and `CourseController`, only with the methods that tests and fixtures use, types files,
-      `app/api/index.ts`. The target code is in the `api-controller-creator` skill (`references/ExampleController.md`).
-- [ ] Data: `tests/data/` (`users.ts`, `courses.ts`, `messages.ts`), area `*.data.ts`; `STUDENT_EMAIL`,
-      `STUDENT_PASSWORD` and `FAIL_ON_CONSOLE_ERRORS` in `env.ts` and `.env.example`; remove the root `utils/` folder.
-- [ ] Specs: split per plan group; IDs, tags, `test.step`; inline Ukrainian messages moved to data; imports from
-      `@fixtures`.
-- [ ] ESLint, after the specs are migrated: report as errors `test`/`expect` imported from `@playwright/test` in specs,
-      `new XPage(...)` in specs, tests without tags, and `force: true`.
-- [ ] `.gitignore`: add `.auth/`.
-- [ ] README: remove the false claim that tests run in "Chromium, Firefox and WebKit"; list all skills and agents, not
-      only `playwright-cli`.
-- [ ] Skill examples: cut each one down to a short template per pattern, and link to the real files for shared code (base
-      classes, fixtures, helpers). If a template and the real code differ, the real code wins.
-- [ ] Empty spec files: `tests/e2e/courses/courses.spec.ts`, `tests/e2e/dashboard/dashboard.spec.ts`.
+- [ ] Data: `tests/data/courses.ts`, together with `createCourse` in `CourseController`, whose types it uses: with the
+      first course test.

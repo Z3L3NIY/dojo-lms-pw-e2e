@@ -1,7 +1,8 @@
-import { type Locator } from "@playwright/test";
-import { BasePageLocator } from "../BasePage/BasePageLocators.js";
+import type { Locator } from "@playwright/test";
+import { BasePageLocators } from "../BasePageLocators";
 
-export class SignInPageLocator extends BasePageLocator {
+// The app has no data-test attributes: locators use roles and Ukrainian accessible names.
+export class SignInPageLocators extends BasePageLocators {
     readonly heading: Locator = this.page.getByRole("heading", {
         name: "Увійти до навчання",
         level: 1,

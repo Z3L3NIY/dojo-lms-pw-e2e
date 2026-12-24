@@ -1,0 +1,20 @@
+import type { Page } from "@playwright/test";
+import { Header } from "@components";
+
+export abstract class BasePage {
+    /** Path only: Playwright adds `baseURL`. */
+    abstract readonly url: string;
+
+    readonly header: Header;
+
+    protected readonly page: Page;
+
+    constructor(page: Page) {
+        this.page = page;
+        this.header = new Header(page);
+    }
+
+    async open(): Promise<void> {
+        await this.page.goto(this.url);
+    }
+}
