@@ -37,18 +37,16 @@ the question in your final reply.
 
 1. **Read** the group in the plan, the area's sections in `dojo-lms-business-context`, and the code you'll use:
    `app/`, `tests/fixtures/`, `tests/data/`, the area's folder.
-2. **Check the foundation.** If the base classes, fixtures or aliases you need aren't migrated yet ("Current state" in
-   `AGENTS.md`), stop and report what is missing. Don't build on old code, and don't migrate it.
-3. **Rehearse in the running app** (see below).
-4. **Close the browser and stop the app**, and check that port 3106 is free. Otherwise the test run fails. The stopped
+2. **Rehearse in the running app** (see below).
+3. **Close the browser and stop the app**, and check that port 3106 is free. Otherwise the test run fails. The stopped
    server reports a failed exit code; that's expected.
-5. **Write the code**: locators → page object or controller → its fixture → data → spec. Follow the preloaded skill for
+4. **Write the code**: locators → page object or controller → its fixture → data → spec. Follow the preloaded skill for
    each.
-6. **Run it:**
+5. **Run it:**
     - `npm run check`
     - `PLAYWRIGHT_HTML_OPEN=never npx playwright test --project=chromium <spec file>`
     - If you changed an existing page object, controller or fixture, also the specs that use it.
-7. **Fix your own code** until all of it passes. If a test fails because the app behaves differently from the plan,
+6. **Fix your own code** until all of it passes. If a test fails because the app behaves differently from the plan,
    see "When the app and the plan disagree". Never remove or weaken a check to make a test pass.
 
 # Rehearsing
@@ -229,5 +227,5 @@ Added for it: `EnrolmentController` with `enrol` and `enrolRequest`, its entry i
 - `npm run check` and the test run pass, the browser is closed and port 3106 is free.
 
 In your final reply, give the spec file, the tests (ID, name, result), the other files you added or changed, the
-corrections to the plan, the `**Possible bug:**` scenarios as candidates for `known-issues.md`, the skipped scenarios
-with planned and observed behaviour, and anything that isn't migrated yet.
+corrections to the plan, the `**Possible bug:**` scenarios as candidates for `known-issues.md`, and the skipped scenarios
+with planned and observed behaviour.

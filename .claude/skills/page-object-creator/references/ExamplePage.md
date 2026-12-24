@@ -1,48 +1,7 @@
 # Example — a page composed of components
 
-Checked in the running app on 2026-12-23. When the real files exist, they win over the code here, and this file keeps
-only short templates.
-
-## Base classes
-
-`app/ui/pages/BasePage.ts`
-
-```typescript
-import type { Page } from "@playwright/test";
-import { Header } from "@components";
-
-export abstract class BasePage {
-    /** Path only: Playwright adds `baseURL`. */
-    abstract readonly url: string;
-
-    readonly header: Header;
-
-    protected readonly page: Page;
-
-    constructor(page: Page) {
-        this.page = page;
-        this.header = new Header(page);
-    }
-
-    async open(): Promise<void> {
-        await this.page.goto(this.url);
-    }
-}
-```
-
-`app/ui/pages/BasePageLocators.ts`
-
-```typescript
-import type { Page } from "@playwright/test";
-
-export abstract class BasePageLocators {
-    protected readonly page: Page;
-
-    constructor(page: Page) {
-        this.page = page;
-    }
-}
-```
+Short templates. The real code is in `app/ui/pages/`; if they differ, the real code wins. The base classes `BasePage.ts`
+(owns the header, `open()`) and `BasePageLocators.ts` are there too.
 
 ## `DashboardPage`
 
@@ -61,20 +20,11 @@ export class DashboardPageLocators extends BasePageLocators {
         name: "Моє навчання",
         level: 1,
     });
-    readonly greeting: Locator = this.page.getByText(/^Вітаємо,/);
 
     // One card = one CourseCard, built by the page's courseCard(title)
     readonly courseCards: Locator = this.page
         .getByRole("main")
         .getByRole("article");
-
-    // Empty state
-    readonly emptyStateMessage: Locator = this.page.getByText(
-        "Ви ще не записані на курси.",
-    );
-    readonly chooseCourseLink: Locator = this.page.getByRole("link", {
-        name: "Обрати курс →",
-    });
 }
 ```
 
@@ -106,25 +56,11 @@ export class DashboardPage extends BasePage {
 }
 ```
 
-`app/ui/pages/DashboardPage/index.ts`
-
-```typescript
-export { DashboardPage } from "./DashboardPage";
-```
-
 `exact: true` matters: without it, `QA Course` also matches the card of `QA Course 2`.
 
-## Layer barrel
-
-`app/ui/pages/index.ts`
-
-```typescript
-export { BasePage } from "./BasePage";
-export { BasePageLocators } from "./BasePageLocators";
-export { DashboardPage } from "./DashboardPage";
-```
-
-Then register the page in `tests/fixtures/pages.ts` (see the `playwright-fixtures` skill).
+The folder's `index.ts` and `app/ui/pages/index.ts` both export the page:
+`export { DashboardPage } from "./DashboardPage";`. Then register it in `tests/fixtures/pages.ts` (see the
+`playwright-fixtures` skill).
 
 ## Use in a spec
 

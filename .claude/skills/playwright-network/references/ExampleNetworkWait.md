@@ -1,7 +1,6 @@
 # Example — an action that returns an ID
 
-Checked on 2026-12-23 against the running app, with type check. When the real files exist, they
-win over the code here.
+Checked on 2026-12-23 against the running app, with type check.
 
 ## Page object
 

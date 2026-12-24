@@ -98,8 +98,7 @@ through their `index.ts`, and these aliases exist: `@pages`, `@components`, `@ap
   tests. Tests get controllers from the fixtures in `api.ts`, never with `new`. Details: `api-controller-creator` skill.
 - **`app/config/`** (`@config`): `env`, the validated environment variables (`BASE_URL`, `ADMIN_*`, `STUDENT_*`,
   `FAIL_ON_CONSOLE_ERRORS`), defined in `env.ts`. `.env.example` lists every variable.
-- **`app/utils/`** (`@utils`): generic helpers without test data (session caching, console filtering). Created with
-  its first helper.
+- **`app/utils/`** (`@utils`): generic helpers without test data (session caching, console filtering).
 - **`tests/fixtures/`** (`@fixtures`): one file per concern, merged in `index.ts`: `pages.ts` (page objects), `auth.ts`
   (signed-in users, new students), `api.ts` (controllers per user), `cleanup.ts` (deletes a test's users and courses),
   `console.ts` (console errors). **Register every new page object in `pages.ts` and every new controller in `api.ts`.**
@@ -171,7 +170,3 @@ Where existing code differs from the rules above, follow the rules; don't copy t
 
 - [ ] Data: `tests/data/courses.ts`, together with `createCourse` in `CourseController`, whose types it uses: with the
       first course test.
-- [ ] README: remove the false claim that tests run in "Chromium, Firefox and WebKit"; list all skills and agents, not
-      only `playwright-cli`.
-- [ ] Skill examples: cut each one down to a short template per pattern, and link to the real files for shared code (base
-      classes, fixtures, helpers). If a template and the real code differ, the real code wins.

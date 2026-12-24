@@ -11,13 +11,13 @@ in the `playwright-locators` skill: read it before you write a locators class or
 
 Read these before writing code, and match their style:
 
-| File                              | Shows                                                                                     |
-| --------------------------------- | ----------------------------------------------------------------------------------------- |
-| `references/component-catalog.md` | The app's reusable blocks with **verified roots**                                         |
-| `references/ExampleComponent.md`  | Base classes, a single component (`Header`) and a repeated one (`CourseCard`)             |
-| `references/ExamplePage.md`       | `BasePage` with the header, `DashboardPage` that returns `CourseCard`s, and use in a spec |
+| File                              | Shows                                                           |
+| --------------------------------- | --------------------------------------------------------------- |
+| `references/component-catalog.md` | The app's reusable blocks with **verified roots**               |
+| `references/ExampleComponent.md`  | A single component (`Header`) and a repeated one (`CourseCard`) |
+| `references/ExamplePage.md`       | `DashboardPage` that returns `CourseCard`s, and use in a spec   |
 
-The examples are the target design.
+The examples are short templates. The complete code, with the base classes, is in `app/ui/`.
 
 ## Folder structure
 

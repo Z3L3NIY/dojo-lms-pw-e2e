@@ -8,7 +8,8 @@ description: Create or extend the API controllers of this repo (app/api/) for th
 Controllers wrap the app's documented JSON API. They're the only place with endpoints and headers. Tests use them to
 prepare data and to test the API itself.
 
-`references/ExampleController.md` holds complete code, checked against the running app.
+`references/ExampleController.md` holds short templates: a create and a read, an upload, test data and specs.
+The complete code is in `app/api/`.
 
 Endpoints, bodies, statuses and messages are in `dojo-lms-business-context`, `references/api.md`.
 
@@ -148,8 +149,8 @@ of checks is in `api.md`; send a request that is wrong in one way only.
 
 1. Read the endpoint in `api.md`, then check it in the docs and the source as `AGENTS.md` says. If they disagree, report
    it as a possible app bug.
-2. Add the types, the `…Request` method and the typed method. For a new controller, copy `CourseController` from the
-   example.
+2. Add the types, the `…Request` method and the typed method. For a new controller, start from the
+   template in the example.
 3. Export a new controller and its types from `app/api/index.ts`, and add it to `createControllers` in
    `tests/fixtures/api.ts` under its name from the table above.
 4. Stop the app if it's running, then run `npm run check` and the specs that use the method

@@ -26,8 +26,8 @@ the question in your final reply.
 1. **Read what exists.**
     - The feature's sections in the skill: `references/flows.md`, `api.md`, `known-issues.md`.
     - The app's docs, for the expected behaviour. Never read the app's own tests.
-    - Existing coverage: `grep -rnE "(E2E|API)-[0-9]{4}" tests specs`, and the area's specs, including tests that have
-      no ID yet. Don't plan a scenario that is already covered; name its test in the overview instead.
+    - Existing coverage: `grep -rnE "(E2E|API)-[0-9]{4}" tests specs`, and the area's specs. Don't plan a scenario that is
+      already covered; name its test in the overview instead.
     - If the plan already exists, extend it: keep its groups, scenarios and IDs, and add new ones after them. Report
       outdated scenarios under `## Findings`; don't rewrite them.
 2. **Start the app** as `AGENTS.md` says ("Running the app while exploring").
