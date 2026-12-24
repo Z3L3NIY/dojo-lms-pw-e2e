@@ -14,6 +14,14 @@ test.describe("Rejected sign-up", () => {
                 `[${testId}] ${title}`,
                 { tag: ["@e2e", "@sign-up"] },
                 async ({ page, signUpPage, unregisteredStudent }) => {
+                    const apiRequests: string[] = [];
+                    page.on("request", (request) => {
+                        const { pathname } = new URL(request.url());
+                        if (pathname.startsWith("/api/")) {
+                            apiRequests.push(`${request.method()} ${pathname}`);
+                        }
+                    });
+
                     await test.step("Submit the form with an invalid field", async () => {
                         await signUpPage.open();
                         await signUpPage.attemptSignUp({
@@ -22,7 +30,7 @@ test.describe("Rejected sign-up", () => {
                         });
                     });
 
-                    await test.step("The browser blocks the form at the invalid field", async () => {
+                    await test.step("The browser blocks the form at the invalid field and sends nothing", async () => {
                         const input =
                             signUpPage.locators[`${invalidField}Input`];
 
@@ -32,6 +40,7 @@ test.describe("Rejected sign-up", () => {
                             false,
                         );
                         await expect(page).toHaveURL("/sign-up");
+                        expect(apiRequests).toEqual([]);
                     });
                 },
             );
@@ -55,7 +64,7 @@ test.describe("Rejected sign-up", () => {
         test(
             "[E2E-0114] User with duplicate email can not be signed up",
             { tag: ["@e2e", "@sign-up"] },
-            async ({ page, registeredStudent, signUpPage }) => {
+            async ({ page, registeredStudent, signUpPage, guestApi }) => {
                 await test.step("Sign up with a registered email", async () => {
                     await signUpPage.open();
                     await signUpPage.attemptSignUp({
@@ -65,14 +74,28 @@ test.describe("Rejected sign-up", () => {
                     });
                 });
 
-                await test.step("The error appears and the user stays a guest", async () => {
+                await test.step("The error appears", async () => {
                     await expect(signUpPage.locators.errorMessage).toHaveText(
                         messages.emailTaken,
                     );
+                });
+
+                await test.step("The user is still a guest after a reload", async () => {
+                    await page.reload();
+
                     await expect(page).toHaveURL("/sign-up");
                     await expect(
                         signUpPage.header.locators.signInLink,
                     ).toBeVisible();
+                });
+
+                await test.step("The existing account keeps its password", async () => {
+                    const response = await guestApi.users.signInRequest({
+                        email: registeredStudent.email,
+                        password: registeredStudent.password,
+                    });
+
+                    expect(response.status()).toBe(200);
                 });
             },
         );

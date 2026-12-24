@@ -29,10 +29,15 @@ test.describe("Rejected sign-in", () => {
                     });
                 });
 
-                await test.step("The error appears and the user stays a guest", async () => {
+                await test.step("The error appears", async () => {
                     await expect(signInPage.locators.errorMessage).toHaveText(
                         messages.invalidCredentials,
                     );
+                });
+
+                await test.step("The user is still a guest after a reload", async () => {
+                    await page.reload();
+
                     await expect(page).toHaveURL("/sign-in");
                     await expect(
                         signInPage.header.locators.signInLink,
@@ -53,6 +58,14 @@ test.describe("Rejected sign-in", () => {
                 `[${testId}] ${title}`,
                 { tag: ["@e2e", "@sign-in"] },
                 async ({ page, signInPage, unregisteredStudent }) => {
+                    const apiRequests: string[] = [];
+                    page.on("request", (request) => {
+                        const { pathname } = new URL(request.url());
+                        if (pathname.startsWith("/api/")) {
+                            apiRequests.push(`${request.method()} ${pathname}`);
+                        }
+                    });
+
                     await test.step("Submit the form with an invalid field", async () => {
                         await signInPage.open();
                         await signInPage.signIn({
@@ -61,7 +74,7 @@ test.describe("Rejected sign-in", () => {
                         });
                     });
 
-                    await test.step("The browser blocks the form at the invalid field", async () => {
+                    await test.step("The browser blocks the form at the invalid field and sends nothing", async () => {
                         const input =
                             signInPage.locators[`${invalidField}Input`];
 
@@ -71,6 +84,7 @@ test.describe("Rejected sign-in", () => {
                             false,
                         );
                         await expect(page).toHaveURL("/sign-in");
+                        expect(apiRequests).toEqual([]);
                     });
                 },
             );

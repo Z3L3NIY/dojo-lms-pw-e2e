@@ -5,40 +5,45 @@ test.describe("Rejected sign-in", () => {
     test(
         "[API-0202] Sign-in with unregistered email gives the same error as a wrong password",
         { tag: ["@api", "@sign-in"] },
-        async ({ guestApi, unregisteredStudent }) => {
-            const { email, password } = unregisteredStudent;
+        async ({ guestApi, registeredStudent }) => {
+            const { email, password } = registeredStudent;
+            const attempts = {
+                "an unregistered email": { email: `new-${email}`, password },
+                "a wrong password": { email, password: "Wrong1234!" },
+            };
 
-            await test.step("Sign in with an unregistered email", async () => {
-                const response = await guestApi.users.signInRequest({
-                    email,
-                    password,
-                });
+            for (const [name, credentials] of Object.entries(attempts)) {
+                await test.step(`Sign in with ${name}`, async () => {
+                    const response =
+                        await guestApi.users.signInRequest(credentials);
 
-                expect(response.status()).toBe(401);
-                expect(await response.json()).toEqual({
-                    error: messages.invalidCredentials,
+                    expect(response.status()).toBe(401);
+                    expect(await response.json()).toEqual({
+                        error: messages.invalidCredentials,
+                    });
                 });
-            });
+            }
         },
     );
 
     test(
-        "[API-0203] Sign-in is blocked after 20 attempts with the same email",
+        "[API-0203] Sign-in is blocked after 20 requests with the same email, even with the correct password",
         { tag: ["@api", "@sign-in"] },
-        async ({ guestApi, unregisteredStudent }) => {
-            const { email, password } = unregisteredStudent;
+        async ({ guestApi, registeredStudent }) => {
+            const { email, password } = registeredStudent;
 
-            await test.step("Fail to sign in 20 times", async () => {
-                for (let attempt = 1; attempt <= 20; attempt++) {
+            await test.step("Fail to sign in until the limit is used up", async () => {
+                // Starts at 2: the student's sign-up was the first request with this email
+                for (let count = 2; count <= 20; count++) {
                     const response = await guestApi.users.signInRequest({
                         email,
-                        password,
+                        password: "Wrong1234!",
                     });
-                    expect(response.status(), `attempt ${attempt}`).toBe(401);
+                    expect(response.status(), `request ${count}`).toBe(401);
                 }
             });
 
-            await test.step("Sign in once more", async () => {
+            await test.step("Sign in with the correct password", async () => {
                 const response = await guestApi.users.signInRequest({
                     email,
                     password,

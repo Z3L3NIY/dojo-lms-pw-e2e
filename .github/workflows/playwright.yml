@@ -43,6 +43,7 @@ jobs:
         run: npm test
         env:
           BASE_URL: http://127.0.0.1:3106
+          FAIL_ON_CONSOLE_ERRORS: true
           # Not secrets: the app's scripts/e2e-server.mjs creates these accounts
           # in a temporary test database.
           ADMIN_EMAIL: admin@dojo.test
