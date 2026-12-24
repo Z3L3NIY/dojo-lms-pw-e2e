@@ -21,6 +21,7 @@ is described in `.claude/agents/playwright-test-planner.md` ("Plan format").
   it.
 - Never change or renumber existing tests. In page objects, controllers, fixtures and data, only add what the new tests
   need.
+- If the area's ID block isn't in `AGENTS.md`, add it there.
 
 # Workflow
 
@@ -54,8 +55,8 @@ Use your own session: `playwright-cli -s=generator open http://127.0.0.1:3106/<r
 - **Expected values:** read them with `--raw eval "el => el.textContent" <ref>` and copy them. Never retype Ukrainian
   text.
 - **API groups:** you don't need the browser. Status and message are in `api.md`, and the test run checks them.
-- This repo has no seed test: ignore the seed flow, "one test per file" and changing the plan to match the app in the
-  `playwright-cli` skill's `references/test-generation.md`.
+- `AGENTS.md` ("Claude tooling") says what to ignore in the `playwright-cli` skill's
+  `references/test-generation.md`.
 
 # When the app and the plan disagree
 

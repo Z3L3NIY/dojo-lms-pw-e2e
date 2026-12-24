@@ -13,8 +13,17 @@ Observed 2026-12-23 unless marked `(source)`. Contract: `docs/documentation/lms.
   description and category and **unpublishes** the course. This is documented.
 
 **Order of checks**: Origin (403) → session (401) → role (403) → content type (415), size (413), JSON (400) → resource
-(404) → fields (400). So a student sending an invalid body to an admin route gets 403, not 400. Exceptions: a wrong
-Origin gives 403 even on unknown routes, and `students` and `reviews` check fields before the resource (source).
+(404) → fields (400). So a student sending an invalid body to an admin route gets 403, not 400.
+
+Exceptions:
+
+- `homework`, `progress` and `attempt` check content type, size and JSON before the session, and `progress` also checks
+  `done`. A guest sending a bad body gets 400 or 415, not 401.
+- PATCH of a course, chapter or exercise checks the fields before that item: 400, not 404, for an unknown ID with an
+  invalid title. Parents in the URL still come first (unknown course: 404).
+- `students`, `reviews` and `reorder` (only that `ids` is a list) check fields before any resource. An upload without
+  `file` gives 400 even for an unknown course.
+- A wrong Origin gives 403 even on unknown routes.
 
 ## General errors
 
@@ -75,7 +84,7 @@ Paths start with `/api/courses/:courseId/chapters`.
 | `GET …/:chapterId`                                      | enrolled, admin | —                                                  | Player: `{chapter,course,chapters,exercises,read,submission}`. No quiz `answer`; `tests` are included |
 | `GET /api/admin/courses/:courseId/chapters/:chapterId`  | admin           | —                                                  | `{chapter,exercises}` with answers                                                                    |
 | `POST …/reorder`, `POST …/:chapterId/exercises/reorder` | admin           | `{ids:[…]}`                                        | All IDs, once each; otherwise 400 `Порядок має містити всі елементи без повторів`                     |
-| `POST …/:chapterId/exercises`, `PATCH …/exercises/:id`  | admin           | `{title,kind,prompt,options,answer,starter,tests}` | PATCH deletes all attempts at it                                                                      |
+| `POST …/:chapterId/exercises`, `PATCH …/exercises/:id`  | admin           | `{title,kind,prompt,options,answer,starter,tests}` | Required: `title`, `kind`, `prompt` (1–10 000). PATCH deletes all attempts at it                      |
 | `DELETE …/:chapterId/exercises/:id`                     | admin           | none                                               | Missing: 404 `Вправу не знайдено`                                                                     |
 
 In player and admin responses, `options` and `tests` are **JSON strings**, not arrays.
@@ -115,15 +124,15 @@ Revision without feedback: 400 `Поясніть, що потрібно дооп
 
 The first failing field gives the message.
 
-| Field                               | Rule                                   | Message                                              |
-| ----------------------------------- | -------------------------------------- | ---------------------------------------------------- |
-| `email` (sign-up, sign-in)          | valid; spaces around it are rejected   | `Вкажіть коректний email`                            |
-| `password`                          | 8–128                                  | under 8: `Пароль — щонайменше 8 символів`            |
-| `name`                              | 2–80 after trimming                    | under 2: `Вкажіть ім’я`                              |
-| `title` (course, chapter, exercise) | 2–180 after trimming                   | under 2: `Назва — щонайменше 2 символи`              |
-| `video_url`                         | empty or http(s), up to 2000           | `Потрібне HTTP або HTTPS посилання`                  |
-| QUIZ `options`, `answer`            | 2–8 options, `answer` is a valid index | `Додайте 2–8 варіантів і правильний номер відповіді` |
-| CODE `tests`                        | 1–30, up to 10 inputs each             | none: `Додайте хоча б один тест для solve(...args)`  |
+| Field                               | Rule                                                         | Message                                              |
+| ----------------------------------- | ------------------------------------------------------------ | ---------------------------------------------------- |
+| `email` (sign-up, sign-in)          | valid; spaces around it are rejected                         | `Вкажіть коректний email`                            |
+| `password`                          | 8–128                                                        | under 8: `Пароль — щонайменше 8 символів`            |
+| `name`                              | 2–80 after trimming                                          | under 2: `Вкажіть ім’я`                              |
+| `title` (course, chapter, exercise) | 2–180 after trimming                                         | under 2: `Назва — щонайменше 2 символи`              |
+| `video_url`                         | empty or http(s) without a user name or password, up to 2000 | `Потрібне HTTP або HTTPS посилання`                  |
+| QUIZ `options`, `answer`            | 2–8 options, `answer` is a valid index                       | `Додайте 2–8 варіантів і правильний номер відповіді` |
+| CODE `tests`                        | 1–30, up to 10 inputs each                                   | none: `Додайте хоча б один тест для solve(...args)`  |
 
 Everything else (missing field, wrong type, too long, more than 8 options, invalid `email` in `students`) returns a
 default **English** validator message; see [B4](known-issues.md#b4-some-validation-messages-are-in-english).

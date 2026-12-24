@@ -1,7 +1,7 @@
 # Example — API controllers
 
-Checked on 2026-12-23 against the running app (commit `40ea40e`), with type check and lint. When the real files exist,
-they are the reference and this file keeps only the specs.
+Checked on 2026-12-23 against the running app, with type check and lint. When the real files exist, they win over the code here, and this file keeps
+only short templates.
 
 ## Base class
 
@@ -397,9 +397,9 @@ export type * from "./UserController.types";
 ```typescript
 import { request, type APIRequestContext } from "@playwright/test";
 import { CourseController, UserController, type Credentials } from "@api";
+import { env } from "@config";
 import { seededUsers } from "@data";
 import { getSession } from "@utils";
-import { env } from "../../app/config/env";
 import { test as base, type RegisteredStudent } from "./auth";
 
 /** The only place where controllers are constructed for tests. */
@@ -459,6 +459,55 @@ It extends `auth.ts`, which exports the type `RegisteredStudent`. `tests/fixture
 
 ## Test data
 
+`tests/data/users.ts`
+
+```typescript
+import type { Credentials, SignUpData } from "@api";
+import { env } from "@config";
+
+export const seededUsers = {
+    admin: { email: env.ADMIN_EMAIL, password: env.ADMIN_PASSWORD },
+    student: { email: env.STUDENT_EMAIL, password: env.STUDENT_PASSWORD },
+} satisfies Record<string, Credentials>;
+
+/** Unique credentials that nobody has registered. */
+export const createStudentCredentials = (
+    overrides: Partial<SignUpData> = {},
+): SignUpData => {
+    const id = crypto.randomUUID();
+    return {
+        name: `student-${id}`,
+        email: `student-${id}@example.test`,
+        password: "Temp1234!",
+        ...overrides,
+    };
+};
+```
+
+`tests/data/messages.ts`
+
+```typescript
+/** The app's Ukrainian messages. Add one when a spec needs it. */
+export const messages = {
+    // Accounts
+    invalidCredentials: "Неправильний email або пароль",
+    invalidEmail: "Вкажіть коректний email",
+    invalidName: "Вкажіть ім’я",
+    emailTaken: "Цей email уже зареєстровано",
+    tooManyAttempts: "Забагато спроб. Повторіть через 15 хвилин",
+
+    // API
+    signInRequired: "Увійдіть до облікового запису",
+    adminRightsRequired: "Потрібні права адміністратора",
+    invalidOrigin: "Неприпустиме джерело запиту",
+    invalidJson: "Некоректний JSON",
+
+    // Courses
+    courseNotFound: "Курс не знайдено",
+    confirmDeleteCourse: "Видалити курс і всі його дані?",
+};
+```
+
 `tests/data/courses.ts`
 
 ```typescript
@@ -474,6 +523,14 @@ export const createCourseData = (
     published: true,
     ...overrides,
 });
+```
+
+`tests/data/index.ts`
+
+```typescript
+export { createCourseData } from "./courses";
+export { messages } from "./messages";
+export { createStudentCredentials, seededUsers } from "./users";
 ```
 
 ## Use in specs
@@ -518,14 +575,15 @@ test.describe("Creating a course", () => {
         "[API-0502] Student can't create a course",
         { tag: ["@api", "@courses"] },
         async ({ studentApi }) => {
-            const response =
-                await studentApi.courses.createCourseRequest(
-                    createCourseData(),
-                );
-
-            expect(response.status()).toBe(403);
-            expect(await response.json()).toEqual({
-                error: messages.adminRightsRequired,
+            await test.step("Create a course as a student", async () => {
+                const response =
+                    await studentApi.courses.createCourseRequest(
+                        createCourseData(),
+                    );
+                expect(response.status()).toBe(403);
+                expect(await response.json()).toEqual({
+                    error: messages.adminRightsRequired,
+                });
             });
         },
     );
@@ -534,11 +592,13 @@ test.describe("Creating a course", () => {
         "[API-0503] Broken JSON is rejected",
         { tag: ["@api", "@courses"] },
         async ({ adminApi }) => {
-            const response = await adminApi.courses.createCourseRequest("{bad");
-
-            expect(response.status()).toBe(400);
-            expect(await response.json()).toEqual({
-                error: messages.invalidJson,
+            await test.step("Send broken JSON", async () => {
+                const response =
+                    await adminApi.courses.createCourseRequest("{bad");
+                expect(response.status()).toBe(400);
+                expect(await response.json()).toEqual({
+                    error: messages.invalidJson,
+                });
             });
         },
     );
@@ -547,14 +607,15 @@ test.describe("Creating a course", () => {
         "[API-0504] Request without Origin is rejected",
         { tag: ["@api", "@courses"] },
         async ({ adminApi }) => {
-            const response = await adminApi.courses.createCourseRequest(
-                createCourseData(),
-                { headers: { Origin: undefined } },
-            );
-
-            expect(response.status()).toBe(403);
-            expect(await response.json()).toEqual({
-                error: messages.invalidOrigin,
+            await test.step("Send the request without Origin", async () => {
+                const response = await adminApi.courses.createCourseRequest(
+                    createCourseData(),
+                    { headers: { Origin: undefined } },
+                );
+                expect(response.status()).toBe(403);
+                expect(await response.json()).toEqual({
+                    error: messages.invalidOrigin,
+                });
             });
         },
     );

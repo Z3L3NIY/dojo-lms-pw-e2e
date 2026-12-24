@@ -10,8 +10,8 @@ Docs: [page.waitForResponse](https://playwright.dev/docs/api/class-page#page-wai
 [dialogs](https://playwright.dev/docs/dialogs). Check them when unsure.
 
 `references/ExampleNetworkWait.md` holds complete code for an action that returns an ID, and its spec with cleanup.
-Read it before writing such an action. App behaviour and code were checked on 2026-12-23 in the running app (commit
-`40ea40e`). Endpoints and bodies are in `dojo-lms-business-context`, `references/api.md`.
+Read it before writing such an action. App behaviour and code were checked on 2026-12-23 in the running app.
+Endpoints and bodies are in `dojo-lms-business-context`, `references/api.md`.
 
 ## What the app sends
 

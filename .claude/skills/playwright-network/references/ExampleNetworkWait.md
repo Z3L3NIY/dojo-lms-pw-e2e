@@ -1,7 +1,7 @@
 # Example — an action that returns an ID
 
-Checked on 2026-12-23 against the running app (commit `40ea40e`), with type check. When the real files exist, they are
-the reference and this file keeps only the spec.
+Checked on 2026-12-23 against the running app, with type check. When the real files exist, they
+win over the code here.
 
 ## Page object
 
@@ -58,7 +58,7 @@ test.describe("Creating a course", () => {
     test.use({ signedInAs: seededUsers.admin });
 
     test(
-        "[E2E-NNNN] Admin creates a course",
+        "[E2E-0502] Admin creates a course",
         { tag: ["@e2e", "@courses"] },
         async ({ page, adminCoursesPage, adminCoursePage, cleanup }) => {
             const course = createCourseData();

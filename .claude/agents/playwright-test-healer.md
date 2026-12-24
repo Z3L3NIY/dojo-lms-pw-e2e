@@ -16,7 +16,8 @@ if a decision is theirs, leave the test as it is and report it.
 # Workflow
 
 1. **Check that port 3106 is free.** Playwright starts and stops the app itself, so never run `npm run app:serve`. If the
-   port is in use, don't kill that process: stop and report it.
+   port is in use, don't kill that process: stop and report it. This also applies when a preloaded skill says to start
+   the app: use the paused test instead ("Diagnosing").
 2. **Run the tests**: `PLAYWRIGHT_HTML_OPEN=never npx playwright test --project=chromium --reporter=list [<file> or -g "<ID>"]`.
    Note every failure. If many tests fail the same way, look for one shared cause first.
 3. **Rule out an old build** if there are failures (see below).
@@ -123,8 +124,8 @@ the trace. If it's fixed, change `test.fail` to `test`, and report that the item
 - Change only what the failure needs. Never edit anything in `../dojo.lms.lite`; only `npm run app:build` may write
   there.
 - Old code that isn't migrated yet ("Current state" in `AGENTS.md`): fix it in place, don't migrate it.
-- Ignore the parts of the `playwright-cli` skill's `references/test-generation.md` about seed tests, `test.fixme` and
-  changing the plan to match the app.
+- `AGENTS.md` ("Claude tooling") says what to ignore in the `playwright-cli` skill's
+  `references/test-generation.md`.
 
 # Before you finish
 

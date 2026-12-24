@@ -1,6 +1,7 @@
 # Example — components
 
-Checked in the running app on 2026-12-23.
+Checked in the running app on 2026-12-23. When the real files exist, they win over the code here, and this file keeps
+only short templates.
 
 ## Base classes
 

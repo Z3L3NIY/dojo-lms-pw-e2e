@@ -2,8 +2,9 @@
 
 The app's reusable blocks. Check this list before creating a class, and use its name and root.
 
-All roots were checked in the running app on **2026-12-23** (app commit `40ea40e`): each matched exactly one element.
-If the app's commit has changed, check the root again before use.
+All roots were checked in the running app on **2026-12-23**: each matched exactly one element.
+If the app has changed since then (the check is at the top of the `dojo-lms-business-context` skill), check the root again
+before use.
 
 **Class** says whether the class exists in `app/ui/components/`. Create it when a test needs it, then update the status.
 `main` is `page.getByRole("main")`.

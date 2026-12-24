@@ -20,7 +20,7 @@ Write only `specs/<feature>.plan.md`. Never change tests, page objects, skills o
 
 1. **Read what exists.**
     - The feature's sections in the skill: `references/flows.md`, `api.md`, `known-issues.md`.
-    - The app's docs, for the expected behaviour. Never read `../dojo.lms.lite/tests/`.
+    - The app's docs, for the expected behaviour. Never read the app's own tests.
     - Existing coverage: `grep -rnE "(E2E|API)-[0-9]{4}" tests specs`, and the area's specs, including tests that have
       no ID yet. Don't plan a scenario that is already covered; name its test in the overview instead.
 2. **Start the app** as `AGENTS.md` says ("Running the app while exploring"). If port 3106 is already in use before you
@@ -28,7 +28,8 @@ Write only `specs/<feature>.plan.md`. Never change tests, page objects, skills o
 3. **Explore** (see below).
 4. **Close the browser and stop the app**, even if exploration failed, and check that the port is free. The stopped
    server reports a failed exit code; that's expected.
-5. **Write the plan**, and check it against the list at the end.
+5. **Write the plan**, format it with `npx prettier --write specs/<feature>.plan.md` (`npm run check` covers plans too),
+   and check it against the list at the end.
 
 # Exploring
 
@@ -52,7 +53,8 @@ Always use your own session: `playwright-cli -s=planner ...`.
 
     `run-code` with `page.request.post(<full URL>)` sends no `Origin`.
 
-- This repo has no seed test: ignore the seed flow in the `playwright-cli` skill's `references/test-generation.md`.
+- `AGENTS.md` ("Claude tooling") says what to ignore in the `playwright-cli` skill's
+  `references/test-generation.md`.
 
 # Choosing scenarios
 
@@ -166,7 +168,7 @@ Use exactly this structure. The values are an example, checked in the app on 202
 
 **Scenarios**
 
-- Heading: number, `[ID]`, name. Continue the area's block of 100, or take the next free block for a new area. `E2E` and
+- Heading: number, `[ID]`, name. Continue the area's block of 100, or take the next free one as `AGENTS.md` says. `E2E` and
   `API` IDs of one area use the same block. Never renumber existing IDs.
 - `**Priority:**` is required, and in data-driven scenarios it's a table column. Sort each group and table from P1 to P3.
   Priorities stay in the plan; they aren't test tags.
@@ -195,4 +197,4 @@ Use exactly this structure. The values are an example, checked in the app on 202
 - The browser is closed and port 3106 is free.
 
 In your final reply, give the plan's path, the scenarios (ID, priority and name), everything under `## Findings`, and
-what you couldn't check.
+what you couldn't check. Point out every `**Possible bug:**` scenario: asking to generate it confirms the bug.

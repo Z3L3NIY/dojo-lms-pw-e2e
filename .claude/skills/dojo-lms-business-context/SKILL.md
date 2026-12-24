@@ -8,8 +8,10 @@ description: Business and domain context for Dojo LMS Lite (http://127.0.0.1:310
 This skill says **what the app is and how it behaves**, so tests check real rules with real data. How to write the code
 is in `AGENTS.md` and the skills listed in [Which skill to use next](#which-skill-to-use-next).
 
-Observed on **2026-12-23** in the running app (app commit `40ea40e`), through the browser and the HTTP API. Facts marked
-_(source)_ were only read in the source. If the app's commit has changed, re-check the values your test depends on.
+Observed on **2026-12-23** in the running app, through the browser and the HTTP API. Facts marked _(source)_ were only
+read in the source. Before relying on any fact here, run
+`git -C ../dojo.lms.lite diff --stat 24c7785 HEAD -- src scripts/seed.ts`. No output means that the facts still hold;
+otherwise re-check the values your test depends on.
 
 ## The application in one paragraph
 
@@ -40,15 +42,16 @@ Check `app/ui/pages/` and `tests/fixtures/` for the current list: page objects m
 
 ## Roles and access
 
-| Target                                  | Guest                           | Student, not enrolled             | Student, enrolled                 | Admin                             |
-| --------------------------------------- | ------------------------------- | --------------------------------- | --------------------------------- | --------------------------------- |
-| Catalog, published course page          | yes                             | yes                               | yes                               | yes                               |
-| Public page of a **draft** course       | 404                             | 404                               | 404                               | **404 too**; use `/admin/courses` |
-| `/dashboard`                            | redirect to `/sign-in`          | yes                               | yes                               | yes, lists only own enrolments    |
-| Lesson and files of a published course  | redirect to `/sign-in`; API 401 | redirect to `/courses`; API 403   | yes                               | yes, without enrolling            |
-| Lesson in a draft course; draft chapter | redirect to `/sign-in`; API 401 | 404                               | 404, not listed                   | yes (preview)                     |
-| `/admin/...`                            | redirect to `/sign-in`; API 401 | redirect to `/dashboard`; API 403 | redirect to `/dashboard`; API 403 | yes                               |
-| `/sign-in`, `/sign-up`                  | yes                             | redirect to `/dashboard`          | redirect to `/dashboard`          | redirect to `/dashboard`          |
+| Target                                 | Guest                           | Student, not enrolled             | Student, enrolled                 | Admin                             |
+| -------------------------------------- | ------------------------------- | --------------------------------- | --------------------------------- | --------------------------------- |
+| Catalog, published course page         | yes                             | yes                               | yes                               | yes                               |
+| Public page of a **draft** course      | 404                             | 404                               | 404                               | **404 too**; use `/admin/courses` |
+| `/dashboard`                           | redirect to `/sign-in`          | yes                               | yes                               | yes, lists only own enrolments    |
+| Lesson and files of a published course | redirect to `/sign-in`; API 401 | redirect to `/courses`; API 403   | yes                               | yes, without enrolling            |
+| Lesson in a draft course               | redirect to `/sign-in`; API 401 | 404                               | 404, not listed                   | yes (preview)                     |
+| Draft chapter of a published course    | redirect to `/sign-in`; API 401 | redirect to `/courses`; API 403   | 404, not listed                   | yes (preview)                     |
+| `/admin/...`                           | redirect to `/sign-in`; API 401 | redirect to `/dashboard`; API 403 | redirect to `/dashboard`; API 403 | yes                               |
+| `/sign-in`, `/sign-up`                 | yes                             | redirect to `/dashboard`          | redirect to `/dashboard`          | redirect to `/dashboard`          |
 
 - Sign-up always creates a `STUDENT`; a `role` sent in the body is ignored. No UI or API can create an admin.
 - Only the admin's header has the link `Керування курсами` [Course management].
@@ -146,4 +149,5 @@ Full list and possible app bugs: [known-issues.md](references/known-issues.md). 
 3. Check [known-issues.md](references/known-issues.md) for the area.
 4. If a value is missing here or may be out of date, check the docs, the source and the browser, in the order given in
    `AGENTS.md`.
-5. If you find new behaviour or a wrong fact, update this skill and its observation date.
+5. If you find new behaviour or a wrong fact, report it; don't edit this skill without the user's approval. With it,
+   update the observation date too.

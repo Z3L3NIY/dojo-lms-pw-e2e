@@ -1,14 +1,15 @@
 # Example — fixtures
 
-The complete target code of `tests/fixtures/`, except `api.ts`. Checked on 2026-12-23 against the running app
-(commit `40ea40e`), with type check and lint. When the real files exist, they are the reference and this file keeps only the specs.
+The complete target code of `tests/fixtures/`, except `api.ts`. Checked on 2026-12-23 against the running app,
+with type check and lint. When the real files exist, they win over the code here, and this file keeps
+only short templates.
 
 The code relies on these parts, whose final form belongs to other skills:
 
 - `@api` and `tests/fixtures/api.ts`: complete code in the `api-controller-creator` skill,
   `references/ExampleController.md`. The `…Request` methods return the raw response, so `cleanup.ts` can accept a 404.
-- `@data`: `seededUsers`, `createStudentCredentials()`, `messages`.
-- `env`: also `STUDENT_EMAIL`, `STUDENT_PASSWORD` and `FAIL_ON_CONSOLE_ERRORS: bool({ default: false })`.
+- `@data`: `seededUsers`, `createStudentCredentials()`, `messages`: same file, "Test data".
+- `env` (`@config`): also `STUDENT_EMAIL`, `STUDENT_PASSWORD` and `FAIL_ON_CONSOLE_ERRORS: bool({ default: false })`.
 
 ## Page objects
 
@@ -76,9 +77,9 @@ import {
     type SignUpData,
     type User,
 } from "@api";
+import { env } from "@config";
 import { createStudentCredentials } from "@data";
 import { getSession, type Session } from "@utils";
-import { env } from "../../app/config/env";
 import { test as cleanupTest } from "./cleanup";
 import { test as consoleTest } from "./console";
 import { createPageObjects, type Tab } from "./pages";
@@ -176,7 +177,7 @@ import { mkdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { request, type APIRequestContext } from "@playwright/test";
 import { UserController, type Credentials } from "@api";
-import { env } from "../../config/env";
+import { env } from "@config";
 
 export type Session = Awaited<ReturnType<APIRequestContext["storageState"]>>;
 
@@ -241,9 +242,9 @@ import {
     type APIResponse,
 } from "@playwright/test";
 import { CourseController, UserController } from "@api";
+import { env } from "@config";
 import { seededUsers } from "@data";
 import { getSession } from "@utils";
-import { env } from "../../app/config/env";
 
 type Cleanup = {
     addUser: (userId: string) => void;
@@ -324,8 +325,8 @@ async function deleteAll(deletions: Deletion[]): Promise<void> {
 
 ```typescript
 import { test as base, type BrowserContext } from "@playwright/test";
+import { env } from "@config";
 import { knownConsoleErrors, matchesRule, type ConsoleErrorRule } from "@utils";
-import { env } from "../../app/config/env";
 
 type ConsoleOptions = {
     /** Makes unignored console errors fail the test. */
@@ -483,7 +484,7 @@ import { expect, test } from "@fixtures";
 
 test.describe("Successful sign-up", () => {
     test(
-        "[E2E-0101] Sign up with valid data",
+        "[E2E-0103] Sign up with valid data",
         { tag: ["@e2e", "@sign-up"] },
         async ({ page, signUpPage, unregisteredStudent, cleanup }) => {
             await test.step("Sign up", async () => {
@@ -526,7 +527,7 @@ test.describe("Rejected sign-in", () => {
     });
 
     test(
-        "[E2E-0205] Unregistered email is rejected",
+        "[E2E-0207] Unregistered email is rejected",
         { tag: ["@e2e", "@sign-in"] },
         async ({ signInPage, unregisteredStudent }) => {
             await test.step("Sign in with an unregistered email", async () => {

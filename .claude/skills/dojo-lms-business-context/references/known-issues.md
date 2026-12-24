@@ -1,11 +1,12 @@
 # Known issues and quirks
 
-Observed 2026-12-23, app commit `40ea40e`. **B** = possible app bug: behaviour that contradicts the docs or looks
+Observed 2026-12-23. **B** = possible app bug: behaviour that contradicts the docs or looks
 unintended. **Q** = works as built, but breaks naive tests.
 
 For a B item, write the test for the **expected** behaviour and mark it `test.fail()` with a comment naming the item, or
-leave the case out. Never assert the buggy behaviour as correct. When the app fixes it, the test starts to pass,
-Playwright reports that, and you remove both the mark and the item here.
+leave the case out. Never assert the buggy behaviour as correct. When the app fixes it, the test starts to pass and
+Playwright reports that: change `test.fail` to `test` and report it. The item here is removed only with the user's
+approval.
 
 ## B1. Deleting a missing file returns 200
 

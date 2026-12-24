@@ -137,8 +137,8 @@ expect(response.status()).toBe(403);
   dispose of.
 
 **API tests check the status and the message**: `expect(response.status()).toBe(403)`, then
-`expect(await response.json()).toEqual({ error: messages.adminRightsRequired })`. Never use `response.ok()`. The app
-checks in a fixed order (Origin, session, role, body, resource, fields), so send a request that is wrong in one way only.
+`expect(await response.json()).toEqual({ error: messages.adminRightsRequired })`. Never use `response.ok()`. The order
+of checks is in `api.md`; send a request that is wrong in one way only.
 
 ## Rules
 
@@ -157,5 +157,5 @@ checks in a fixed order (Origin, session, role, body, resource, fields), so send
 4. Stop the app if it's running, then run `npm run check` and the specs that use the method
    (`PLAYWRIGHT_HTML_OPEN=never npx playwright test --project=chromium <spec file>`). If no spec uses it yet, say that it
    hasn't been checked against the app.
-5. If the app answers differently from `api.md`, update `api.md` and its observation date.
+5. If the app answers differently from `api.md`, report it; don't edit `api.md` without the user's approval.
 6. Change other controllers, tests and config only if that's part of the task.

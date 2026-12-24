@@ -13,28 +13,37 @@ tests check the old build.
 
 ## Sources of truth
 
-- `../dojo.lms.lite` is **read-only** for agents: never modify it.
+- `../dojo.lms.lite` is **read-only** for agents: never modify it. Only `npm run app:build` may write there.
 - Docs (`docs/documentation/lms.md`: behaviour and HTTP API; `exercises.md`; `docs/testing/capstone.md`) say how the
   app **should** behave.
 - Source (`src/`, `scripts/seed.ts`) says what it actually does: routes, roles, validation, exact messages, seed data.
 - The browser (`playwright-cli`) shows what actually renders. Check every value there before asserting it.
-- When docs and source disagree, report it as a possible app bug; don't write the test to match the code.
-- Never read the app's own tests (`../dojo.lms.lite/tests/`), so these tests stay independent.
+- When docs and app disagree, it's a possible app bug: report it, and never write a test to match the code. Only the
+  user confirms bugs. For a confirmed one, test the documented behaviour with `test.fail()` and a comment naming the
+  item. Confirmed means it's in `known-issues.md`, or it's a `**Possible bug:**` in a plan the user asked to generate.
+  Otherwise leave the failing test as it is.
+- Never change facts in `dojo-lms-business-context` without the user's approval: report the file, the section and what
+  you observed.
+- Never read the app's own tests (`tests/` and `src/**/*.test.ts` in `../dojo.lms.lite`), so these tests stay
+  independent.
 
 ## Commands
 
 ```bash
 npm ci && npx playwright install chromium     # setup; also `npm ci` in ../dojo.lms.lite and `cp .env.example .env`
+npm install -g @playwright/cli@latest          # setup for agents: the playwright-cli command
 npm run app:build                              # rebuild the app under test
 npm run test:fresh                             # rebuild the app, then run all tests
 PLAYWRIGHT_HTML_OPEN=never npx playwright test --project=chromium                  # all tests (use this form from agents)
 PLAYWRIGHT_HTML_OPEN=never npx playwright test --project=chromium <spec file>      # one file
 PLAYWRIGHT_HTML_OPEN=never npx playwright test --project=chromium -g "E2E-0201"    # one test by ID
 PLAYWRIGHT_HTML_OPEN=never npx playwright test --project=chromium --grep @sign-in  # by tag
-FAIL_ON_CONSOLE_ERRORS=true npx playwright test --project=chromium                 # fail on unignored console errors
+PLAYWRIGHT_HTML_OPEN=never FAIL_ON_CONSOLE_ERRORS=true npx playwright test --project=chromium  # fail on unignored console errors
 npm run check                                  # lint + format check + type check, the same as CI
 ```
 
+- Run these commands in Bash: `VAR=value command` doesn't work in PowerShell. Agents use `app:build` and then the
+  `PLAYWRIGHT_HTML_OPEN=never` form instead of `test:fresh`, which can open the HTML report and wait.
 - Always pass `--project=chromium`. It's the only project today, and the flag keeps commands correct if more are added.
 - `workers: 2` is deliberate: the app checks at most 2 passwords at once and answers 429 to the rest. Don't raise it.
 - CI (`.github/workflows/playwright.yml`) is manual (`workflow_dispatch`). It checks out both repos side by side, builds
@@ -44,23 +53,26 @@ npm run check                                  # lint + format check + type chec
 
 The planner, the generator and page-object work need a running app for `playwright-cli`:
 
-1. Start it in the background with `npm run app:serve`: the same server, port and seed as the tests. Open full URLs
+1. Check that port 3106 is free. If it's in use, someone else started that process: don't kill it, stop and report it.
+2. Check for an old build: `find ../dojo.lms.lite/src -type f -newer ../dojo.lms.lite/.next/BUILD_ID`. If it lists any
+   files, run `npm run app:build` once and say so in your reply.
+3. Start it in the background with `npm run app:serve`: the same server, port and seed as the tests. Open full URLs
    (`http://127.0.0.1:3106/...`).
-2. **Before any `playwright test` run, stop it** by killing the process listening on port 3106. The wrapper then
-   deletes its temporary database and exits. Then check that the port is free.
+4. **Before any `playwright test` run, stop the server you started** by killing the process listening on port 3106. The
+   wrapper then deletes its temporary database and exits. Then check that the port is free.
     - Windows (from Bash):
       `powershell.exe -NoProfile -Command "Stop-Process -Id (Get-NetTCPConnection -LocalPort 3106 -State Listen).OwningProcess -Force"`
     - Linux/macOS: `kill $(lsof -ti tcp:3106 -sTCP:LISTEN)`
     - Fallback: kill the wrapper's process tree (`taskkill /pid <pid> /T /F`). Its folder is deleted at the next start.
-3. Only one agent uses the server at a time, never while tests are running. `reuseExistingServer` stays `false`, so a
+5. Only one agent uses the server at a time, never while tests are running. `reuseExistingServer` stays `false`, so a
    forgotten server makes test runs fail loudly instead of being reused.
-4. Every start has a fresh database: after a restart, sign in again and rebuild the state you need.
+6. Every start has a fresh database: after a restart, sign in again and rebuild the state you need.
 
 ## Architecture
 
 ESM project. `tsconfig.json` uses `moduleResolution: "bundler"`: imports have no file endings, folders are imported
-through their `index.ts`, and these aliases exist: `@pages`, `@components`, `@api`, `@fixtures`, `@data`, `@utils`
-(`@modals` once that layer exists).
+through their `index.ts`, and these aliases exist: `@pages`, `@components`, `@api`, `@fixtures`, `@data`, `@utils`,
+`@config` (`@modals` once that layer exists).
 
 - **`app/ui/pages/`** (`@pages`): page objects. Each page is a folder `<Name>Page/` with `<Name>Page.ts` (extends
   `BasePage`, sets a path-only `url`, holds actions and a public `readonly locators`), `<Name>PageLocators.ts` (extends
@@ -75,7 +87,8 @@ through their `index.ts`, and these aliases exist: `@pages`, `@components`, `@ap
 - **`app/ui/modals/`** (`@modals`): created with the app's first real dialog. The native `window.confirm` before
   deletes is handled inside the action with `page.once("dialog", ...)`.
 - Dependencies go pages → modals → components, never upward. Inside `app/ui`, import other layers through their barrel
-  with relative paths and same-folder files directly. Tests and fixtures use the aliases.
+  and same-folder files directly.
+- Tests, fixtures and `app/utils/` use the aliases. `app/api/` and `app/ui/` import other layers by relative path.
 - **`app/api/`** (`@api`): controllers over `APIRequestContext` for the app's JSON API
   (`Content-Type: application/json`, `Origin: <BASE_URL>`, session cookie `dojo_session`). For each endpoint there are
   two methods:
@@ -86,9 +99,8 @@ through their `index.ts`, and these aliases exist: `@pages`, `@components`, `@ap
     Endpoints and headers live only in controllers. There is one controller per resource, extending `BaseController`, with
     its types in `<Name>Controller.types.ts`. Tests get controllers from the fixtures in `api.ts`, never with `new`.
 
-- **`app/config/env.ts`**: validated environment variables (`BASE_URL`, `ADMIN_*`, `STUDENT_*`,
-  `FAIL_ON_CONSOLE_ERRORS`). `.env.example`
-  lists every variable.
+- **`app/config/`** (`@config`): `env`, the validated environment variables (`BASE_URL`, `ADMIN_*`, `STUDENT_*`,
+  `FAIL_ON_CONSOLE_ERRORS`), defined in `env.ts`. `.env.example` lists every variable.
 - **`app/utils/`** (`@utils`): generic helpers without test data (session caching, console filtering). Created with
   its first helper.
 - **`tests/fixtures/`** (`@fixtures`): one file per concern, merged with `mergeTests` in `index.ts`:
@@ -118,8 +130,9 @@ through their `index.ts`, and these aliases exist: `@pages`, `@components`, `@ap
 - Use one spec file per plan group (scenarios that share a start route and sign-in state): a `describe` named after
   the group, `test.use(...)` at the top, data-driven loops inside.
 - Titles look like `[E2E-0201] Scenario name` (API specs: `[API-0201] ...`). IDs are unique across the repo, in blocks
-  of 100 per area: sign-up 01xx, sign-in 02xx, sign-out 03xx, session 04xx; a new area takes the next free block. Never
-  renumber. In data-driven tests, each row carries its own `testId`.
+  of 100 per area: sign-up 01xx, sign-in 02xx, sign-out 03xx, session 04xx, courses 05xx, enrolment 06xx. A new area
+  takes the next block that isn't in this list, `tests/` or `specs/`; the generator adds it here. IDs in the skills' and
+  agents' examples are only illustrations. Never renumber. In data-driven tests, each row carries its own `testId`.
 - Put tags in the details argument: `{ tag: ["@e2e", "@sign-in"] }` (`@api` instead of `@e2e` for API specs), in
   kebab case. Add `@smoke`/`@regression` only when justified.
 - Wrap each logical step in `test.step("...")`, using the plan's wording.
@@ -167,14 +180,16 @@ English translation in brackets where it helps.
 - Agents: `playwright-test-planner` (writes `specs/<feature>.plan.md`), `playwright-test-generator` (turns a plan into
   specs and page-object changes), `playwright-test-healer` (runs tests with `--project=chromium` and debugs with
   `--debug=cli` + `playwright-cli attach`).
-- There's no seed test: plans state each group's start route and sign-in state in a `**Start:**` line. Ignore the seed
-  flow in `playwright-cli`'s `references/test-generation.md`.
+- There's no seed test: plans state each group's start route and sign-in state in a `**Start:**` line. In
+  `playwright-cli`'s `references/test-generation.md`, ignore the seed flow, its plan format, "one test per file",
+  `test.fixme`, and changing the plan to match the app's behaviour.
 
 ## Current state (migration checklist; delete this section when it's empty)
 
 Where existing code differs from the rules above, follow the rules; don't copy the old pattern.
 
-- [ ] `tsconfig.json`: `module: "Preserve"`, `moduleResolution: "bundler"`, aliases; remove `.js` import endings.
+- [ ] `tsconfig.json`: `module: "Preserve"`, `moduleResolution: "bundler"`, aliases; `app/config/index.ts`; remove `.js`
+      import endings.
 - [ ] Pages: `BasePage.ts`/`BasePageLocators.ts` at the layer root, `url` + `open()`, plural `…Locators`, barrels;
       remove `getUrl`/`getCurrentPage`; remove the sign-in locators copied into `CoursesPageLocator` and `loginButton`
       from `DashboardPageLocator`.
@@ -184,17 +199,18 @@ Where existing code differs from the rules above, follow the rules; don't copy t
 - [ ] Fixtures: split `tests/fixtures/fixtures.ts` into `pages.ts`, `auth.ts`, `api.ts`, `cleanup.ts`, `console.ts`
       and `index.ts`; rename `unregisteredUser`/`registeredUser`/`signedInUser`; multi-tab tests without
       `new XPage(page)`. The target code is in the `playwright-fixtures` skill (`references/fixtures-example.md`; `api.ts`
-      is in the `api-controller-creator` example); afterwards, cut that file down to its specs and point the
-      skill to the real files.
+      is in the `api-controller-creator` example).
 - [ ] CI: add `STUDENT_EMAIL` and `STUDENT_PASSWORD` to the test step in `.github/workflows/playwright.yml`. Otherwise
       CI fails as soon as `env.ts` requires them.
 - [ ] API: `BaseController`, `UserController` and `CourseController` with typed and `…Request` methods, types files,
-      `app/api/index.ts`. The target code is in the `api-controller-creator` skill (`references/ExampleController.md`);
-      afterwards, cut that file down to its specs and point the skill to the real files.
+      `app/api/index.ts`. The target code is in the `api-controller-creator` skill (`references/ExampleController.md`).
 - [ ] Data: `tests/data/` (`users.ts`, `courses.ts`, `messages.ts`), area `*.data.ts`; `STUDENT_EMAIL`,
       `STUDENT_PASSWORD` and `FAIL_ON_CONSOLE_ERRORS` in `env.ts` and `.env.example`; remove the root `utils/` folder.
 - [ ] Specs: split per plan group; IDs, tags, `test.step`; inline Ukrainian messages moved to data; imports from
       `@fixtures`.
 - [ ] `.gitignore`: add `.auth/`.
-- [ ] README: remove the false claim that tests run in "Chromium, Firefox and WebKit".
+- [ ] README: remove the false claim that tests run in "Chromium, Firefox and WebKit"; list all skills and agents, not
+      only `playwright-cli`.
+- [ ] Skill examples: cut each one down to a short template per pattern, and link to the real files for shared code (base
+      classes, fixtures, helpers). If a template and the real code differ, the real code wins.
 - [ ] Empty spec files: `tests/e2e/courses/courses.spec.ts`, `tests/e2e/dashboard/dashboard.spec.ts`.
