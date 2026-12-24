@@ -169,7 +169,7 @@ contains typographic characters such as `’`.
 
 Where existing code differs from the rules above, follow the rules; don't copy the old pattern.
 
-- [ ] `tsconfig.json`: the remaining aliases (`@pages`, `@components`, `@api`, `@fixtures`, `@data`, `@utils`), each
+- [ ] `tsconfig.json`: the remaining aliases (`@pages`, `@components`, `@fixtures`, `@data`, `@utils`), each
       added together with its barrel.
 - [ ] Pages: `BasePage.ts`/`BasePageLocators.ts` at the layer root, `url` + `open()`, plural `…Locators`, barrels;
       remove `getUrl`/`getCurrentPage`; remove the sign-in locators copied into `CoursesPageLocator` and `loginButton`
@@ -183,8 +183,8 @@ Where existing code differs from the rules above, follow the rules; don't copy t
       is in the `api-controller-creator` example).
 - [ ] CI: add `STUDENT_EMAIL` and `STUDENT_PASSWORD` to the test step in `.github/workflows/playwright.yml`. Otherwise
       CI fails as soon as `env.ts` requires them.
-- [ ] API: `BaseController`, `UserController` and `CourseController`, only with the methods that tests and fixtures use, types files,
-      `app/api/index.ts`. The target code is in the `api-controller-creator` skill (`references/ExampleController.md`).
+- [ ] API: `CourseController`, and `signIn` and `deleteUser` in `UserController`, each once a test or fixture uses it
+      (the new fixtures do). The target code is in the `api-controller-creator` skill (`references/ExampleController.md`).
 - [ ] Data: `tests/data/` (`users.ts`, `courses.ts`, `messages.ts`), area `*.data.ts`; `STUDENT_EMAIL`,
       `STUDENT_PASSWORD` and `FAIL_ON_CONSOLE_ERRORS` in `env.ts` and `.env.example`; remove the root `utils/` folder.
 - [ ] Specs: split per plan group; IDs, tags, `test.step`; inline Ukrainian messages moved to data; imports from

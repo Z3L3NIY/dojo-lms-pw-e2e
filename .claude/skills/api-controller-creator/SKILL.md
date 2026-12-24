@@ -8,9 +8,7 @@ description: Create or extend the API controllers of this repo (app/api/) for th
 Controllers wrap the app's documented JSON API. They're the only place with endpoints and headers. Tests use them to
 prepare data and to test the API itself.
 
-`references/ExampleController.md` holds complete code, checked against the running app. Until the "Current state"
-checklist in `AGENTS.md` is done, `app/api/` may still hold only an old `UserController.ts`: follow the example, not the
-old code.
+`references/ExampleController.md` holds complete code, checked against the running app.
 
 Endpoints, bodies, statuses and messages are in `dojo-lms-business-context`, `references/api.md`.
 

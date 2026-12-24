@@ -194,7 +194,10 @@ test("Sign-in is blocked after 20 attempts with the same email", async ({
 }) => {
     const { email, password } = unregisteredUser;
     for (let attempt = 1; attempt <= 20; attempt++) {
-        const response = await userController.signIn({ email, password });
+        const response = await userController.signInRequest({
+            email,
+            password,
+        });
         expect(response.status(), `attempt ${attempt}`).toBe(401);
     }
 

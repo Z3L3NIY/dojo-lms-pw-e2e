@@ -1,0 +1,68 @@
+import type { APIRequestContext, APIResponse } from "@playwright/test";
+import { env } from "@config";
+
+export type RequestOptions = {
+    /** Replaces a default header, or removes it with `undefined`. */
+    headers?: { Origin?: string; "Content-Type"?: string; Cookie?: string };
+};
+
+type RequestContent = {
+    /** JSON body. A string is sent unchanged, so it can be broken JSON. */
+    data?: unknown;
+    multipart?: NonNullable<
+        Parameters<APIRequestContext["fetch"]>[1]
+    >["multipart"];
+    params?: Record<string, string>;
+};
+
+// The app's documented JSON API. The session is the `dojo_session` cookie of the request context.
+export abstract class BaseController {
+    protected readonly request: APIRequestContext;
+
+    constructor(request: APIRequestContext) {
+        this.request = request;
+    }
+
+    /** Sends one request with the headers the app requires, and returns the raw response. */
+    protected async send(
+        method: "GET" | "POST" | "PATCH" | "DELETE",
+        url: string,
+        { data, multipart, params }: RequestContent = {},
+        { headers }: RequestOptions = {},
+    ): Promise<APIResponse> {
+        const allHeaders = {
+            ...(method !== "GET" && { Origin: new URL(env.BASE_URL).origin }),
+            ...(data !== undefined && { "Content-Type": "application/json" }),
+            ...headers,
+        };
+
+        return this.request.fetch(url, {
+            method,
+            params,
+            multipart,
+            data: data === undefined ? undefined : toBody(data),
+            headers: Object.fromEntries(
+                Object.entries(allHeaders).filter(
+                    (header): header is [string, string] =>
+                        header[1] !== undefined,
+                ),
+            ),
+        });
+    }
+
+    /** Fails with the server's answer, so a broken setup explains itself. */
+    protected async checkStatus(
+        response: APIResponse,
+        expected: number,
+    ): Promise<void> {
+        if (response.status() === expected) return;
+        throw new Error(
+            `${response.url()} answered ${response.status()} instead of ${expected}: ${await response.text()}`,
+        );
+    }
+}
+
+/** A Buffer, because Playwright would turn the string `{bad` into the valid JSON `"{bad"`. */
+function toBody(data: unknown): Buffer {
+    return Buffer.from(typeof data === "string" ? data : JSON.stringify(data));
+}

@@ -4,10 +4,7 @@ import { SignUpPage } from "../../app/ui/pages/SignUpPage/SignUpPage";
 import { DashboardPage } from "../../app/ui/pages/DashboardPage/DashboardPage";
 import { CoursesPage } from "../../app/ui/pages/CoursesPage/CoursesPage";
 import { HeaderComponent } from "../../app/ui/components/HeaderComponent/HeaderComponent";
-import {
-    UserController,
-    type UserResponse,
-} from "../../app/api/UserController";
+import { UserController, type User } from "@api";
 import {
     createUserCredentials,
     type UserCredentials,
@@ -15,7 +12,7 @@ import {
 
 const SESSION_COOKIE = "dojo_session";
 
-type RegisteredUser = UserResponse["user"] & {
+type RegisteredUser = User & {
     password: string;
     sessionCookie: Cookie;
 };
@@ -78,10 +75,7 @@ const test = base.extend<CustomFixtures>({
         { request, userController, unregisteredUser },
         use,
     ) => {
-        const response = await userController.signUp(unregisteredUser);
-        expect(response.status()).toBe(201);
-
-        const { user }: UserResponse = await response.json();
+        const user = await userController.signUp(unregisteredUser);
         expect(user.name).toBe(unregisteredUser.name);
         expect(user.email).toBe(unregisteredUser.email);
 

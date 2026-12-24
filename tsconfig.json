@@ -12,6 +12,7 @@
     "verbatimModuleSyntax": true,
     "allowJs": true,
     "paths": {
+      "@api": ["./app/api/index.ts"],
       "@config": ["./app/config/index.ts"]
     }
   },
