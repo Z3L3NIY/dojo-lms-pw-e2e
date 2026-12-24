@@ -16,6 +16,8 @@ tests check the old build.
 - `../dojo.lms.lite` is **read-only** for agents: never modify it. Only `npm run app:build` may write there.
 - Docs (`docs/documentation/lms.md`: behaviour and HTTP API; `exercises.md`; `docs/testing/capstone.md`) say how the
   app **should** behave.
+- `docs/network/` in the app repo is a recording of one student's journey. Like the browser, it shows what the app did,
+  not what is right.
 - Source (`src/`, `scripts/seed.ts`) says what it actually does: routes, roles, validation, exact messages, seed data.
 - The browser (`playwright-cli`) shows what actually renders. Check every value there before asserting it.
 - When docs and app disagree, it's a possible app bug: report it, and never write a test to match the code. Only the
@@ -60,7 +62,8 @@ The planner, the generator and page-object work need a running app for `playwrig
    files, or `BUILD_ID` doesn't exist, run `npm run app:build` once and say so in your reply.
 3. Start it in the background with `npm run app:serve`: the same server, port and seed as the tests. Wait until
    it's ready: `curl -sf --retry 60 --retry-connrefused --retry-delay 1 http://127.0.0.1:3106/api/health`. Open full
-   URLs (`http://127.0.0.1:3106/...`).
+   URLs (`http://127.0.0.1:3106/...`). Run `playwright-cli` from the repo root: its snapshots and logs go to
+   `.playwright-cli/`, which git ignores.
 4. **Before any `playwright test` run, stop the server you started** by killing the process listening on port 3106. The
    wrapper then deletes its temporary database and exits. Then check that the port is free.
     - Windows (from Bash):
