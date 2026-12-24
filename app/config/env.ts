@@ -18,4 +18,11 @@ export const env = cleanEnv(process.env, {
     ADMIN_PASSWORD: str({
         desc: "Password of the seeded admin. See .env.example.",
     }),
+    STUDENT_EMAIL: email({
+        desc: "Email of the seeded student. See .env.example.",
+    }),
+    STUDENT_PASSWORD: str({
+        desc: "Password of the seeded student. See .env.example.",
+    }),
+    FAIL_ON_CONSOLE_ERRORS: bool({ default: false }),
 });

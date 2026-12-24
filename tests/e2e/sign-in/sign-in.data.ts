@@ -1,13 +1,10 @@
-import type { UserCredentials } from "../../../utils/create-user-credentials";
-
-type SignInCredentials = Pick<UserCredentials, "email" | "password">;
-
-export const INVALID_CREDENTIALS_ERROR = "Неправильний email або пароль";
+import type { Credentials } from "@api";
+import { messages } from "@data";
 
 export const clientValidationCases: {
     title: string;
-    overrides: Partial<SignInCredentials>;
-    invalidField: keyof SignInCredentials;
+    overrides: Partial<Credentials>;
+    invalidField: keyof Credentials;
 }[] = [
     {
         title: "Email without @ is blocked",
@@ -33,12 +30,12 @@ export const clientValidationCases: {
 
 export const serverValidationCases: {
     title: string;
-    overrides: Partial<SignInCredentials>;
+    overrides: Partial<Credentials>;
     error: string;
 }[] = [
     {
         title: "Email a@b is rejected by the server",
         overrides: { email: "a@b" },
-        error: "Вкажіть коректний email",
+        error: messages.invalidEmail,
     },
 ];

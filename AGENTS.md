@@ -169,7 +169,7 @@ contains typographic characters such as `’`.
 
 Where existing code differs from the rules above, follow the rules; don't copy the old pattern.
 
-- [ ] `tsconfig.json`: the remaining aliases (`@pages`, `@components`, `@fixtures`, `@data`, `@utils`), each
+- [ ] `tsconfig.json`: the remaining aliases (`@pages`, `@components`, `@fixtures`, `@utils`), each
       added together with its barrel.
 - [ ] Pages: `BasePage.ts`/`BasePageLocators.ts` at the layer root, `url` + `open()`, plural `…Locators`, barrels;
       remove `getUrl`/`getCurrentPage`; remove the sign-in locators copied into `CoursesPageLocator` and `loginButton`
@@ -181,14 +181,10 @@ Where existing code differs from the rules above, follow the rules; don't copy t
       and `index.ts`; rename `unregisteredUser`/`registeredUser`/`signedInUser`; multi-tab tests without
       `new XPage(page)`. The target code is in the `playwright-fixtures` skill (`references/fixtures-example.md`; `api.ts`
       is in the `api-controller-creator` example).
-- [ ] CI: add `STUDENT_EMAIL` and `STUDENT_PASSWORD` to the test step in `.github/workflows/playwright.yml`. Otherwise
-      CI fails as soon as `env.ts` requires them.
 - [ ] API: `CourseController`, and `signIn` and `deleteUser` in `UserController`, each once a test or fixture uses it
       (the new fixtures do). The target code is in the `api-controller-creator` skill (`references/ExampleController.md`).
-- [ ] Data: `tests/data/` (`users.ts`, `courses.ts`, `messages.ts`), area `*.data.ts`; `STUDENT_EMAIL`,
-      `STUDENT_PASSWORD` and `FAIL_ON_CONSOLE_ERRORS` in `env.ts` and `.env.example`; remove the root `utils/` folder.
-- [ ] Specs: split per plan group; IDs, tags, `test.step`; inline Ukrainian messages moved to data; imports from
-      `@fixtures`.
+- [ ] Data: `tests/data/courses.ts`, together with `CourseController`, whose types it uses.
+- [ ] Specs: split per plan group; IDs, tags, `test.step`; imports from `@fixtures`.
 - [ ] ESLint, after the specs are migrated: report as errors `test`/`expect` imported from `@playwright/test` in specs,
       `new XPage(...)` in specs, tests without tags, and `force: true`.
 - [ ] README: remove the false claim that tests run in "Chromium, Firefox and WebKit"; list all skills and agents, not

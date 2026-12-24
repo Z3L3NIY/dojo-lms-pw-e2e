@@ -1,10 +1,6 @@
-import { env } from "@config";
+import { messages, seededUsers } from "@data";
 import { test, expect } from "../../fixtures/fixtures";
-import {
-    clientValidationCases,
-    INVALID_CREDENTIALS_ERROR,
-    serverValidationCases,
-} from "./sign-in.data";
+import { clientValidationCases, serverValidationCases } from "./sign-in.data";
 
 test("Sign-In page opens by link in header", async ({
     page,
@@ -39,10 +35,7 @@ test("Sign in with valid Admin credentials", async ({
     headerComponent,
 }) => {
     await signInPage.open();
-    await signInPage.signIn({
-        email: env.ADMIN_EMAIL,
-        password: env.ADMIN_PASSWORD,
-    });
+    await signInPage.signIn(seededUsers.admin);
 
     await expect(page).toHaveURL("/dashboard");
     await expect(headerComponent.locators.username).toHaveText("Адміністратор");
@@ -106,7 +99,7 @@ test("Sign-in with wrong password is rejected", async ({
     });
 
     await expect(signInPage.locators.errorMessage).toHaveText(
-        INVALID_CREDENTIALS_ERROR,
+        messages.invalidCredentials,
     );
     await expect(page).toHaveURL("/sign-in");
     await expect(headerComponent.locators.signInLink).toBeVisible();
@@ -122,7 +115,7 @@ test("Sign-in with unregistered email is rejected", async ({
     await signInPage.signIn(unregisteredUser);
 
     await expect(signInPage.locators.errorMessage).toHaveText(
-        INVALID_CREDENTIALS_ERROR,
+        messages.invalidCredentials,
     );
     await expect(page).toHaveURL("/sign-in");
     await expect(headerComponent.locators.signInLink).toBeVisible();
@@ -205,7 +198,7 @@ test("Sign-in is blocked after 20 attempts with the same email", async ({
     await signInPage.signIn({ email, password });
 
     await expect(signInPage.locators.errorMessage).toHaveText(
-        "Забагато спроб. Повторіть через 15 хвилин",
+        messages.tooManyAttempts,
     );
     await expect(page).toHaveURL("/sign-in");
 });

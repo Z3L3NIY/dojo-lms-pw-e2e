@@ -1,10 +1,11 @@
-import type { UserCredentials } from "../../../utils/create-user-credentials";
+import type { SignUpData } from "@api";
+import { messages } from "@data";
 
 type Field = "name" | "email" | "password";
 
 export const clientValidationCases: {
     title: string;
-    overrides: Partial<UserCredentials>;
+    overrides: Partial<SignUpData>;
     invalidField: Field;
 }[] = [
     {
@@ -41,17 +42,17 @@ export const clientValidationCases: {
 
 export const serverValidationCases: {
     title: string;
-    overrides: Partial<UserCredentials>;
+    overrides: Partial<SignUpData>;
     error: string;
 }[] = [
     {
         title: "Email a@b is rejected by the server",
         overrides: { email: "a@b" },
-        error: "Вкажіть коректний email",
+        error: messages.invalidEmail,
     },
     {
         title: "Name of only spaces is rejected by the server",
         overrides: { name: "   " },
-        error: "Вкажіть ім’я",
+        error: messages.invalidName,
     },
 ];

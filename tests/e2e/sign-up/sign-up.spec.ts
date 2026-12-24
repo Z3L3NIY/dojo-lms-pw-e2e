@@ -1,3 +1,4 @@
+import { messages } from "@data";
 import { test, expect } from "../../fixtures/fixtures";
 import { clientValidationCases, serverValidationCases } from "./sign-up.data";
 
@@ -133,7 +134,7 @@ test("User with duplicate email can not be signed up", async ({
     });
 
     await expect(signUpPage.locators.errorMessage).toHaveText(
-        "Цей email уже зареєстровано",
+        messages.emailTaken,
     );
     await expect(page).toHaveURL("/sign-up");
     await expect(headerComponent.locators.signInLink).toBeVisible();

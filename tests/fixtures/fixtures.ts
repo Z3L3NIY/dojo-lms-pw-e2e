@@ -4,11 +4,8 @@ import { SignUpPage } from "../../app/ui/pages/SignUpPage/SignUpPage";
 import { DashboardPage } from "../../app/ui/pages/DashboardPage/DashboardPage";
 import { CoursesPage } from "../../app/ui/pages/CoursesPage/CoursesPage";
 import { HeaderComponent } from "../../app/ui/components/HeaderComponent/HeaderComponent";
-import { UserController, type User } from "@api";
-import {
-    createUserCredentials,
-    type UserCredentials,
-} from "../../utils/create-user-credentials";
+import { UserController, type SignUpData, type User } from "@api";
+import { createStudentCredentials } from "@data";
 
 const SESSION_COOKIE = "dojo_session";
 
@@ -27,7 +24,7 @@ type CustomFixtures = {
 
     userController: UserController;
 
-    unregisteredUser: UserCredentials;
+    unregisteredUser: SignUpData;
 
     registeredUser: RegisteredUser;
     signedInUser: RegisteredUser;
@@ -68,7 +65,7 @@ const test = base.extend<CustomFixtures>({
     },
 
     unregisteredUser: async ({}, use) => {
-        await use(createUserCredentials());
+        await use(createStudentCredentials());
     },
 
     registeredUser: async (
