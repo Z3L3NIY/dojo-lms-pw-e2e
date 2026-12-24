@@ -63,6 +63,33 @@ export default [
             "playwright/no-useless-await": "warn",
             "playwright/prefer-web-first-assertions": "warn",
             "playwright/no-networkidle": "error",
+            "playwright/no-force-option": "error",
+        },
+    },
+    {
+        files: ["**/*.spec.ts"],
+        rules: {
+            "playwright/require-tags": "error",
+            "no-restricted-imports": [
+                "error",
+                {
+                    paths: [
+                        {
+                            name: "@playwright/test",
+                            importNames: ["default", "test", "expect"],
+                            message: "Import test and expect from @fixtures.",
+                        },
+                    ],
+                },
+            ],
+            "no-restricted-syntax": [
+                "error",
+                {
+                    selector: "NewExpression[callee.name=/Page$/]",
+                    message:
+                        "Use the page object's fixture (tests/fixtures/pages.ts).",
+                },
+            ],
         },
     },
 ];

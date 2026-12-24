@@ -171,9 +171,6 @@ Where existing code differs from the rules above, follow the rules; don't copy t
 
 - [ ] Data: `tests/data/courses.ts`, together with `createCourse` in `CourseController`, whose types it uses: with the
       first course test.
-- [ ] Specs: split per plan group; IDs, tags, `test.step`; `ignoredConsoleErrors` for rejected input.
-- [ ] ESLint, after the specs are migrated: report as errors `test`/`expect` imported from `@playwright/test` in specs,
-      `new XPage(...)` in specs, tests without tags, and `force: true`.
 - [ ] README: remove the false claim that tests run in "Chromium, Firefox and WebKit"; list all skills and agents, not
       only `playwright-cli`.
 - [ ] Skill examples: cut each one down to a short template per pattern, and link to the real files for shared code (base
