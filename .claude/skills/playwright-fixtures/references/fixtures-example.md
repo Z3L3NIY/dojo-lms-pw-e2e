@@ -76,12 +76,16 @@ import { expect, test } from "@fixtures";
 
 test.describe("Successful sign-up", () => {
     test(
-        "[E2E-0103] Sign-up with valid name, email and password",
+        "[E2E-0104] Sign-up with minimal lengths name (2) and password (8) signs the student in",
         { tag: ["@e2e", "@sign-up"] },
         async ({ page, signUpPage, unregisteredStudent, cleanup }) => {
             await test.step("Sign up", async () => {
                 await signUpPage.open();
-                const userId = await signUpPage.signUp(unregisteredStudent);
+                const userId = await signUpPage.signUp({
+                    ...unregisteredStudent,
+                    name: "Ян",
+                    password: "Temp123!",
+                });
                 cleanup.addUser(userId);
 
                 await expect(page).toHaveURL("/dashboard");
@@ -113,12 +117,15 @@ test.describe("Rejected sign-in", () => {
         });
 
         test(
-            "[E2E-0207] Sign-in with unregistered email is rejected",
+            "[E2E-0206] Sign-in with wrong password is rejected",
             { tag: ["@e2e", "@sign-in"] },
-            async ({ signInPage, unregisteredStudent }) => {
-                await test.step("Sign in with an unregistered email", async () => {
+            async ({ signInPage, registeredStudent }) => {
+                await test.step("Sign in with a wrong password", async () => {
                     await signInPage.open();
-                    await signInPage.signIn(unregisteredStudent);
+                    await signInPage.signIn({
+                        email: registeredStudent.email,
+                        password: "Wrong1234!",
+                    });
                 });
 
                 await test.step("The error appears", async () => {
@@ -139,7 +146,7 @@ import { expect, test } from "@fixtures";
 
 test.describe("Session persistence", () => {
     test(
-        "[E2E-0402] Session survives opening new tab",
+        "[E2E-0401] Session survives reload and opening new tab",
         { tag: ["@e2e", "@session"] },
         async ({ signedInStudent, openNewTab }) => {
             await test.step("Open the dashboard in a new tab", async () => {

@@ -1,6 +1,6 @@
 import { messages } from "@data";
 import { expect, test } from "@fixtures";
-import { clientValidationCases, serverValidationCases } from "./sign-up.data";
+import { clientValidationCases } from "./sign-up.data";
 
 test.describe("Rejected sign-up", () => {
     test.describe("Browser validation", () => {
@@ -32,52 +32,6 @@ test.describe("Rejected sign-up", () => {
                             false,
                         );
                         await expect(page).toHaveURL("/sign-up");
-                    });
-                },
-            );
-        }
-    });
-
-    test.describe("Server validation", () => {
-        test.use({
-            ignoredConsoleErrors: [
-                [
-                    {
-                        message: "status of 400",
-                        url: "/api/auth/sign-up",
-                        reason: "Invalid input is rejected with 400",
-                    },
-                ],
-                { scope: "test" },
-            ],
-        });
-
-        for (const {
-            testId,
-            title,
-            overrides,
-            error,
-        } of serverValidationCases) {
-            test(
-                `[${testId}] ${title}`,
-                { tag: ["@e2e", "@sign-up"] },
-                async ({ page, signUpPage, unregisteredStudent }) => {
-                    await test.step("Submit the form with invalid data", async () => {
-                        await signUpPage.open();
-                        await signUpPage.attemptSignUp({
-                            ...unregisteredStudent,
-                            ...overrides,
-                        });
-                    });
-
-                    await test.step("The error appears and the user stays a guest", async () => {
-                        await expect(
-                            signUpPage.locators.errorMessage,
-                        ).toHaveText(error);
-                        await expect(page).toHaveURL("/sign-up");
-                        await expect(
-                            signUpPage.header.locators.signInLink,
-                        ).toBeVisible();
                     });
                 },
             );

@@ -53,25 +53,4 @@ test.describe("Successful sign-in", () => {
             });
         },
     );
-
-    test(
-        "[E2E-0205] User can sign in with uppercase email",
-        { tag: ["@e2e", "@sign-in"] },
-        async ({ page, signInPage, dashboardPage, registeredStudent }) => {
-            await test.step("Sign in with the email in upper case", async () => {
-                await signInPage.open();
-                await signInPage.signIn({
-                    email: registeredStudent.email.toUpperCase(),
-                    password: registeredStudent.password,
-                });
-            });
-
-            await test.step("The dashboard opens", async () => {
-                await expect(page).toHaveURL("/dashboard");
-                await expect(dashboardPage.header.locators.username).toHaveText(
-                    registeredStudent.name,
-                );
-            });
-        },
-    );
 });

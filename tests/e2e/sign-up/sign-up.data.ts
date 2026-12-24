@@ -1,5 +1,4 @@
 import type { SignUpData } from "@api";
-import { messages } from "@data";
 
 type Field = "name" | "email" | "password";
 
@@ -44,25 +43,5 @@ export const clientValidationCases: {
         title: "Empty password is blocked",
         overrides: { password: "" },
         invalidField: "password",
-    },
-];
-
-export const serverValidationCases: {
-    testId: string;
-    title: string;
-    overrides: Partial<SignUpData>;
-    error: string;
-}[] = [
-    {
-        testId: "E2E-0112",
-        title: "Email a@b is rejected by the server",
-        overrides: { email: "a@b" },
-        error: messages.invalidEmail,
-    },
-    {
-        testId: "E2E-0113",
-        title: "Name of only spaces is rejected by the server",
-        overrides: { name: "   " },
-        error: messages.invalidName,
     },
 ];

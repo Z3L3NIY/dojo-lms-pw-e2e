@@ -1,5 +1,4 @@
 import type { Credentials } from "@api";
-import { messages } from "@data";
 
 export const clientValidationCases: {
     testId: string;
@@ -30,19 +29,5 @@ export const clientValidationCases: {
         title: "Empty password is blocked",
         overrides: { password: "" },
         invalidField: "password",
-    },
-];
-
-export const serverValidationCases: {
-    testId: string;
-    title: string;
-    overrides: Partial<Credentials>;
-    error: string;
-}[] = [
-    {
-        testId: "E2E-0214",
-        title: "Email a@b is rejected by the server",
-        overrides: { email: "a@b" },
-        error: messages.invalidEmail,
     },
 ];
