@@ -12,8 +12,8 @@ that the app rejects. The classes don't exist yet: create them with the `page-ob
 
 ```typescript
 import { expect, type Response } from "@playwright/test";
-import type { CourseData } from "../../../api";
-import { CourseForm } from "../../components";
+import type { CourseData } from "@api";
+import { CourseForm } from "@components";
 import { BasePage } from "../BasePage";
 
 const isCreateCourse = (response: Response): boolean =>

@@ -1,16 +1,16 @@
 ---
 name: dojo-lms-business-context
-description: Business and domain context for Dojo LMS Lite (http://127.0.0.1:3106, Next.js + SQLite, Ukrainian UI), the learning management system this repo tests. Use BEFORE planning, generating, reviewing or healing any test, test plan, test data, page object or API controller — whenever the user asks to "write/generate/add a test", "cover a scenario", "create a test plan", or asks how the app behaves (sign-up, sign-in, sessions, roles, courses, chapters, enrolment, quizzes, JavaScript exercises, homework review, completion, files, HTTP API, validation messages). Gives routes, roles, business rules, exact Ukrainian messages, seed data, API contracts and known quirks, and points to the skills that do the implementation.
+description: Business and domain context for Dojo LMS Lite (http://127.0.0.1:3106, Next.js + SQLite, Ukrainian UI), the learning management system this repo tests. Use BEFORE planning, generating, reviewing or healing any test, test plan, test data, page object or API controller — whenever the user asks to "write/generate/add a test", "cover a scenario", "create a test plan", or asks how the app behaves (sign-up, sign-in, sessions, roles, courses, chapters, enrolment, quizzes, JavaScript exercises, homework review, completion, files, HTTP API, validation messages). Gives routes, roles, business rules, exact Ukrainian messages, seed data, API contracts and known quirks.
 ---
 
 # Dojo LMS Lite — business context for test generation
 
 This skill says **what the app is and how it behaves**, so tests check real rules with real data. How to write the code
-is in `AGENTS.md` and the skills listed in [Which skill to use next](#which-skill-to-use-next).
+is in `AGENTS.md` and the other skills.
 
 Observed on **2026-12-23** in the running app, through the browser and the HTTP API. Facts marked _(source)_ were only
 read in the source. Before relying on any fact here, run
-`git -C ../dojo.lms.lite diff --stat 24c7785 HEAD -- src scripts/seed.ts`. No output means that the facts still hold;
+`git -C ../dojo.lms.lite diff --stat 24c7785 -- src scripts/seed.ts`. No output means that the facts still hold;
 otherwise re-check the values your test depends on.
 
 ## The application in one paragraph
@@ -22,23 +22,21 @@ dashboard. Everything is stored in SQLite. There is no e-mail, payment, password
 
 ## Domain map (where to look)
 
-| Area                                          | Route                                          | Page object (fixture)             | Details                                                      |
-| --------------------------------------------- | ---------------------------------------------- | --------------------------------- | ------------------------------------------------------------ |
-| Header, 404, forms in general                 | every page                                     | `Header` component                | [flows.md](references/flows.md#on-every-page)                |
-| Sign-up                                       | `/sign-up`                                     | `SignUpPage` (`signUpPage`)       | [flows.md](references/flows.md#sign-up)                      |
-| Sign-in, sign-out, session                    | `/sign-in`                                     | `SignInPage` (`signInPage`)       | [flows.md](references/flows.md#sign-in-sign-out-and-session) |
-| Catalog: search, category                     | `/courses` (`/` redirects here)                | `CoursesPage` (`coursesPage`)     | [flows.md](references/flows.md#course-catalog)               |
-| Course page, enrolment                        | `/courses/:courseId`                           | none yet                          | [flows.md](references/flows.md#course-page-and-enrolment)    |
-| Dashboard, progress                           | `/dashboard`                                   | `DashboardPage` (`dashboardPage`) | [flows.md](references/flows.md#dashboard-and-completion)     |
-| Lesson: notes, video, files                   | `/learn/:courseId/:chapterId`                  | none yet                          | [flows.md](references/flows.md#lesson)                       |
-| Quiz and JavaScript exercises                 | lesson, tab `Вправи`                           | none yet                          | [flows.md](references/flows.md#exercises)                    |
-| Homework (student)                            | lesson, tab `ДЗ`                               | none yet                          | [flows.md](references/flows.md#homework)                     |
-| Admin: course list, new course                | `/admin/courses` (`/admin` redirects here)     | none yet                          | [flows.md](references/flows.md#admin-courses)                |
-| Admin: course, roster, files, homework review | `/admin/courses/:courseId`                     | none yet                          | [flows.md](references/flows.md#admin-one-course)             |
-| Admin: chapter, exercise editor               | `/admin/courses/:courseId/chapters/:chapterId` | none yet                          | [flows.md](references/flows.md#admin-one-chapter)            |
-| HTTP API                                      | `/api/...`                                     | controllers in `app/api/`         | [api.md](references/api.md)                                  |
-
-Check `app/ui/pages/` and `tests/fixtures/` for the current list: page objects may have been added since.
+| Area                                          | Route                                          | Details                                                      |
+| --------------------------------------------- | ---------------------------------------------- | ------------------------------------------------------------ |
+| Header, 404, forms in general                 | every page                                     | [flows.md](references/flows.md#on-every-page)                |
+| Sign-up                                       | `/sign-up`                                     | [flows.md](references/flows.md#sign-up)                      |
+| Sign-in, sign-out, session                    | `/sign-in`                                     | [flows.md](references/flows.md#sign-in-sign-out-and-session) |
+| Catalog: search, category                     | `/courses` (`/` redirects here)                | [flows.md](references/flows.md#course-catalog)               |
+| Course page, enrolment                        | `/courses/:courseId`                           | [flows.md](references/flows.md#course-page-and-enrolment)    |
+| Dashboard, progress                           | `/dashboard`                                   | [flows.md](references/flows.md#dashboard-and-completion)     |
+| Lesson: notes, video, files                   | `/learn/:courseId/:chapterId`                  | [flows.md](references/flows.md#lesson)                       |
+| Quiz and JavaScript exercises                 | lesson, tab `Вправи`                           | [flows.md](references/flows.md#exercises)                    |
+| Homework (student)                            | lesson, tab `ДЗ`                               | [flows.md](references/flows.md#homework)                     |
+| Admin: course list, new course                | `/admin/courses` (`/admin` redirects here)     | [flows.md](references/flows.md#admin-courses)                |
+| Admin: course, roster, files, homework review | `/admin/courses/:courseId`                     | [flows.md](references/flows.md#admin-one-course)             |
+| Admin: chapter, exercise editor               | `/admin/courses/:courseId/chapters/:chapterId` | [flows.md](references/flows.md#admin-one-chapter)            |
+| HTTP API                                      | `/api/...`                                     | [api.md](references/api.md)                                  |
 
 ## Roles and access
 
@@ -102,7 +100,7 @@ The course ID is fixed, but **chapter and exercise IDs are new at every start**.
 
 ## Quirks that break naive tests
 
-Full list and possible app bugs: [known-issues.md](references/known-issues.md). The most important ones:
+Full list and confirmed app bugs: [known-issues.md](references/known-issues.md). The most important ones:
 
 1. **Every page has an extra `role="alert"`**: Next.js's route announcer, outside `main`. Look for error messages with
    `getByRole("main").getByRole("alert")`, never with `page.getByRole("alert")`.
@@ -129,18 +127,6 @@ Full list and possible app bugs: [known-issues.md](references/known-issues.md). 
   files, homework, roster).
 - For completion tests, build the smallest course that has the condition you need: one published chapter with one quiz
   goes from 0% to 100%.
-
-## Which skill to use next
-
-| You need to…                                                     | Use                                                                                       |
-| ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| Check live behaviour, get locators                               | `playwright-cli` skill (named session, close it after); start the app as `AGENTS.md` says |
-| Create or extend a page object or component                      | `page-object-creator` skill                                                               |
-| Choose, scope or fix a locator                                   | `playwright-locators` skill                                                               |
-| Register a page object, add setup, cleanup or test users         | `playwright-fixtures` skill                                                               |
-| Create data over HTTP or write API tests                         | `api-controller-creator` skill, with [api.md](references/api.md)                          |
-| Wait for a request, or get the ID of something created in the UI | `playwright-network` skill                                                                |
-| Write a plan, generate tests from it, fix a failing test         | `playwright-test-planner`, `playwright-test-generator`, `playwright-test-healer` agents   |
 
 ## How to use this skill
 

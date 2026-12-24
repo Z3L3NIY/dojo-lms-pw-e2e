@@ -9,7 +9,7 @@ only short templates.
 
 ```typescript
 import type { APIRequestContext, APIResponse } from "@playwright/test";
-import { env } from "../config/env";
+import { env } from "@config";
 
 export type RequestOptions = {
     /** Replaces a default header, or removes it with `undefined`. */
@@ -337,21 +337,21 @@ The only endpoint without a JSON body. The `…Request` method takes all form fi
 `app/api/AttachmentController.types.ts`
 
 ```typescript
-export type AttachmentFile = { name: string; mimeType: string; buffer: Buffer };
+export type AttachmentData = { name: string; mimeType: string; buffer: Buffer };
 ```
 
 `app/api/AttachmentController.ts`
 
 ```typescript
 import type { APIResponse } from "@playwright/test";
-import type { AttachmentFile } from "./AttachmentController.types";
+import type { AttachmentData } from "./AttachmentController.types";
 import { BaseController, type RequestOptions } from "./BaseController";
 
 export class AttachmentController extends BaseController {
     /** Returns the file's ID. Keep it: no endpoint lists files. */
     async uploadAttachment(
         courseId: string,
-        file: AttachmentFile,
+        file: AttachmentData,
     ): Promise<string> {
         const response = await this.uploadAttachmentRequest(courseId, { file });
         await this.checkStatus(response, 201);
@@ -362,7 +362,7 @@ export class AttachmentController extends BaseController {
     // Multipart, not JSON: Playwright sets the Content-Type with its boundary
     async uploadAttachmentRequest(
         courseId: string,
-        fields: Record<string, AttachmentFile | string>,
+        fields: Record<string, AttachmentData | string>,
         options?: RequestOptions,
     ): Promise<APIResponse> {
         return this.send(

@@ -1,6 +1,6 @@
 ---
 name: page-object-creator
-description: Create or extend Page Objects and Components for the Dojo LMS Lite Playwright project in this repo, using a component-based structure (app/ui/pages, app/ui/components) and composition. Use when the user asks for a new page class or page actions, or for a reusable UI block (header, course card, exercise card, participant row, homework review, exercise editor, course or chapter form), when an action opens a native confirm or a dialog, or when a page object holds or duplicates locators that belong to a shared block.
+description: Create or extend Page Objects and Components for the Dojo LMS Lite Playwright project in this repo, using a component-based structure (app/ui/pages, app/ui/components) and composition. Use when the user asks for a new page class or page actions, or for a reusable UI block (header, course card, exercise card, participant row, homework review, exercise editor, course or chapter form), or when an action opens a native confirm or a dialog.
 ---
 
 # Page Object creator (component-based)
@@ -13,7 +13,7 @@ Read these before writing code, and match their style:
 
 | File                              | Shows                                                                                     |
 | --------------------------------- | ----------------------------------------------------------------------------------------- |
-| `references/component-catalog.md` | The app's reusable blocks with **verified roots**, and which classes exist                |
+| `references/component-catalog.md` | The app's reusable blocks with **verified roots**                                         |
 | `references/ExampleComponent.md`  | Base classes, a single component (`Header`) and a repeated one (`CourseCard`)             |
 | `references/ExamplePage.md`       | `BasePage` with the header, `DashboardPage` that returns `CourseCard`s, and use in a spec |
 
@@ -56,8 +56,7 @@ Similar-looking blocks with different content are different components: the dash
 `CatalogCourseCard` share only a title and a badge. Every locator in a class must exist on its block in some state of the
 app; otherwise `toBeHidden()` passes for the wrong reason.
 
-If a page you're changing still holds a shared block's locators, move them into the component. Report duplicates in
-other pages; don't refactor them.
+If a page still holds a shared block's locators, report it. Moving them is a job for `playwright-refactoring`.
 
 ## Composition
 
@@ -119,8 +118,8 @@ modal is a folder `<Name>Modal/` with its root found by `getByRole("dialog", { n
 1. Read the area in `dojo-lms-business-context`, and `component-catalog.md`.
 2. Start the app as `AGENTS.md` says, and inspect the page with `playwright-cli` (named session, closed at the end).
    Check each locator as the `playwright-locators` skill says.
-3. Create missing components first: locators → class → folder `index.ts` → `components/index.ts`. Update the class's
-   status in `component-catalog.md`. A new block gets its own row, with the root checked live and the date.
+3. Create missing components first: locators → class → folder `index.ts` → `components/index.ts`. A new block
+   gets its own row in `component-catalog.md`, with the root checked live and the date.
 4. Create or update the page: locators → class → `index.ts` → `pages/index.ts`.
 5. Register every **new page** in `tests/fixtures/pages.ts` (`playwright-fixtures` skill).
 6. Stop the app, then run `npm run check` and the specs that use the changed classes. If no spec uses them, say so.

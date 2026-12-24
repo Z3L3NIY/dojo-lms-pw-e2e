@@ -20,7 +20,7 @@ tests check the old build.
 - The browser (`playwright-cli`) shows what actually renders. Check every value there before asserting it.
 - When docs and app disagree, it's a possible app bug: report it, and never write a test to match the code. Only the
   user confirms bugs. For a confirmed one, test the documented behaviour with `test.fail()` and a comment naming the
-  item. Confirmed means it's in `known-issues.md`, or it's a `**Possible bug:**` in a plan the user asked to generate.
+  item. Confirmed means it's a B item in `known-issues.md`, or it's a `**Possible bug:**` in a plan the user asked to generate.
   Otherwise leave the failing test as it is.
 - Never change facts in `dojo-lms-business-context` without the user's approval: report the file, the section and what
   you observed.
@@ -46,6 +46,7 @@ npm run check                                  # lint + format check + type chec
   `PLAYWRIGHT_HTML_OPEN=never` form instead of `test:fresh`, which can open the HTML report and wait.
 - Always pass `--project=chromium`. It's the only project today, and the flag keeps commands correct if more are added.
 - `workers: 2` is deliberate: the app checks at most 2 passwords at once and answers 429 to the rest. Don't raise it.
+- Commit only when asked, with Conventional Commits messages (`feat:`, `docs:`, `refactor:`).
 - CI (`.github/workflows/playwright.yml`) is manual (`workflow_dispatch`). It checks out both repos side by side, builds
   the app, runs `npm run check` and `npm test`.
 
@@ -53,11 +54,13 @@ npm run check                                  # lint + format check + type chec
 
 The planner, the generator and page-object work need a running app for `playwright-cli`:
 
-1. Check that port 3106 is free. If it's in use, someone else started that process: don't kill it, stop and report it.
+1. Check that port 3106 is free: `curl -s -o /dev/null -m 3 http://127.0.0.1:3106/; echo $?` prints `7`. If it's in
+   use, someone else started that process: don't kill it, stop and report it.
 2. Check for an old build: `find ../dojo.lms.lite/src -type f -newer ../dojo.lms.lite/.next/BUILD_ID`. If it lists any
-   files, run `npm run app:build` once and say so in your reply.
-3. Start it in the background with `npm run app:serve`: the same server, port and seed as the tests. Open full URLs
-   (`http://127.0.0.1:3106/...`).
+   files, or `BUILD_ID` doesn't exist, run `npm run app:build` once and say so in your reply.
+3. Start it in the background with `npm run app:serve`: the same server, port and seed as the tests. Wait until
+   it's ready: `curl -sf --retry 60 --retry-connrefused --retry-delay 1 http://127.0.0.1:3106/api/health`. Open full
+   URLs (`http://127.0.0.1:3106/...`).
 4. **Before any `playwright test` run, stop the server you started** by killing the process listening on port 3106. The
    wrapper then deletes its temporary database and exits. Then check that the port is free.
     - Windows (from Bash):
@@ -79,62 +82,45 @@ through their `index.ts`, and these aliases exist: `@pages`, `@components`, `@ap
   `BasePageLocators`; `readonly` `Locator` field initializers only) and `index.ts`. `BasePage.ts` (owns `header`,
   `abstract url`, shared `open()`) and `BasePageLocators.ts` are single files at the layer root. Pages with IDs in the
   route add methods such as `openById(id)`.
-- **`app/ui/components/`** (`@components`): reusable blocks, no suffix (`Header`, `CourseCard`), same folder layout.
-  `BaseComponent` receives a `root` locator, and every component locator is built from `root`
-  (`BaseComponentLocators`). A single block picks its own root; a repeated block gets one instance's root from a page
-  method (`dashboardPage.courseCard(title)`). Extract a component when a block appears on 2+ pages or repeats within
-  one. Components are reached through pages (`signInPage.header.locators.signInLink`), never through fixtures.
+- **`app/ui/components/`** (`@components`): reusable blocks, no suffix (`Header`, `CourseCard`), same folder layout. They
+  are reached through pages (`signInPage.header.locators.signInLink`), never through fixtures. When and how to extract
+  one: `page-object-creator` skill.
 - **`app/ui/modals/`** (`@modals`): created with the app's first real dialog. The native `window.confirm` before
   deletes is handled inside the action with `page.once("dialog", ...)`.
-- Dependencies go pages → modals → components, never upward. Inside `app/ui`, import other layers through their barrel
-  and same-folder files directly.
-- Tests, fixtures and `app/utils/` use the aliases. `app/api/` and `app/ui/` import other layers by relative path.
-- **`app/api/`** (`@api`): controllers over `APIRequestContext` for the app's JSON API
-  (`Content-Type: application/json`, `Origin: <BASE_URL>`, session cookie `dojo_session`). For each endpoint there are
-  two methods:
-    - a typed one that checks the expected status and returns typed data (`createCourse(data): Promise<string>`, the new
-      ID), for setup;
-    - `<name>Request(...)`, which returns the raw `APIResponse` and lets you override headers or body, for API tests.
-
-    Endpoints and headers live only in controllers. There is one controller per resource, extending `BaseController`, with
-    its types in `<Name>Controller.types.ts`. Tests get controllers from the fixtures in `api.ts`, never with `new`.
-
+- Dependencies go pages → modals → components, never upward.
+- Import another layer through its alias (`import { env } from "@config"`), and files of the same layer by relative path
+  (`./BaseController`, `../BasePage`), never through the layer's own alias.
+- **`app/api/`** (`@api`): one controller per resource of the app's JSON API. Endpoints and headers live only there. Each
+  endpoint has a typed method for setup (`createCourse`) and a `…Request` method that returns the raw response, for API
+  tests. Tests get controllers from the fixtures in `api.ts`, never with `new`. Details: `api-controller-creator` skill.
 - **`app/config/`** (`@config`): `env`, the validated environment variables (`BASE_URL`, `ADMIN_*`, `STUDENT_*`,
   `FAIL_ON_CONSOLE_ERRORS`), defined in `env.ts`. `.env.example` lists every variable.
 - **`app/utils/`** (`@utils`): generic helpers without test data (session caching, console filtering). Created with
   its first helper.
-- **`tests/fixtures/`** (`@fixtures`): one file per concern, merged with `mergeTests` in `index.ts`:
-    - `pages.ts`: one fixture per page object, named `xPage`. **Every new page object must be registered here.**
-      `createPageObjects(page)` is the only place that constructs them. `openNewTab()` opens a second tab with its own
-      page objects.
-    - `auth.ts`: the option `signedInAs` starts the browser signed in as a seeded account (API sign-in, session cached in
-      `.auth/<email>.json` and checked before use). `unregisteredStudent`, `registeredStudent` and `signedInStudent`
-      provide new students. `openBrowserAs(user)` opens a separate browser context for a second user.
-    - `api.ts`: all API controllers, per user: `adminApi`, `studentApi` (the test's new student), `guestApi`, and
-      `openApiAs(user)` for anyone else (`adminApi.courses.createCourse(data)`). **Every new controller must be
-      registered here**, in `createControllers`.
-    - `cleanup.ts`: after each test, deletes the users and courses registered with `cleanup.addUser(id)` and
-      `cleanup.addCourse(id)` through the admin API, newest first. Every delete is checked; 404 counts as deleted.
-    - `console.ts`: the automatic `consoleErrors` fixture reports console errors and page errors.
-      `FAIL_ON_CONSOLE_ERRORS=true` or `test.use({ failOnConsoleErrors: true })` makes them fail the test. Ignore
-      expected errors per spec with `ignoredConsoleErrors`, or globally in `knownConsoleErrors.ts` with a `reason`.
+- **`tests/fixtures/`** (`@fixtures`): one file per concern, merged in `index.ts`: `pages.ts` (page objects), `auth.ts`
+  (signed-in users, new students), `api.ts` (controllers per user), `cleanup.ts` (deletes a test's users and courses),
+  `console.ts` (console errors). **Register every new page object in `pages.ts` and every new controller in `api.ts`.**
+  Details: `playwright-fixtures` skill.
 - **`tests/data/`** (`@data`): only data used by several areas or by API specs. `users.ts` has
-  `seededUsers.admin`/`.student` (from env) and `createStudentCredentials()`. `messages.ts` has the Ukrainian
-  messages that specs check. Data used by one area stays next to its specs as `<area>.data.ts`. Move it to
-  `tests/data/` once a second area or an API spec needs it. Never import from another area's folder.
+  `seededUsers.admin`/`.student` (from env) and `createStudentCredentials()`. `messages.ts` has the Ukrainian sentences
+  that specs check (errors, confirms). Short labels, such as a badge's `У процесі`, stay in the spec. Data used by one
+  area stays next to its specs as `<area>.data.ts`. Move it to `tests/data/` once a second area or an API spec needs it.
+  Never import from another area's folder.
 - **`tests/e2e/<area>/`** holds UI specs; **`tests/api/<area>/`** holds API specs.
 
 ## Writing tests
 
 - Import `test`/`expect` from `@fixtures`, never from `@playwright/test`. Never write `new XPage(page)`.
 - Use one spec file per plan group (scenarios that share a start route and sign-in state): a `describe` named after
-  the group, `test.use(...)` at the top, data-driven loops inside.
-- Titles look like `[E2E-0201] Scenario name` (API specs: `[API-0201] ...`). IDs are unique across the repo, in blocks
-  of 100 per area: sign-up 01xx, sign-in 02xx, sign-out 03xx, session 04xx, courses 05xx, enrolment 06xx. A new area
-  takes the next block that isn't in this list, `tests/` or `specs/`; the generator adds it here. IDs in the skills' and
-  agents' examples are only illustrations. Never renumber. In data-driven tests, each row carries its own `testId`.
+  the group, `test.use(...)` at the top, data-driven loops inside. File names are in
+  kebab case and name the group: `enrol.spec.ts`, `sign-in-errors.spec.ts`.
+- Titles look like `[E2E-0201] Scenario name` (API specs: `[API-0201] ...`). IDs are unique across the repo. The prefix
+  counts: `E2E-0601` and `API-0601` are two different IDs in the same block. Blocks of 100 per area: sign-up 01xx,
+  sign-in 02xx, sign-out 03xx, session 04xx, courses 05xx, enrolment 06xx. A new area takes the next block that isn't in
+  this list, `tests/` or `specs/`; the generator adds it here. IDs in the skills' and agents' examples are only
+  illustrations. Never renumber. In data-driven tests, each row carries its own `testId`.
 - Put tags in the details argument: `{ tag: ["@e2e", "@sign-in"] }` (`@api` instead of `@e2e` for API specs), in
-  kebab case. Add `@smoke`/`@regression` only when justified.
+  kebab case. Add `@smoke` or `@regression` only when the user asks.
 - Wrap each logical step in `test.step("...")`, using the plan's wording.
 - **Checks live in specs**: `await expect(signInPage.locators.errorMessage).toHaveText(messages.invalidCredentials)`.
   Page objects hold locators and actions only, with no `expect*` methods. One exception: an action may check what it
@@ -147,6 +133,8 @@ through their `index.ts`, and these aliases exist: `@pages`, `@components`, `@ap
 - Never sign out of a seeded account's cached session (`signedInAs`, `openBrowserAs`): parallel tests share it. Use
   `signedInStudent`, or sign in through the UI.
 - No `waitForTimeout`, no `networkidle` (ESLint reports both as errors).
+- Unsure about a Playwright API? Check https://playwright.dev/docs. Without web access, search the API comments in
+  `node_modules/playwright/types/test.d.ts` and `node_modules/playwright-core/types/types.d.ts`.
 
 ## Locators
 
@@ -167,6 +155,9 @@ contains typographic characters such as `’`.
 - Agents: `playwright-test-planner` (writes `specs/<feature>.plan.md`), `playwright-test-generator` (turns a plan into
   specs and page-object changes), `playwright-test-healer` (runs tests with `--project=chromium` and debugs with
   `--debug=cli` + `playwright-cli attach`).
+- `references/…` paths are relative to the skill's folder, `.claude/skills/<skill>/`.
+- `playwright-cli` is a generic vendor copy: where it disagrees with this repo's rules, this repo wins. Never edit it.
+  After updating the CLI, run `playwright-cli install --skills` and review the diff.
 - There's no seed test: plans state each group's start route and sign-in state in a `**Start:**` line. In
   `playwright-cli`'s `references/test-generation.md`, ignore the seed flow, its plan format, "one test per file",
   `test.fixme`, and changing the plan to match the app's behaviour.
@@ -189,12 +180,14 @@ Where existing code differs from the rules above, follow the rules; don't copy t
       is in the `api-controller-creator` example).
 - [ ] CI: add `STUDENT_EMAIL` and `STUDENT_PASSWORD` to the test step in `.github/workflows/playwright.yml`. Otherwise
       CI fails as soon as `env.ts` requires them.
-- [ ] API: `BaseController`, `UserController` and `CourseController` with typed and `…Request` methods, types files,
+- [ ] API: `BaseController`, `UserController` and `CourseController`, only with the methods that tests and fixtures use, types files,
       `app/api/index.ts`. The target code is in the `api-controller-creator` skill (`references/ExampleController.md`).
 - [ ] Data: `tests/data/` (`users.ts`, `courses.ts`, `messages.ts`), area `*.data.ts`; `STUDENT_EMAIL`,
       `STUDENT_PASSWORD` and `FAIL_ON_CONSOLE_ERRORS` in `env.ts` and `.env.example`; remove the root `utils/` folder.
 - [ ] Specs: split per plan group; IDs, tags, `test.step`; inline Ukrainian messages moved to data; imports from
       `@fixtures`.
+- [ ] ESLint, after the specs are migrated: report as errors `test`/`expect` imported from `@playwright/test` in specs,
+      `new XPage(...)` in specs, tests without tags, and `force: true`.
 - [ ] `.gitignore`: add `.auth/`.
 - [ ] README: remove the false claim that tests run in "Chromium, Firefox and WebKit"; list all skills and agents, not
       only `playwright-cli`.

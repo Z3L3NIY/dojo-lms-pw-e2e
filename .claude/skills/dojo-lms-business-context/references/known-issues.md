@@ -1,43 +1,18 @@
 # Known issues and quirks
 
-Observed 2026-12-23. **B** = possible app bug: behaviour that contradicts the docs or looks
-unintended. **Q** = works as built, but breaks naive tests.
+Observed 2026-12-23. **B** = confirmed app bug: contradicts the docs, and the user has confirmed it. **Q** = quirk:
+works as built, or the docs don't say what is right, but it breaks naive tests.
 
-For a B item, write the test for the **expected** behaviour and mark it `test.fail()` with a comment naming the item, or
-leave the case out. Never assert the buggy behaviour as correct. When the app fixes it, the test starts to pass and
-Playwright reports that: change `test.fail` to `test` and report it. The item here is removed only with the user's
-approval.
+For a B item, write the test for the **documented** behaviour and mark it `test.fail()` with a comment naming the item.
+Never assert the buggy behaviour as correct. When the app fixes it, the test starts to pass and Playwright reports that:
+change `test.fail` to `test` and report it. For a Q item, write a normal test that follows its notes. Items are added,
+changed and removed only with the user's approval.
 
 ## B1. Deleting a missing file returns 200
 
 - **Docs:** a missing resource gives 404. **Observed:** `DELETE /api/courses/:id/attachments/<unknown>` returns
   `200 {"ok":true}`, also when repeated for a deleted file. Chapters, exercises, courses and users do return 404.
 - **Impact:** a 200 doesn't prove that a file was deleted. Check that downloading it gives 404.
-
-## B2. A file well over 5 MB leaves the upload form stuck
-
-- **Docs:** 413 for a body that is too large. **Observed in the UI:** with a 6 MB file, `Додати файл` stayed disabled
-  for about 12 seconds, then showed `Failed to fetch`. At 20 MB there was still no message after 9 seconds. The server
-  resets the connection before the browser reads the 413.
-- Close to the limit it works: 5 MB + 1 byte → `Файл має бути від 1 байта до 5 MB`; 5 MB + 8193 bytes →
-  `Завеликий запит`.
-- **Impact:** use 5 MB + 1 byte for the size check. In API tests a 6 MB upload returned 413, but the next request on the
-  same connection failed with `ECONNRESET`.
-
-## B3. Network errors are shown in English
-
-- **Source:** the forms have the fallback `Помилка мережі`. **Observed:** a failed request shows the browser's own text,
-  `Failed to fetch` in Chromium.
-- **Impact:** in network failure tests, check that an alert appears and the button is enabled again, not its text.
-
-## B4. Some validation messages are in English
-
-- **Observed in the API:** `Invalid input: expected string, received undefined` (missing field),
-  `Too big: expected string to have <=128 characters`, `Invalid email address` (`students`). The docs don't mention
-  them.
-- The UI mostly prevents these cases. Two should be reachable there (not checked): more than 8 quiz options, and `a@b`
-  as a participant's e-mail.
-- **Impact:** in API tests, check the status and that `error` is a non-empty string, not the English text.
 
 ## Q1. Extra `alert` on every page
 
@@ -85,3 +60,29 @@ comment is gone.
 `run-code` stops with a "Modal state" result when a native confirm opens in the CLI's own page, even if the script
 handles `dialog`. Use `dialog-accept`/`dialog-dismiss` between commands, or let the script open its own context with
 `page.context().browser().newContext()`. Tests aren't affected.
+
+## Q9. A file well over 5 MB leaves the upload form stuck
+
+- Worth reporting to the app's developers. The docs don't say what the form should do.
+- **Observed in the UI:** with a 6 MB file, `Додати файл` stayed disabled for about 12 seconds, then showed
+  `Failed to fetch`. At 20 MB there was still no message after 9 seconds. The server resets the connection before the
+  browser reads the 413.
+- Close to the limit it works: 5 MB + 1 byte → `Файл має бути від 1 байта до 5 MB`; 5 MB + 8193 bytes →
+  `Завеликий запит`.
+- **Impact:** use 5 MB + 1 byte for the size check. In API tests a 6 MB upload returned 413, but the next request on the
+  same connection failed with `ECONNRESET`.
+
+## Q10. Network errors are shown in English
+
+- **Source:** the forms have the fallback `Помилка мережі`. **Observed:** a failed request shows the browser's own text,
+  `Failed to fetch` in Chromium.
+- **Impact:** in network failure tests, check that an alert appears and the button is enabled again, not its text.
+
+## Q11. Some validation messages are in English
+
+- **Observed in the API:** `Invalid input: expected string, received undefined` (missing field),
+  `Too big: expected string to have <=128 characters`, `Invalid email address` (`students`). The docs don't mention
+  them.
+- The UI mostly prevents these cases. Two should be reachable there (not checked): more than 8 quiz options, and `a@b`
+  as a participant's e-mail.
+- **Impact:** in API tests, check the status and that `error` is a non-empty string, not the English text.

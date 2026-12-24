@@ -44,8 +44,8 @@ code there without losing tests or checks.
     - Search for the old names and paths. Nothing may be left.
     - Go through the removed `expect` lines in `git diff`: each needs its counterpart.
     - Run the affected specs; after changes to base classes, fixtures, config or env, run all tests.
-5. **Report** the moves, the intended differences, and the real results of the checks. Tick the finished item in
-   `AGENTS.md`.
+5. **Report** the moves, the intended differences, and the real results of the checks. Delete the finished item
+   from the checklist in `AGENTS.md`.
 
 ## What the type check doesn't catch
 
@@ -76,7 +76,7 @@ with the checklist.
 | 3. Env and data      | Data, CI                                     | `api-controller-creator` ("Test data"), `AGENTS.md`                 |
 | 4. Components, pages | Components, Pages                            | `page-object-creator`; `signUp` with its wait: `playwright-network` |
 | 5. Fixtures          | Fixtures, with `app/utils/` and `api.ts`     | `playwright-fixtures`; `api.ts`: `api-controller-creator`           |
-| 6. Specs             | Specs, empty spec files                      | "Splitting a spec file" above                                       |
+| 6. Specs             | Specs, empty spec files, ESLint              | "Splitting a spec file" above                                       |
 | 7. Docs              | README; skill examples cut down to templates | —                                                                   |
 
 - **Step 1:** add an alias together with its barrel, not before. `@config` can come first.
@@ -93,4 +93,4 @@ with the checklist.
   specs; `fixtures-example.md`: registering a page, one fixture with setup and cleanup, the specs; `ExamplePage.md` and
   `ExampleComponent.md`: one page, one single and one repeated component; `ExampleNetworkWait.md`: everything.
 - **Step 7:** also remove the notes about unmigrated code from the skills (search `.claude/` for `Current state`,
-  `migrated` and `When the real files exist`), and update the **Class** column in `component-catalog.md`.
+  `migrated` and `When the real files exist`).

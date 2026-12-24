@@ -55,8 +55,7 @@ Success opens `/dashboard`, whatever page the user came from.
 
 - Wrong password and unknown e-mail give the same message: `Неправильний email або пароль`.
 - The e-mail is not case-sensitive.
-- 429 messages: `Забагато спроб. Повторіть через 15 хвилин` (over 20 requests for this e-mail),
-  `Сервер зайнятий. Повторіть за кілька секунд` (over 2 password checks at once).
+- Too many sign-ins give one of two 429 messages: see [api.md](api.md#accounts).
 - `Вийти` → `/sign-in`. Going back doesn't reopen the dashboard.
 - After sign-out in one tab, an open second tab keeps its content, but its next action shows
   `Увійдіть до облікового запису` and stays on the page.
@@ -119,7 +118,8 @@ current one has `aria-current="page"`); `article` with `h1` = chapter title and 
 ## Exercises
 
 Tab `Вправи`. Each exercise is an `article` **inside the lesson's `article`**, with an `h3` title. Passed ones show
-`✓ Виконано`. Result messages are `role="status"`, errors are `role="alert"`.
+`✓ Виконано`. Result messages are `role="status"`, errors are `role="alert"`. While an attempt runs, the button is
+disabled and reads `Перевіряємо…` (source).
 
 **Quiz**: group `Оберіть відповідь` with radios; button `Перевірити відповідь` is disabled until an option is chosen.
 Right: `✓ Правильно!` Wrong: `Відповідь неправильна. Спробуйте ще раз.` Attempts are unlimited.

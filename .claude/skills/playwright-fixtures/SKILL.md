@@ -73,9 +73,8 @@ instead of a second browser.
     cleanup.addUser(userId); // right after creation, before any check that can fail
     ```
 
-- Page objects have two methods for a form that creates a user or course: `signUp` must succeed, waits for the 201 and
-  returns the ID; `attemptSignUp` only fills and submits, for tests where the app rejects the data. The same goes for
-  `createCourse` and `attemptCreateCourse`. See the `playwright-network` skill for the wait.
+- How a page object returns the ID, and what to use for input that the app rejects: `page-object-creator` skill
+  ("Classes").
 - Deletion runs after the test, even a failed one, newest first, with its own admin session. 200 and 404 are fine (404:
   the test deleted it itself). Anything else fails the test, after all other items have been tried.
 - Deleting a course deletes its chapters, exercises, files and results; deleting a user deletes their enrolments,

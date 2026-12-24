@@ -9,7 +9,7 @@ only short templates.
 
 ```typescript
 import type { Page } from "@playwright/test";
-import { Header } from "../components";
+import { Header } from "@components";
 
 export abstract class BasePage {
     /** Path only: Playwright adds `baseURL`. */
@@ -81,7 +81,7 @@ export class DashboardPageLocators extends BasePageLocators {
 `app/ui/pages/DashboardPage/DashboardPage.ts`
 
 ```typescript
-import { CourseCard } from "../../components";
+import { CourseCard } from "@components";
 import { BasePage } from "../BasePage";
 import { DashboardPageLocators } from "./DashboardPageLocators";
 
@@ -146,6 +146,6 @@ await test.step("Continue the course", async () => {
 
 await test.step("Sign out", async () => {
     await dashboardPage.header.signOut();
-    await expect(page).toHaveURL(/\/sign-in$/);
+    await expect(page).toHaveURL("/sign-in");
 });
 ```

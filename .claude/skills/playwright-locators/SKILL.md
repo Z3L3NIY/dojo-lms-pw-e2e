@@ -15,8 +15,8 @@ Docs: [locators](https://playwright.dev/docs/locators). Check them when unsure.
 Use the first one that fits:
 
 1. `getByRole`, with the exact Ukrainian accessible name (`level` for headings)
-2. `getByText`, for non-interactive content (for form fields, `getByLabel` comes first)
-3. `getByLabel`
+2. `getByLabel`, for form fields that `getByRole` can't find
+3. `getByText`, for non-interactive content
 4. `getByPlaceholder`
 5. `getByAltText`
 6. `getByTitle`
@@ -25,7 +25,8 @@ Use the first one that fits:
 
 ## Rules
 
-- **One element.** Scope to a landmark or the component's root instead of using `nth()` or `first()`.
+- **One element.** Scope to a landmark or the component's root instead of using `nth()` or `first()`,
+  unless the order is what the test checks.
 - **Names match substrings by default.** Add `exact: true` when names overlap, and always for titles:
   `getByRole("heading", { name: title, exact: true })`. Without it, `QA Course` also finds `QA Course 2`.
 - **Regular expressions only for text that changes**, anchored: `getByText(/^Завершено розділів:/)`.

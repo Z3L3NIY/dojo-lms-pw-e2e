@@ -111,6 +111,6 @@ The action that accepts the confirm is in the `page-object-creator` skill ("Dial
 Set the route up after opening the page and before the action: `await page.route("**/api/courses", handler)`.
 
 - **Network failure:** `(route) => route.abort()`. Check that an alert appears and the button is enabled again, not the
-  text (known issue B3). Chromium logs `net::ERR_FAILED`: declare it in `ignoredConsoleErrors`.
+  text (known issue Q10). Chromium logs `net::ERR_FAILED`: declare it in `ignoredConsoleErrors`.
 - **Slow server:** wait in the handler, then `await route.continue()`. Use it to check the disabled button `Зачекайте…`.
   What the request creates still needs cleanup.

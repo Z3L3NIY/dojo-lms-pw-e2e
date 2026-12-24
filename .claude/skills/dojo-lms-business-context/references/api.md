@@ -135,4 +135,4 @@ The first failing field gives the message.
 | CODE `tests`                        | 1–30, up to 10 inputs each                                   | none: `Додайте хоча б один тест для solve(...args)`  |
 
 Everything else (missing field, wrong type, too long, more than 8 options, invalid `email` in `students`) returns a
-default **English** validator message; see [B4](known-issues.md#b4-some-validation-messages-are-in-english).
+default **English** validator message; see [Q11](known-issues.md#q11-some-validation-messages-are-in-english).

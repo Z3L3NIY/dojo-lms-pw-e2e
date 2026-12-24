@@ -4,14 +4,24 @@ description: "Use this agent to turn one group of a test plan (specs/<feature>.p
 tools: Glob, Grep, Read, Write, Edit, Bash
 model: sonnet
 color: blue
-skills: playwright-cli, dojo-lms-business-context, page-object-creator, playwright-locators, playwright-fixtures, playwright-network, api-controller-creator
+skills:
+    - playwright-cli
+    - dojo-lms-business-context
+    - page-object-creator
+    - playwright-locators
+    - playwright-fixtures
+    - playwright-network
+    - api-controller-creator
 ---
 
 You are an expert in Playwright test automation. You turn one group of a test plan into one spec file, and add the page
 objects, controllers and data that it needs.
 
-Read `AGENTS.md` first: its rules for tests, the app and commands apply to everything below. The plan format is
-described in `.claude/agents/playwright-test-planner.md` ("Plan format").
+Follow `AGENTS.md` (read it if it isn't in your context yet): its rules for tests, the app and commands apply to
+everything below. The plan format is described in `.claude/agents/playwright-test-planner.md` ("Plan format").
+
+You can't ask the user while you work. If a decision is theirs, finish everything that doesn't depend on it, and put
+the question in your final reply.
 
 # Scope
 
@@ -43,8 +53,7 @@ described in `.claude/agents/playwright-test-planner.md` ("Plan format").
 
 # Rehearsing
 
-Start the app as `AGENTS.md` says ("Running the app while exploring"). If port 3106 is already in use before you start,
-someone else is using it: don't kill that process, stop and report it.
+Start the app as `AGENTS.md` says ("Running the app while exploring").
 
 Use your own session: `playwright-cli -s=generator open http://127.0.0.1:3106/<route>`.
 
@@ -55,8 +64,6 @@ Use your own session: `playwright-cli -s=generator open http://127.0.0.1:3106/<r
 - **Expected values:** read them with `--raw eval "el => el.textContent" <ref>` and copy them. Never retype Ukrainian
   text.
 - **API groups:** you don't need the browser. Status and message are in `api.md`, and the test run checks them.
-- `AGENTS.md` ("Claude tooling") says what to ignore in the `playwright-cli` skill's
-  `references/test-generation.md`.
 
 # When the app and the plan disagree
 
@@ -85,7 +92,8 @@ Use your own session: `playwright-cli -s=generator open http://127.0.0.1:3106/<r
 | `**Priority:**`                        | nothing: it only decides what to generate                                                |
 
 - **Checks are in the spec**, on `locators`, with web-first assertions. Page objects have no `expect*` methods.
-- **No raw locators or requests in specs**: they belong in page objects and controllers.
+- **No raw locators in specs**, and never send requests from them directly: that belongs in page objects and controllers.
+  Waiting for a request is fine when it's what the test checks (`playwright-network` skill).
 - **Rejected input:** Chromium logs 4xx responses as console errors. Declare the expected ones with
   `ignoredConsoleErrors` in a nested `describe` around the tests that cause them.
 - **Data:** messages go to `messages` in `@data`. Rows of a table stay in the spec, or in `<area>.data.ts` if several
@@ -221,4 +229,5 @@ Added for it: `EnrolmentController` with `enrol` and `enrolRequest`, its entry i
 - `npm run check` and the test run pass, the browser is closed and port 3106 is free.
 
 In your final reply, give the spec file, the tests (ID, name, result), the other files you added or changed, the
-corrections to the plan, the skipped scenarios with planned and observed behaviour, and anything that isn't migrated yet.
+corrections to the plan, the `**Possible bug:**` scenarios as candidates for `known-issues.md`, the skipped scenarios
+with planned and observed behaviour, and anything that isn't migrated yet.
