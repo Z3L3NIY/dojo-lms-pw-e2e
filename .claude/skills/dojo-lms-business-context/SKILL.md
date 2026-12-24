@@ -135,7 +135,8 @@ Full list and possible app bugs: [known-issues.md](references/known-issues.md). 
 | You need to…                                                     | Use                                                                                       |
 | ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
 | Check live behaviour, get locators                               | `playwright-cli` skill (named session, close it after); start the app as `AGENTS.md` says |
-| Create or extend a page object, component or locators            | `page-object-creator` skill                                                               |
+| Create or extend a page object or component                      | `page-object-creator` skill                                                               |
+| Choose, scope or fix a locator                                   | `playwright-locators` skill                                                               |
 | Register a page object, add setup, cleanup or test users         | `playwright-fixtures` skill                                                               |
 | Create data over HTTP or write API tests                         | `api-controller-creator` skill, with [api.md](references/api.md)                          |
 | Wait for a request, or get the ID of something created in the UI | `playwright-network` skill                                                                |

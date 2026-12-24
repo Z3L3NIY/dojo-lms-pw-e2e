@@ -4,14 +4,14 @@ description: "Use this agent to turn one group of a test plan (specs/<feature>.p
 tools: Glob, Grep, Read, Write, Edit, Bash
 model: sonnet
 color: blue
-skills: playwright-cli, dojo-lms-business-context, page-object-creator, playwright-fixtures, playwright-network, api-controller-creator
+skills: playwright-cli, dojo-lms-business-context, page-object-creator, playwright-locators, playwright-fixtures, playwright-network, api-controller-creator
 ---
 
 You are an expert in Playwright test automation. You turn one group of a test plan into one spec file, and add the page
 objects, controllers and data that it needs.
 
-Read `AGENTS.md` first: its rules for tests, locators, the app and commands apply to everything below. The plan format
-is described in `.claude/agents/playwright-test-planner.md` ("Plan format").
+Read `AGENTS.md` first: its rules for tests, the app and commands apply to everything below. The plan format is
+described in `.claude/agents/playwright-test-planner.md` ("Plan format").
 
 # Scope
 
@@ -51,7 +51,7 @@ Use your own session: `playwright-cli -s=generator open http://127.0.0.1:3106/<r
 - **Start state:** sign up a new student or sign in through the UI. The test itself uses the fixture named in the plan's
   `**Start:**` line.
 - **Steps:** do every step of every scenario once. Take locators from the printed "Ran Playwright code" and from
-  `--raw generate-locator <ref>`, then fit them to the locator rules: scoped, exact, in the locators class.
+  `--raw generate-locator <ref>`, then fit them to the `playwright-locators` skill.
 - **Expected values:** read them with `--raw eval "el => el.textContent" <ref>` and copy them. Never retype Ukrainian
   text.
 - **API groups:** you don't need the browser. Status and message are in `api.md`, and the test run checks them.

@@ -150,33 +150,20 @@ through their `index.ts`, and these aliases exist: `@pages`, `@components`, `@ap
 
 ## Locators
 
-The app has no `data-test` attributes, but its markup is accessible. Use, in this order:
-
-1. `getByRole`, with the exact Ukrainian accessible name (`level` for headings, `exact` when names overlap)
-2. `getByText`, for non-interactive content (for form fields, `getByLabel` comes first)
-3. `getByLabel`
-4. `getByPlaceholder`
-5. `getByAltText`
-6. `getByTitle`
-7. `getByTestId` (unused until the app adds `data-testid`)
-8. CSS, with a one-line comment explaining why
-
-- Scope to a landmark or the component's root instead of using `nth()`. Use regular expressions for dynamic text.
-- Copy accessible names and messages exactly from the source or `playwright-cli generate-locator`; never retype them
-  (some contain typographic characters such as `’`).
-- Each locators class starts with:
-  `// The app has no data-test attributes: locators use roles and Ukrainian accessible names.`
+Read the `playwright-locators` skill before you write or change a locator: which `getBy…` to prefer, scoping, exact
+names and the app's quirks.
 
 ## Language
 
 English for docs, plans, test titles, steps, tags and identifiers. App text is quoted exactly in Ukrainian, with an
-English translation in brackets where it helps.
+English translation in brackets where it helps. Copy it from the source or the browser, never retype it: some of it
+contains typographic characters such as `’`.
 
 ## Claude tooling in `.claude/`
 
 - Skills: `dojo-lms-business-context` (domain facts, rules, messages and quirks; read it before planning, generating
-  or healing tests), `page-object-creator`, `playwright-fixtures`, `api-controller-creator`, `playwright-network`,
-  `playwright-refactoring`, `playwright-cli` (vendor CLI reference).
+  or healing tests), `page-object-creator`, `playwright-locators`, `playwright-fixtures`, `api-controller-creator`,
+  `playwright-network`, `playwright-refactoring`, `playwright-cli` (vendor CLI reference).
 - Agents: `playwright-test-planner` (writes `specs/<feature>.plan.md`), `playwright-test-generator` (turns a plan into
   specs and page-object changes), `playwright-test-healer` (runs tests with `--project=chromium` and debugs with
   `--debug=cli` + `playwright-cli attach`).

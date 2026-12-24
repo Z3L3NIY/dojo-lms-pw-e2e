@@ -11,7 +11,7 @@ code there without losing tests or checks.
 ## Rules
 
 - **The tests check the same things afterwards.** Keep every assertion, data row and `describe` loop. Change one only if
-  a rule in `AGENTS.md` requires it (`exact: true`, messages moved to data), and name it in your reply.
+  a rule in `AGENTS.md` or a skill requires it (`exact: true`, messages moved to data), and name it in your reply.
 - **One step at a time**, and all checks pass after each one. Don't mix a move with new tests or a bug fix.
 - **A rename includes all its callers**: specs, fixtures, barrels, aliases, npm scripts, CI, README, `AGENTS.md` and
   `.claude/`. Leave no aliases or re-exports for old names.

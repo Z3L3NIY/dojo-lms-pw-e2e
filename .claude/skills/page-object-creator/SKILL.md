@@ -1,12 +1,13 @@
 ---
 name: page-object-creator
-description: Create or extend Page Objects and Components for the Dojo LMS Lite Playwright project in this repo, using a component-based structure (app/ui/pages, app/ui/components) and composition. Use when the user asks for a new page class, page actions or locators, or for a reusable UI block (header, course card, exercise card, participant row, homework review, exercise editor, course or chapter form), when an action opens a native confirm or a dialog, or when a page object holds or duplicates locators that belong to a shared block.
+description: Create or extend Page Objects and Components for the Dojo LMS Lite Playwright project in this repo, using a component-based structure (app/ui/pages, app/ui/components) and composition. Use when the user asks for a new page class or page actions, or for a reusable UI block (header, course card, exercise card, participant row, homework review, exercise editor, course or chapter form), when an action opens a native confirm or a dialog, or when a page object holds or duplicates locators that belong to a shared block.
 ---
 
 # Page Object creator (component-based)
 
-**Pages are composed of components**, and each block is described exactly once. The layers, naming, locator order and
-the "checks live in specs" rule are in `AGENTS.md`; this skill shows how to apply them.
+**Pages are composed of components**, and each block is described exactly once. The layers, naming and the
+"checks live in specs" rule are in `AGENTS.md`; this skill shows how to apply them. How to choose and scope a locator is
+in the `playwright-locators` skill: read it before you write a locators class or a root.
 
 Read these before writing code, and match their style:
 
@@ -90,21 +91,8 @@ other pages; don't refactor them.
 - A form that creates a user or course gets two methods: `signUp` must succeed and returns the ID; `attemptSignUp` only
   fills and submits, for input that the app rejects. `signUp` calls `attemptSignUp`.
 - No `expect*` methods and no getters that return text or booleans: specs check `locators` with web-first assertions.
-- No test data in page objects: tests pass it in.
-
-## Locators in this app
-
-- **Match titles exactly**: `getByRole("heading", { name: title, exact: true })`. Without `exact`, `QA Course` also
-  finds `QA Course 2`.
-- **Scope to `main`** for error messages (`getByRole("main").getByRole("alert")`) and for the form buttons `Увійти` and
-  `Зареєструватися`, whose text is also in the header.
-- **Don't find a form by its button**: while a request runs, its label changes to `Зачекайте…` (exercises:
-  `Перевіряємо…`), and the root stops matching. Use a field.
-- **Forms have no role**, because they have no accessible name: use `locator("form")` with a comment, filtered by a
-  field.
-- **`details` blocks have the role `group`** but no name: filter by the summary's text. `getByRole` doesn't find
-  anything inside a collapsed one, so open it first (`getByText` on the summary).
-- **Values that tests pass in** (titles, e-mails) go into page methods, never into locator fields.
+- No test data in page objects: tests pass it in. Values that tests pass in (titles, e-mails) go into page methods, never
+  into locator fields.
 
 ## Dialogs
 
@@ -130,7 +118,7 @@ modal is a folder `<Name>Modal/` with its root found by `getByRole("dialog", { n
 
 1. Read the area in `dojo-lms-business-context`, and `component-catalog.md`.
 2. Start the app as `AGENTS.md` says, and inspect the page with `playwright-cli` (named session, closed at the end).
-   Check it in every state the locators cover: empty and filled, guest, student and admin.
+   Check each locator as the `playwright-locators` skill says.
 3. Create missing components first: locators → class → folder `index.ts` → `components/index.ts`. Update the class's
    status in `component-catalog.md`. A new block gets its own row, with the root checked live and the date.
 4. Create or update the page: locators → class → `index.ts` → `pages/index.ts`.
