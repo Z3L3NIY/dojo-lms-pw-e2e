@@ -1,19 +1,30 @@
-import { type Page } from "@playwright/test";
-import { BasePage } from "../BasePage/BasePage";
-import { SignUpPageLocator } from "./SignUpPageLocator";
+import { expect, type Response } from "@playwright/test";
+import type { SignUpData, User } from "@api";
+import { BasePage } from "../BasePage";
+import { SignUpPageLocators } from "./SignUpPageLocators";
+
+const isSignUp = (response: Response): boolean =>
+    new URL(response.url()).pathname === "/api/auth/sign-up" &&
+    response.request().method() === "POST";
 
 export class SignUpPage extends BasePage {
-    readonly locators: SignUpPageLocator = new SignUpPageLocator(this.page);
+    readonly url = "/sign-up";
 
-    constructor(page: Page) {
-        super(page);
+    readonly locators: SignUpPageLocators = new SignUpPageLocators(this.page);
+
+    /** Signs up a new student and returns the user's ID. */
+    async signUp(student: SignUpData): Promise<string> {
+        const responsePromise = this.page.waitForResponse(isSignUp);
+        await this.attemptSignUp(student);
+        const response = await responsePromise;
+
+        expect(response.status(), await response.text()).toBe(201);
+        const { user } = (await response.json()) as { user: User };
+        return user.id;
     }
 
-    async open() {
-        await this.page.goto("/sign-up");
-    }
-
-    public async signUp({ name = "", email = "", password = "" }) {
+    /** Only fills in and submits the form, for input that the app rejects. */
+    async attemptSignUp({ name, email, password }: SignUpData): Promise<void> {
         await this.locators.nameInput.fill(name);
         await this.locators.emailInput.fill(email);
         await this.locators.passwordInput.fill(password);

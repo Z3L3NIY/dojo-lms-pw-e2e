@@ -1,15 +1,8 @@
-import type { Page } from "@playwright/test";
-import { BasePage } from "../BasePage/BasePage";
-import { CoursesPageLocator } from "./CoursesPageLocator";
+import { BasePage } from "../BasePage";
+import { CoursesPageLocators } from "./CoursesPageLocators";
 
 export class CoursesPage extends BasePage {
-    readonly locators: CoursesPageLocator = new CoursesPageLocator(this.page);
+    readonly url = "/courses";
 
-    constructor(page: Page) {
-        super(page);
-    }
-
-    async open() {
-        await this.page.goto("/courses");
-    }
+    readonly locators: CoursesPageLocators = new CoursesPageLocators(this.page);
 }

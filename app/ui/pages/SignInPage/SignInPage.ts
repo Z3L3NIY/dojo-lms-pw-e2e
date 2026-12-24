@@ -1,19 +1,13 @@
-import { type Page } from "@playwright/test";
-import { BasePage } from "../BasePage/BasePage";
-import { SignInPageLocator } from "./SignInPageLocator";
+import type { Credentials } from "@api";
+import { BasePage } from "../BasePage";
+import { SignInPageLocators } from "./SignInPageLocators";
 
 export class SignInPage extends BasePage {
-    readonly locators: SignInPageLocator = new SignInPageLocator(this.page);
+    readonly url = "/sign-in";
 
-    constructor(page: Page) {
-        super(page);
-    }
+    readonly locators: SignInPageLocators = new SignInPageLocators(this.page);
 
-    async open() {
-        await this.page.goto("/sign-in");
-    }
-
-    public async signIn({ email = "", password = "" }) {
+    async signIn({ email, password }: Credentials): Promise<void> {
         await this.locators.emailInput.fill(email);
         await this.locators.passwordInput.fill(password);
         await this.locators.signInButton.click();

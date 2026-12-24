@@ -13,8 +13,10 @@
     "allowJs": true,
     "paths": {
       "@api": ["./app/api/index.ts"],
+      "@components": ["./app/ui/components/index.ts"],
       "@config": ["./app/config/index.ts"],
-      "@data": ["./tests/data/index.ts"]
+      "@data": ["./tests/data/index.ts"],
+      "@pages": ["./app/ui/pages/index.ts"]
     }
   },
   "exclude": ["node_modules"]

@@ -4,12 +4,11 @@ import { clientValidationCases, serverValidationCases } from "./sign-up.data";
 
 test("Sign Up page opens by header link", async ({
     page,
-    headerComponent,
     signUpPage,
     coursesPage,
 }) => {
     await coursesPage.open();
-    await headerComponent.locators.signUpLink.click();
+    await coursesPage.header.locators.signUpLink.click();
 
     await expect(page).toHaveURL("/sign-up");
     await expect(signUpPage.locators.heading).toBeVisible();
@@ -33,21 +32,20 @@ test("Sign-up with valid name, email and password", async ({
     page,
     signUpPage,
     dashboardPage,
-    headerComponent,
     unregisteredUser,
 }) => {
     await signUpPage.open();
     await signUpPage.signUp(unregisteredUser);
 
     await expect(page).toHaveURL("/dashboard");
-    await expect(headerComponent.locators.username).toHaveText(
+    await expect(dashboardPage.header.locators.username).toHaveText(
         unregisteredUser.name,
     );
-    await expect(headerComponent.locators.signOutButton).toBeVisible();
-    await expect(headerComponent.locators.dashboardLink).toBeVisible();
-    await expect(headerComponent.locators.signInLink).toBeHidden();
-    await expect(headerComponent.locators.signUpLink).toBeHidden();
-    await expect(headerComponent.locators.manageCoursesLink).toBeHidden();
+    await expect(dashboardPage.header.locators.signOutButton).toBeVisible();
+    await expect(dashboardPage.header.locators.dashboardLink).toBeVisible();
+    await expect(dashboardPage.header.locators.signInLink).toBeHidden();
+    await expect(dashboardPage.header.locators.signUpLink).toBeHidden();
+    await expect(dashboardPage.header.locators.manageCoursesLink).toBeHidden();
     await expect(dashboardPage.locators.greeting).toContainText(
         unregisteredUser.name,
     );
@@ -56,7 +54,7 @@ test("Sign-up with valid name, email and password", async ({
 test("Sign-up with minimal lengths name (2) and password (8)", async ({
     page,
     signUpPage,
-    headerComponent,
+    dashboardPage,
     unregisteredUser,
 }) => {
     const shortestName = "Ян";
@@ -70,19 +68,21 @@ test("Sign-up with minimal lengths name (2) and password (8)", async ({
     });
 
     await expect(page).toHaveURL("/dashboard");
-    await expect(headerComponent.locators.username).toHaveText(shortestName);
+    await expect(dashboardPage.header.locators.username).toHaveText(
+        shortestName,
+    );
 });
 
 test("Signed-in user is redirected from Sign Up to Dashboard", async ({
     page,
     signedInUser,
     signUpPage,
-    headerComponent,
+    dashboardPage,
 }) => {
     await signUpPage.open();
 
     await expect(page).toHaveURL("/dashboard");
-    await expect(headerComponent.locators.username).toHaveText(
+    await expect(dashboardPage.header.locators.username).toHaveText(
         signedInUser.name,
     );
 });
@@ -91,7 +91,10 @@ test.describe("Browser validation", () => {
     for (const { title, overrides, invalidField } of clientValidationCases) {
         test(title, async ({ page, signUpPage, unregisteredUser }) => {
             await signUpPage.open();
-            await signUpPage.signUp({ ...unregisteredUser, ...overrides });
+            await signUpPage.attemptSignUp({
+                ...unregisteredUser,
+                ...overrides,
+            });
 
             const input = signUpPage.locators[`${invalidField}Input`];
 
@@ -104,19 +107,17 @@ test.describe("Browser validation", () => {
 
 test.describe("Server validation", () => {
     for (const { title, overrides, error } of serverValidationCases) {
-        test(
-            title,
-            async ({ page, signUpPage, headerComponent, unregisteredUser }) => {
-                await signUpPage.open();
-                await signUpPage.signUp({ ...unregisteredUser, ...overrides });
+        test(title, async ({ page, signUpPage, unregisteredUser }) => {
+            await signUpPage.open();
+            await signUpPage.attemptSignUp({
+                ...unregisteredUser,
+                ...overrides,
+            });
 
-                await expect(signUpPage.locators.errorMessage).toHaveText(
-                    error,
-                );
-                await expect(page).toHaveURL("/sign-up");
-                await expect(headerComponent.locators.signInLink).toBeVisible();
-            },
-        );
+            await expect(signUpPage.locators.errorMessage).toHaveText(error);
+            await expect(page).toHaveURL("/sign-up");
+            await expect(signUpPage.header.locators.signInLink).toBeVisible();
+        });
     }
 });
 
@@ -124,10 +125,9 @@ test("User with duplicate email can not be signed up", async ({
     page,
     registeredUser,
     signUpPage,
-    headerComponent,
 }) => {
     await signUpPage.open();
-    await signUpPage.signUp({
+    await signUpPage.attemptSignUp({
         name: "Another student",
         email: registeredUser.email,
         password: "Another1234!",
@@ -137,5 +137,5 @@ test("User with duplicate email can not be signed up", async ({
         messages.emailTaken,
     );
     await expect(page).toHaveURL("/sign-up");
-    await expect(headerComponent.locators.signInLink).toBeVisible();
+    await expect(signUpPage.header.locators.signInLink).toBeVisible();
 });

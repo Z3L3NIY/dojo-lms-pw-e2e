@@ -1,22 +1,20 @@
-import { HeaderComponent } from "../../../app/ui/components/HeaderComponent/HeaderComponent";
+import { DashboardPage } from "@pages";
 import { test, expect } from "../../fixtures/fixtures";
-import { DashboardPage } from "../../../app/ui/pages/DashboardPage/DashboardPage";
 
 test("Session survives reload", async ({
     page,
     signedInUser,
     dashboardPage,
-    headerComponent,
 }) => {
     await dashboardPage.open();
-    await expect(headerComponent.locators.username).toHaveText(
+    await expect(dashboardPage.header.locators.username).toHaveText(
         signedInUser.name,
     );
 
     await page.reload();
 
     await expect(page).toHaveURL("/dashboard");
-    await expect(headerComponent.locators.username).toHaveText(
+    await expect(dashboardPage.header.locators.username).toHaveText(
         signedInUser.name,
     );
 });
@@ -25,21 +23,19 @@ test("Session survives opening new tab", async ({
     context,
     signedInUser,
     dashboardPage,
-    headerComponent,
 }) => {
     await dashboardPage.open();
-    await expect(headerComponent.locators.username).toHaveText(
+    await expect(dashboardPage.header.locators.username).toHaveText(
         signedInUser.name,
     );
 
     const newTab = await context.newPage();
     const newDashboardPage = new DashboardPage(newTab);
-    const newHeaderComponent = new HeaderComponent(newTab);
 
     await newDashboardPage.open();
 
     await expect(newTab).toHaveURL("/dashboard");
-    await expect(newHeaderComponent.locators.username).toHaveText(
+    await expect(newDashboardPage.header.locators.username).toHaveText(
         signedInUser.name,
     );
 });

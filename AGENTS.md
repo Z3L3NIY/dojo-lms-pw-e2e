@@ -169,14 +169,7 @@ contains typographic characters such as `’`.
 
 Where existing code differs from the rules above, follow the rules; don't copy the old pattern.
 
-- [ ] `tsconfig.json`: the remaining aliases (`@pages`, `@components`, `@fixtures`, `@utils`), each
-      added together with its barrel.
-- [ ] Pages: `BasePage.ts`/`BasePageLocators.ts` at the layer root, `url` + `open()`, plural `…Locators`, barrels;
-      remove `getUrl`/`getCurrentPage`; remove the sign-in locators copied into `CoursesPageLocator` and `loginButton`
-      from `DashboardPageLocator`.
-- [ ] Components: `Header/` without suffix, root in `BaseComponent`, header owned by `BasePage`, `headerComponent`
-      fixture removed; a `CourseCard` component replaces the `course…(title)` methods in `DashboardPageLocator` (match
-      the title with `exact: true`; the current code doesn't).
+- [ ] `tsconfig.json`: the remaining aliases (`@fixtures`, `@utils`), each added together with its barrel.
 - [ ] Fixtures: split `tests/fixtures/fixtures.ts` into `pages.ts`, `auth.ts`, `api.ts`, `cleanup.ts`, `console.ts`
       and `index.ts`; rename `unregisteredUser`/`registeredUser`/`signedInUser`; multi-tab tests without
       `new XPage(page)`. The target code is in the `playwright-fixtures` skill (`references/fixtures-example.md`; `api.ts`

@@ -1,11 +1,7 @@
 import { test as base, expect, type Cookie } from "@playwright/test";
-import { SignInPage } from "../../app/ui/pages/SignInPage/SignInPage";
-import { SignUpPage } from "../../app/ui/pages/SignUpPage/SignUpPage";
-import { DashboardPage } from "../../app/ui/pages/DashboardPage/DashboardPage";
-import { CoursesPage } from "../../app/ui/pages/CoursesPage/CoursesPage";
-import { HeaderComponent } from "../../app/ui/components/HeaderComponent/HeaderComponent";
 import { UserController, type SignUpData, type User } from "@api";
 import { createStudentCredentials } from "@data";
+import { CoursesPage, DashboardPage, SignInPage, SignUpPage } from "@pages";
 
 const SESSION_COOKIE = "dojo_session";
 
@@ -19,8 +15,6 @@ type CustomFixtures = {
     signUpPage: SignUpPage;
     dashboardPage: DashboardPage;
     coursesPage: CoursesPage;
-
-    headerComponent: HeaderComponent;
 
     userController: UserController;
 
@@ -50,12 +44,6 @@ const test = base.extend<CustomFixtures>({
         const coursesPage = new CoursesPage(page);
 
         await use(coursesPage);
-    },
-
-    headerComponent: async ({ page }, use) => {
-        const headerComponent = new HeaderComponent(page);
-
-        await use(headerComponent);
     },
 
     userController: async ({ request }, use) => {
