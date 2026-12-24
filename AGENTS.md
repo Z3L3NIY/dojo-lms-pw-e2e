@@ -169,8 +169,8 @@ contains typographic characters such as `’`.
 
 Where existing code differs from the rules above, follow the rules; don't copy the old pattern.
 
-- [ ] `tsconfig.json`: `module: "Preserve"`, `moduleResolution: "bundler"`, aliases; `app/config/index.ts`; remove `.js`
-      import endings.
+- [ ] `tsconfig.json`: the remaining aliases (`@pages`, `@components`, `@api`, `@fixtures`, `@data`, `@utils`), each
+      added together with its barrel.
 - [ ] Pages: `BasePage.ts`/`BasePageLocators.ts` at the layer root, `url` + `open()`, plural `…Locators`, barrels;
       remove `getUrl`/`getCurrentPage`; remove the sign-in locators copied into `CoursesPageLocator` and `loginButton`
       from `DashboardPageLocator`.
@@ -191,9 +191,7 @@ Where existing code differs from the rules above, follow the rules; don't copy t
       `@fixtures`.
 - [ ] ESLint, after the specs are migrated: report as errors `test`/`expect` imported from `@playwright/test` in specs,
       `new XPage(...)` in specs, tests without tags, and `force: true`.
-- [ ] `.gitignore`: add `.auth/`.
 - [ ] README: remove the false claim that tests run in "Chromium, Firefox and WebKit"; list all skills and agents, not
       only `playwright-cli`.
 - [ ] Skill examples: cut each one down to a short template per pattern, and link to the real files for shared code (base
       classes, fixtures, helpers). If a template and the real code differ, the real code wins.
-- [ ] Empty spec files: `tests/e2e/courses/courses.spec.ts`, `tests/e2e/dashboard/dashboard.spec.ts`.

@@ -1,5 +1,5 @@
 import { type Locator } from "@playwright/test";
-import { BasePageLocator } from "../BasePage/BasePageLocators.js";
+import { BasePageLocator } from "../BasePage/BasePageLocators";
 
 export class SignUpPageLocator extends BasePageLocator {
     readonly heading: Locator = this.page.getByRole("heading", {

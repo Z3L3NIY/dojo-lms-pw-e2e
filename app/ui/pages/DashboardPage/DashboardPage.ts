@@ -1,6 +1,6 @@
 import type { Page } from "@playwright/test";
-import { BasePage } from "../BasePage/BasePage.js";
-import { DashboardPageLocator } from "./DashboardPageLocator.js";
+import { BasePage } from "../BasePage/BasePage";
+import { DashboardPageLocator } from "./DashboardPageLocator";
 
 export class DashboardPage extends BasePage {
     readonly locators: DashboardPageLocator = new DashboardPageLocator(

@@ -1,4 +1,4 @@
-import { test, expect } from "../../fixtures/fixtures.js";
+import { test, expect } from "../../fixtures/fixtures";
 
 test("User can sign out", async ({
     page,

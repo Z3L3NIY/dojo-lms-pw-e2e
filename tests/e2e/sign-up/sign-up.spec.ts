@@ -1,8 +1,5 @@
-import { test, expect } from "../../fixtures/fixtures.js";
-import {
-    clientValidationCases,
-    serverValidationCases,
-} from "./sign-up.data.js";
+import { test, expect } from "../../fixtures/fixtures";
+import { clientValidationCases, serverValidationCases } from "./sign-up.data";
 
 test("Sign Up page opens by header link", async ({
     page,

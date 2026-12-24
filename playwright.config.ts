@@ -1,5 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
-import { env } from "./app/config/env.js";
+import { env } from "@config";
 
 /**
  * See https://playwright.dev/docs/test-configuration.

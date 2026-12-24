@@ -1,6 +1,6 @@
 import { type Page } from "@playwright/test";
-import { BasePage } from "../BasePage/BasePage.js";
-import { SignInPageLocator } from "./SignInPageLocator.js";
+import { BasePage } from "../BasePage/BasePage";
+import { SignInPageLocator } from "./SignInPageLocator";
 
 export class SignInPage extends BasePage {
     readonly locators: SignInPageLocator = new SignInPageLocator(this.page);

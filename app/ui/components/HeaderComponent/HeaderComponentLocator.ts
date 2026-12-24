@@ -1,5 +1,5 @@
 import type { Locator } from "@playwright/test";
-import { BaseComponentLocator } from "../BaseComponent/BaseComponentLocator.js";
+import { BaseComponentLocator } from "../BaseComponent/BaseComponentLocator";
 
 export class HeaderComponentLocator extends BaseComponentLocator {
     readonly root: Locator = this.page.getByRole("banner");

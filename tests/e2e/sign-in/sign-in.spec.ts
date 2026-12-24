@@ -1,10 +1,10 @@
-import { env } from "../../../app/config/env.js";
-import { test, expect } from "../../fixtures/fixtures.js";
+import { env } from "@config";
+import { test, expect } from "../../fixtures/fixtures";
 import {
     clientValidationCases,
     INVALID_CREDENTIALS_ERROR,
     serverValidationCases,
-} from "./sign-in.data.js";
+} from "./sign-in.data";
 
 test("Sign-In page opens by link in header", async ({
     page,

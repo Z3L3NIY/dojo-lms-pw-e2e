@@ -18,7 +18,7 @@ Read these before writing code, and match their style:
 | `references/ExamplePage.md`       | `BasePage` with the header, `DashboardPage` that returns `CourseCard`s, and use in a spec |
 
 The examples are the target design. Until the "Current state" checklist in `AGENTS.md` is done, code in `app/` may still
-use old names (`HeaderComponent`, `…PageLocator`, `.js` imports): don't copy them. If the base classes you need aren't
+use old names (`HeaderComponent`, `…PageLocator`): don't copy them. If the base classes you need aren't
 migrated yet, say so before you build on them.
 
 ## Folder structure

@@ -1,4 +1,4 @@
-import type { UserCredentials } from "../../../utils/create-user-credentials.js";
+import type { UserCredentials } from "../../../utils/create-user-credentials";
 
 type Field = "name" | "email" | "password";
 

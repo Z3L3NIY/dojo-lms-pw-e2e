@@ -1,5 +1,5 @@
 import type { APIRequestContext, APIResponse } from "@playwright/test";
-import { env } from "../config/env.js";
+import { env } from "@config";
 
 export interface SignUpRequest {
     name: string;

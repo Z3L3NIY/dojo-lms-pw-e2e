@@ -1,17 +1,17 @@
 import { test as base, expect, type Cookie } from "@playwright/test";
-import { SignInPage } from "../../app/ui/pages/SignInPage/SignInPage.js";
-import { SignUpPage } from "../../app/ui/pages/SignUpPage/SignUpPage.js";
-import { DashboardPage } from "../../app/ui/pages/DashboardPage/DashboardPage.js";
-import { CoursesPage } from "../../app/ui/pages/CoursesPage/CoursesPage.js";
-import { HeaderComponent } from "../../app/ui/components/HeaderComponent/HeaderComponent.js";
+import { SignInPage } from "../../app/ui/pages/SignInPage/SignInPage";
+import { SignUpPage } from "../../app/ui/pages/SignUpPage/SignUpPage";
+import { DashboardPage } from "../../app/ui/pages/DashboardPage/DashboardPage";
+import { CoursesPage } from "../../app/ui/pages/CoursesPage/CoursesPage";
+import { HeaderComponent } from "../../app/ui/components/HeaderComponent/HeaderComponent";
 import {
     UserController,
     type UserResponse,
-} from "../../app/api/UserController.js";
+} from "../../app/api/UserController";
 import {
     createUserCredentials,
     type UserCredentials,
-} from "../../utils/create-user-credentials.js";
+} from "../../utils/create-user-credentials";
 
 const SESSION_COOKIE = "dojo_session";
 
