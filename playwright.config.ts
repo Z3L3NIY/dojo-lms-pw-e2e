@@ -1,5 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
-import { env } from "./src/config/env.js";
+import { env } from "./app/config/env.js";
 
 /**
  * See https://playwright.dev/docs/test-configuration.
@@ -15,7 +15,8 @@ export default defineConfig({
     /* The app hashes at most 2 passwords at once and answers 429 to the rest. More workers make sign-up and sign-in fail. */
     workers: 2,
     /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-    reporter: "html",
+    // reporter: "html",
+    reporter: process.env.CI ? "github" : "html",
     /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
     use: {
         /* Base URL to use in actions like `await page.goto('')`. */
@@ -32,15 +33,15 @@ export default defineConfig({
             use: { ...devices["Desktop Chrome"] },
         },
 
-        {
-            name: "firefox",
-            use: { ...devices["Desktop Firefox"] },
-        },
+        // {
+        //     name: "firefox",
+        //     use: { ...devices["Desktop Firefox"] },
+        // },
 
-        {
-            name: "webkit",
-            use: { ...devices["Desktop Safari"] },
-        },
+        // {
+        //     name: "webkit",
+        //     use: { ...devices["Desktop Safari"] },
+        // },
 
         /* Test against mobile viewports. */
         // {

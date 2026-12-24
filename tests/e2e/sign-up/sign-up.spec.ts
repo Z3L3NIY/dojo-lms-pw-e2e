@@ -1,4 +1,4 @@
-import { test, expect } from "../../../src/fixtures/fixtures.js";
+import { test, expect } from "../../fixtures/fixtures.js";
 import {
     clientValidationCases,
     serverValidationCases,

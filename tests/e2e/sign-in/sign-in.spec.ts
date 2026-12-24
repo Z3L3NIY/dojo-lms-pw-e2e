@@ -1,5 +1,5 @@
-import { env } from "../../../src/config/env.js";
-import { test, expect } from "../../../src/fixtures/fixtures.js";
+import { env } from "../../../app/config/env.js";
+import { test, expect } from "../../fixtures/fixtures.js";
 import {
     clientValidationCases,
     INVALID_CREDENTIALS_ERROR,

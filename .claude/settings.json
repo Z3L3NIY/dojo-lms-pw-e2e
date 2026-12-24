@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run check)",
+      "Bash(npm run app:build)",
+      "Bash(npm run app:serve)",
+      "Bash(npx playwright test *)",
+      "Bash(PLAYWRIGHT_HTML_OPEN=never npx playwright test *)",
+      "Bash(npx playwright trace *)",
+      "Bash(npx prettier --write *)",
+      "Bash(playwright-cli *)"
+    ]
+  }
+}
