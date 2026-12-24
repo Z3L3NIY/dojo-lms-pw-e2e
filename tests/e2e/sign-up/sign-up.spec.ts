@@ -1,5 +1,5 @@
 import { messages } from "@data";
-import { test, expect } from "../../fixtures/fixtures";
+import { expect, test } from "@fixtures";
 import { clientValidationCases, serverValidationCases } from "./sign-up.data";
 
 test("Sign Up page opens by header link", async ({
@@ -32,14 +32,16 @@ test("Sign-up with valid name, email and password", async ({
     page,
     signUpPage,
     dashboardPage,
-    unregisteredUser,
+    unregisteredStudent,
+    cleanup,
 }) => {
     await signUpPage.open();
-    await signUpPage.signUp(unregisteredUser);
+    const userId = await signUpPage.signUp(unregisteredStudent);
+    cleanup.addUser(userId);
 
     await expect(page).toHaveURL("/dashboard");
     await expect(dashboardPage.header.locators.username).toHaveText(
-        unregisteredUser.name,
+        unregisteredStudent.name,
     );
     await expect(dashboardPage.header.locators.signOutButton).toBeVisible();
     await expect(dashboardPage.header.locators.dashboardLink).toBeVisible();
@@ -47,7 +49,7 @@ test("Sign-up with valid name, email and password", async ({
     await expect(dashboardPage.header.locators.signUpLink).toBeHidden();
     await expect(dashboardPage.header.locators.manageCoursesLink).toBeHidden();
     await expect(dashboardPage.locators.greeting).toContainText(
-        unregisteredUser.name,
+        unregisteredStudent.name,
     );
 });
 
@@ -55,17 +57,19 @@ test("Sign-up with minimal lengths name (2) and password (8)", async ({
     page,
     signUpPage,
     dashboardPage,
-    unregisteredUser,
+    unregisteredStudent,
+    cleanup,
 }) => {
     const shortestName = "Ян";
     const shortestPassword = "Temp123!";
 
     await signUpPage.open();
-    await signUpPage.signUp({
-        ...unregisteredUser,
+    const userId = await signUpPage.signUp({
+        ...unregisteredStudent,
         name: shortestName,
         password: shortestPassword,
     });
+    cleanup.addUser(userId);
 
     await expect(page).toHaveURL("/dashboard");
     await expect(dashboardPage.header.locators.username).toHaveText(
@@ -75,7 +79,7 @@ test("Sign-up with minimal lengths name (2) and password (8)", async ({
 
 test("Signed-in user is redirected from Sign Up to Dashboard", async ({
     page,
-    signedInUser,
+    signedInStudent,
     signUpPage,
     dashboardPage,
 }) => {
@@ -83,16 +87,16 @@ test("Signed-in user is redirected from Sign Up to Dashboard", async ({
 
     await expect(page).toHaveURL("/dashboard");
     await expect(dashboardPage.header.locators.username).toHaveText(
-        signedInUser.name,
+        signedInStudent.name,
     );
 });
 
 test.describe("Browser validation", () => {
     for (const { title, overrides, invalidField } of clientValidationCases) {
-        test(title, async ({ page, signUpPage, unregisteredUser }) => {
+        test(title, async ({ page, signUpPage, unregisteredStudent }) => {
             await signUpPage.open();
             await signUpPage.attemptSignUp({
-                ...unregisteredUser,
+                ...unregisteredStudent,
                 ...overrides,
             });
 
@@ -107,10 +111,10 @@ test.describe("Browser validation", () => {
 
 test.describe("Server validation", () => {
     for (const { title, overrides, error } of serverValidationCases) {
-        test(title, async ({ page, signUpPage, unregisteredUser }) => {
+        test(title, async ({ page, signUpPage, unregisteredStudent }) => {
             await signUpPage.open();
             await signUpPage.attemptSignUp({
-                ...unregisteredUser,
+                ...unregisteredStudent,
                 ...overrides,
             });
 
@@ -123,13 +127,13 @@ test.describe("Server validation", () => {
 
 test("User with duplicate email can not be signed up", async ({
     page,
-    registeredUser,
+    registeredStudent,
     signUpPage,
 }) => {
     await signUpPage.open();
     await signUpPage.attemptSignUp({
         name: "Another student",
-        email: registeredUser.email,
+        email: registeredStudent.email,
         password: "Another1234!",
     });
 

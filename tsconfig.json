@@ -16,7 +16,9 @@
       "@components": ["./app/ui/components/index.ts"],
       "@config": ["./app/config/index.ts"],
       "@data": ["./tests/data/index.ts"],
-      "@pages": ["./app/ui/pages/index.ts"]
+      "@fixtures": ["./tests/fixtures/index.ts"],
+      "@pages": ["./app/ui/pages/index.ts"],
+      "@utils": ["./app/utils/index.ts"]
     }
   },
   "exclude": ["node_modules"]

@@ -1,41 +1,38 @@
-import { DashboardPage } from "@pages";
-import { test, expect } from "../../fixtures/fixtures";
+import { expect, test } from "@fixtures";
 
 test("Session survives reload", async ({
     page,
-    signedInUser,
+    signedInStudent,
     dashboardPage,
 }) => {
     await dashboardPage.open();
     await expect(dashboardPage.header.locators.username).toHaveText(
-        signedInUser.name,
+        signedInStudent.name,
     );
 
     await page.reload();
 
     await expect(page).toHaveURL("/dashboard");
     await expect(dashboardPage.header.locators.username).toHaveText(
-        signedInUser.name,
+        signedInStudent.name,
     );
 });
 
 test("Session survives opening new tab", async ({
-    context,
-    signedInUser,
+    signedInStudent,
     dashboardPage,
+    openNewTab,
 }) => {
     await dashboardPage.open();
     await expect(dashboardPage.header.locators.username).toHaveText(
-        signedInUser.name,
+        signedInStudent.name,
     );
 
-    const newTab = await context.newPage();
-    const newDashboardPage = new DashboardPage(newTab);
+    const newTab = await openNewTab();
+    await newTab.dashboardPage.open();
 
-    await newDashboardPage.open();
-
-    await expect(newTab).toHaveURL("/dashboard");
-    await expect(newDashboardPage.header.locators.username).toHaveText(
-        signedInUser.name,
+    await expect(newTab.page).toHaveURL("/dashboard");
+    await expect(newTab.dashboardPage.header.locators.username).toHaveText(
+        signedInStudent.name,
     );
 });

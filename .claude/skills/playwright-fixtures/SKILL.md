@@ -10,9 +10,7 @@ Fixtures give each test what it needs and clean up after it. They replace `befor
 https://playwright.dev/docs/test-fixtures; don't guess.
 
 `references/fixtures-example.md` holds the complete code of every file below except `api.ts` (which is in the
-`api-controller-creator` skill, `references/ExampleController.md`), checked against the running app. Until
-the "Current state" checklist in `AGENTS.md` is done, `tests/fixtures/` may still be one old `fixtures.ts`: follow the
-example, not the old code. If a file you need isn't migrated yet, say so before you build on it.
+`api-controller-creator` skill, `references/ExampleController.md`), checked against the running app.
 
 ## Files
 

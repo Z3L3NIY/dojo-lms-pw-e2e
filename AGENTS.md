@@ -169,15 +169,9 @@ contains typographic characters such as `’`.
 
 Where existing code differs from the rules above, follow the rules; don't copy the old pattern.
 
-- [ ] `tsconfig.json`: the remaining aliases (`@fixtures`, `@utils`), each added together with its barrel.
-- [ ] Fixtures: split `tests/fixtures/fixtures.ts` into `pages.ts`, `auth.ts`, `api.ts`, `cleanup.ts`, `console.ts`
-      and `index.ts`; rename `unregisteredUser`/`registeredUser`/`signedInUser`; multi-tab tests without
-      `new XPage(page)`. The target code is in the `playwright-fixtures` skill (`references/fixtures-example.md`; `api.ts`
-      is in the `api-controller-creator` example).
-- [ ] API: `CourseController`, and `signIn` and `deleteUser` in `UserController`, each once a test or fixture uses it
-      (the new fixtures do). The target code is in the `api-controller-creator` skill (`references/ExampleController.md`).
-- [ ] Data: `tests/data/courses.ts`, together with `CourseController`, whose types it uses.
-- [ ] Specs: split per plan group; IDs, tags, `test.step`; imports from `@fixtures`.
+- [ ] Data: `tests/data/courses.ts`, together with `createCourse` in `CourseController`, whose types it uses: with the
+      first course test.
+- [ ] Specs: split per plan group; IDs, tags, `test.step`; `ignoredConsoleErrors` for rejected input.
 - [ ] ESLint, after the specs are migrated: report as errors `test`/`expect` imported from `@playwright/test` in specs,
       `new XPage(...)` in specs, tests without tags, and `force: true`.
 - [ ] README: remove the false claim that tests run in "Chromium, Firefox and WebKit"; list all skills and agents, not

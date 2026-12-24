@@ -1,6 +1,6 @@
 import type { APIResponse } from "@playwright/test";
 import { BaseController, type RequestOptions } from "./BaseController";
-import type { SignUpData, User } from "./UserController.types";
+import type { Credentials, SignUpData, User } from "./UserController.types";
 
 export class UserController extends BaseController {
     /** Also signs in: the request context gets the new user's session. */
@@ -18,10 +18,24 @@ export class UserController extends BaseController {
         return this.send("POST", "/api/auth/sign-up", { data }, options);
     }
 
+    async signIn(credentials: Credentials): Promise<User> {
+        const response = await this.signInRequest(credentials);
+        await this.checkStatus(response, 200);
+        const { user } = (await response.json()) as { user: User };
+        return user;
+    }
+
     async signInRequest(
         data: unknown,
         options?: RequestOptions,
     ): Promise<APIResponse> {
         return this.send("POST", "/api/auth/sign-in", { data }, options);
+    }
+
+    async deleteUserRequest(
+        userId: string,
+        options?: RequestOptions,
+    ): Promise<APIResponse> {
+        return this.send("DELETE", `/api/users/${userId}`, {}, options);
     }
 }

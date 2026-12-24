@@ -1,14 +1,14 @@
-import { test, expect } from "../../fixtures/fixtures";
+import { expect, test } from "@fixtures";
 
 test("User can sign out", async ({
     page,
-    signedInUser,
+    signedInStudent,
     dashboardPage,
     signInPage,
 }) => {
     await dashboardPage.open();
     await expect(dashboardPage.header.locators.username).toHaveText(
-        signedInUser.name,
+        signedInStudent.name,
     );
 
     await dashboardPage.header.signOut();
@@ -24,13 +24,13 @@ test("User can sign out", async ({
 
 test("Signed-out user is redirected from Dashboard to Sign In", async ({
     page,
-    signedInUser,
+    signedInStudent,
     dashboardPage,
     signInPage,
 }) => {
     await dashboardPage.open();
     await expect(dashboardPage.header.locators.username).toHaveText(
-        signedInUser.name,
+        signedInStudent.name,
     );
     await dashboardPage.header.signOut();
     await expect(page).toHaveURL("/sign-in");
