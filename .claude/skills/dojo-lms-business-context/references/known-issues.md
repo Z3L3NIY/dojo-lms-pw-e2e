@@ -1,18 +1,13 @@
 # Known issues and quirks
 
-Observed 2026-12-23. **B** = confirmed app bug: contradicts the docs, and the user has confirmed it. **Q** = quirk:
-works as built, or the docs don't say what is right, but it breaks naive tests.
+Observed 2026-12-23; Q10 and Q12 on 2026-12-25. **B** = confirmed app bug: contradicts the docs, and the user has
+confirmed it. **Q** = quirk: works as built, or the docs don't say what is right, but it breaks naive tests.
 
 For a B item, write the test for the **documented** behaviour and mark it `test.fail()` with a comment naming the item.
 Never assert the buggy behaviour as correct. When the app fixes it, the test starts to pass and Playwright reports that:
 change `test.fail` to `test` and report it. For a Q item, write a normal test that follows its notes. Items are added,
-changed and removed only with the user's approval.
-
-## B1. Deleting a missing file returns 200
-
-- **Docs:** a missing resource gives 404. **Observed:** `DELETE /api/courses/:id/attachments/<unknown>` returns
-  `200 {"ok":true}`, also when repeated for a deleted file. Chapters, exercises, courses and users do return 404.
-- **Impact:** a 200 doesn't prove that a file was deleted. Check that downloading it gives 404.
+changed and removed only with the user's approval. Numbers are never reused: B1, Q3, Q9 and Q11 are fixed in the app
+(commit `2b14479` or earlier). There are no B items now.
 
 ## Q1. Extra `alert` on every page
 
@@ -24,12 +19,6 @@ heading after in-app navigation. Scope to `main`.
 See [api.md](api.md#accounts). Each run starts with a fresh database, so the counter starts at 0. With `workers: 2`,
 one sign-in per worker fits. Parallel sign-ins inside one test don't. A test of the 20-request limit needs its own
 e-mail; the address doesn't have to be registered.
-
-## Q3. Search is case-sensitive for Cyrillic
-
-SQLite's `LIKE` ignores letter case only for Latin letters: `Перші` finds the demo course, `перші` and `ПЕРШІ` don't,
-`javascript` does. `%` and `_` are wildcards, so searching for `%` returns every course. The docs don't cover this. If
-you need a test for it, ask first which behaviour is wanted.
 
 ## Q4. Same text, different elements
 
@@ -61,28 +50,16 @@ comment is gone.
 handles `dialog`. Use `dialog-accept`/`dialog-dismiss` between commands, or let the script open its own context with
 `page.context().browser().newContext()`. Tests aren't affected.
 
-## Q9. A file well over 5 MB leaves the upload form stuck
+## Q10. Some errors in forms aren't the app's own text
 
-- Worth reporting to the app's developers. The docs don't say what the form should do.
-- **Observed in the UI:** with a 6 MB file, `Додати файл` stayed disabled for about 12 seconds, then showed
-  `Failed to fetch`. At 20 MB there was still no message after 9 seconds. The server resets the connection before the
-  browser reads the 413.
-- Close to the limit it works: 5 MB + 1 byte → `Файл має бути від 1 байта до 5 MB`; 5 MB + 8193 bytes →
-  `Завеликий запит`.
-- **Impact:** use 5 MB + 1 byte for the size check. In API tests a 6 MB upload returned 413, but the next request on the
-  same connection failed with `ECONNRESET`.
+- **No response:** the form shows `Помилка мережі`, keeps the input and enables the button again. Check the text.
+- **A response that isn't JSON, or is empty:** the form shows the browser's own English text, in Chromium
+  `Unexpected token '<', "<h1>Bad gateway</h1>" is not valid JSON`. Check only that an alert appears.
+- **JavaScript exercise, fully offline:** it shows `Час виконання перевищено (5 секунд)`, because the page that runs the
+  code can't load. To get `Помилка мережі`, block only the `/attempt` request.
 
-## Q10. Network errors are shown in English
+## Q12. An unknown category in the URL isn't shown in the filter
 
-- **Source:** the forms have the fallback `Помилка мережі`. **Observed:** a failed request shows the browser's own text,
-  `Failed to fetch` in Chromium.
-- **Impact:** in network failure tests, check that an alert appears and the button is enabled again, not its text.
-
-## Q11. Some validation messages are in English
-
-- **Observed in the API:** `Invalid input: expected string, received undefined` (missing field),
-  `Too big: expected string to have <=128 characters`, `Invalid email address` (`students`). The docs don't mention
-  them.
-- The UI mostly prevents these cases. Two should be reachable there (not checked): more than 8 quiz options, and `a@b`
-  as a participant's e-mail.
-- **Impact:** in API tests, check the status and that `error` is a non-empty string, not the English text.
+`/courses?category=nope` shows `Курсів не знайдено. Спробуйте інший запит.`, but `Категорія` shows `Усі категорії`: the box
+has no option for it. The docs promise matching fields after `Знайти`, Back and Forward, but don't mention such an
+URL. Ask before testing this case.
