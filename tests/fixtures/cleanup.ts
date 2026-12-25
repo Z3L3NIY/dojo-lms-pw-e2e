@@ -4,13 +4,16 @@ import {
     type APIRequestContext,
     type APIResponse,
 } from "@playwright/test";
-import { CourseController, UserController } from "@api";
+import { CourseController, UserController, type User } from "@api";
 import { env } from "@config";
 import { seededUsers } from "@data";
 import { getSession } from "@utils";
 
 type Cleanup = {
-    addUser: (userId: string) => void;
+    /** Ignores `undefined`: the app didn't create a user. */
+    addUser: (userId: string | undefined) => void;
+    /** Registers and returns the user in a sign-up response, if the app created one. */
+    addUserFrom: (response: APIResponse) => Promise<User | undefined>;
     addCourse: (courseId: string) => void;
 };
 
@@ -28,13 +31,23 @@ export const test = base.extend<CleanupFixtures>({
     cleanup: async ({}, use) => {
         const deletions: Deletion[] = [];
 
+        const addUser: Cleanup["addUser"] = (userId) => {
+            if (userId === undefined) return;
+            deletions.push({
+                item: `user ${userId}`,
+                remove: (api) =>
+                    new UserController(api).deleteUserRequest(userId),
+            });
+        };
+
         await use({
-            addUser: (userId) => {
-                deletions.push({
-                    item: `user ${userId}`,
-                    remove: (api) =>
-                        new UserController(api).deleteUserRequest(userId),
-                });
+            addUser,
+            addUserFrom: async (response) => {
+                // An error may have a body that isn't JSON
+                if (!response.ok()) return undefined;
+                const { user } = (await response.json()) as { user?: User };
+                addUser(user?.id);
+                return user;
             },
             addCourse: (courseId) => {
                 deletions.push({

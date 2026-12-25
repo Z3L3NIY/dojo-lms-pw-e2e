@@ -1,18 +1,6 @@
 // plan: specs/sign-up.plan.md
-import type { APIResponse } from "@playwright/test";
-import type { User } from "@api";
 import { createEmailOfLength, messages } from "@data";
 import { expect, test } from "@fixtures";
-
-/** The created user, if the response has one. It's registered for cleanup before any check. */
-async function takeCreatedUser(
-    response: APIResponse,
-    cleanup: { addUser: (userId: string) => void },
-): Promise<User | undefined> {
-    const { user } = (await response.json()) as { user?: User };
-    if (user) cleanup.addUser(user.id);
-    return user;
-}
 
 test.describe("Successful sign-up", () => {
     test(
@@ -24,7 +12,7 @@ test.describe("Successful sign-up", () => {
                     ...unregisteredStudent,
                     role: "ADMIN",
                 });
-                const user = await takeCreatedUser(response, cleanup);
+                const user = await cleanup.addUserFrom(response);
 
                 expect(response.status()).toBe(201);
                 expect(user?.role).toBe("STUDENT");
@@ -53,7 +41,7 @@ test.describe("Successful sign-up", () => {
                     name: "  Planner One  ",
                     email,
                 });
-                const user = await takeCreatedUser(response, cleanup);
+                const user = await cleanup.addUserFrom(response);
 
                 expect(response.status()).toBe(201);
                 expect(user?.name).toBe("Planner One");
@@ -73,7 +61,7 @@ test.describe("Successful sign-up", () => {
                     password: "p".repeat(128),
                 };
                 const response = await guestApi.users.signUpRequest(data);
-                const user = await takeCreatedUser(response, cleanup);
+                const user = await cleanup.addUserFrom(response);
 
                 expect(response.status()).toBe(201);
                 expect(user?.name).toBe(data.name);

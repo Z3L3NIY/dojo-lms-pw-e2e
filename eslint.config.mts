@@ -70,6 +70,7 @@ export default [
         files: ["**/*.spec.ts"],
         rules: {
             "playwright/require-tags": "error",
+            "playwright/no-conditional-in-test": "error",
             "no-restricted-imports": [
                 "error",
                 {
