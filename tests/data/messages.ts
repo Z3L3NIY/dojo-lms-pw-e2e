@@ -15,5 +15,6 @@ export const messages = {
     passwordNotText: "Потрібен текст: password",
 
     // Access
+    signInRequired: "Увійдіть до облікового запису",
     adminRightsRequired: "Потрібні права адміністратора",
 };

@@ -34,6 +34,7 @@ A signed-in user signs out with the header button `Вийти` [Sign out] (or `P
 #### 1.2. [E2E-0302] Action in a second tab after sign-out asks the user to sign in
 
 **Priority:** P2
+**Implemented:** yes
 
 **Steps:**
 
@@ -57,6 +58,7 @@ A signed-in user signs out with the header button `Вийти` [Sign out] (or `P
 #### 1.3. [E2E-0306] Going back after sign-out doesn't reopen the dashboard
 
 **Priority:** P2
+**Implemented:** yes
 
 **Steps:**
 
@@ -76,6 +78,7 @@ A signed-in user signs out with the header button `Вийти` [Sign out] (or `P
 #### 1.4. [E2E-0307] Going back after sign-out doesn't reopen a lesson
 
 **Priority:** P3
+**Implemented:** yes
 **Setup:** the student is enrolled in the demo course `demo-playwright` through the API
 
 **Steps:**
@@ -105,6 +108,7 @@ A signed-in user signs out with the header button `Вийти` [Sign out] (or `P
 #### 2.1. [API-0303] Sign-out ends the session on the server and removes the cookie
 
 **Priority:** P1
+**Implemented:** yes
 **Setup:** a registered student (`registeredStudent`), and two API contexts with that student's session
 
 **Steps:**
@@ -120,6 +124,7 @@ A signed-in user signs out with the header button `Вийти` [Sign out] (or `P
 #### 2.2. [API-0304] Signing out of one session keeps the user's other session
 
 **Priority:** P2
+**Implemented:** yes
 **Setup:** a registered student (`registeredStudent`), an API context with the session from the sign-up, and another context that signs the same student in through the API
 
 **Steps:**
@@ -134,6 +139,7 @@ A signed-in user signs out with the header button `Вийти` [Sign out] (or `P
 #### 2.3. [API-0305] Sign-out without a session succeeds
 
 **Priority:** P3
+**Implemented:** yes
 
 **Steps:**
 

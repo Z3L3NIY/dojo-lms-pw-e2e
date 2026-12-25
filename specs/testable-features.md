@@ -14,7 +14,7 @@ Written 2026-12-24 against app commit `24c7785`. Updated 2026-12-25 for commit `
 | ----------------------------------- | -------- | ------- | ------ | ----------- |
 | Sign-up                             | 5        | 5       | 0      | 0           |
 | Sign-in                             | 7        | 7       | 0      | 0           |
-| Sessions and sign-out               | 8        | 2       | 0      | 6           |
+| Sessions and sign-out               | 8        | 6       | 0      | 2           |
 | Roles and access                    | 8        | 1       | 1      | 6           |
 | Drafts and visibility               | 4        | 0       | 0      | 4           |
 | Course catalog                      | 6        | 0       | 0      | 6           |
@@ -33,9 +33,9 @@ Written 2026-12-24 against app commit `24c7785`. Updated 2026-12-25 for commit `
 | API protection                      | 9        | 0       | 0      | 9           |
 | Empty states                        | 4        | 0       | 0      | 4           |
 | Interface: errors, keyboard, mobile | 8        | 0       | 2      | 6           |
-| **Total**                           | **131**  | **15**  | **3**  | **113**     |
+| **Total**                           | **131**  | **19**  | **3**  | **109**     |
 
-The 68 existing tests (32 UI, 36 API) cover only accounts: sign-up, sign-in, sign-out and session, plus the guest's redirect from the dashboard. Of the features that aren't covered at all, 48 are high risk.
+The 74 existing tests (35 UI, 39 API) cover only accounts: sign-up, sign-in, sign-out and session, plus the guest's redirect from the dashboard. Of the features that aren't covered at all, 48 are high risk.
 
 ## 2. Features
 
@@ -63,16 +63,16 @@ The 68 existing tests (32 UI, 36 API) cover only accounts: sign-up, sign-in, sig
 
 ### Sessions and sign-out
 
-| #     | Feature                                                                                         | Roles          | Source                                                            | Covered by          | Risk                                               | Best level | Hard to test                                               |
-| ----- | ----------------------------------------------------------------------------------------------- | -------------- | ----------------------------------------------------------------- | ------------------- | -------------------------------------------------- | ---------- | ---------------------------------------------------------- |
-| F-13  | User signs out, and the old session stops working on the server                                 | student, admin | lms §HTTP API; capstone 2; flows §Sign-in                         | **fully**: E2E-0301 | high: a shared computer stays signed in            | UI         | —                                                          |
-| F-14  | The session survives a reload and a new tab                                                     | student, admin | capstone 2; skill §Business rules (Sessions)                      | **fully**: E2E-0401 | high: constant sign-ins                            | UI         | —                                                          |
-| F-15  | The session cookie lasts 7 days and is HttpOnly and SameSite=Lax                                | student, admin | lms §Сесія і cookie; api §Accounts                                | none                | high: scripts or other sites could use the session | API        | The `Secure` flag needs HTTPS, so it can't be checked here |
-| F-16  | Signing out in one browser doesn't end the user's session in another                            | student, admin | lms §Сесія і cookie                                               | none                | medium: unexpected sign-outs                       | API        | —                                                          |
-| F-17  | After sign-out in one tab, the next action in another tab shows `Увійдіть до облікового запису` | student        | lms §Сесія і cookie; flows §Sign-in                               | none                | medium: work could seem saved when it isn't        | UI         | Two tabs (`openNewTab`)                                    |
-| F-18  | An invalid session cookie is treated as no session                                              | guest          | lms §Видалення користувача (401: `недійсна`); api §General errors | none                | high: forged sessions                              | API        | —                                                          |
-| F-19  | Sign-out without a session still succeeds                                                       | guest          | lms §Сесія і cookie; api §Accounts                                | none                | low: harmless                                      | API        | —                                                          |
-| F-131 | Going back after sign-out ends on `/sign-in` and never shows the protected page's content       | student, admin | lms §Сесія і cookie; flows §Sign-in                               | none                | medium: private content on a shared computer       | UI         | Delay the page's response with `page.route`                |
+| #     | Feature                                                                                         | Roles          | Source                                                            | Covered by                                                                                 | Risk                                               | Best level | Hard to test                                               |
+| ----- | ----------------------------------------------------------------------------------------------- | -------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | -------------------------------------------------- | ---------- | ---------------------------------------------------------- |
+| F-13  | User signs out, and the old session stops working on the server                                 | student, admin | lms §HTTP API; capstone 2; flows §Sign-in                         | **fully**: E2E-0301, API-0303                                                              | high: a shared computer stays signed in            | UI         | —                                                          |
+| F-14  | The session survives a reload and a new tab                                                     | student, admin | capstone 2; skill §Business rules (Sessions)                      | **fully**: E2E-0401                                                                        | high: constant sign-ins                            | UI         | —                                                          |
+| F-15  | The session cookie lasts 7 days and is HttpOnly and SameSite=Lax                                | student, admin | lms §Сесія і cookie; api §Accounts                                | none                                                                                       | high: scripts or other sites could use the session | API        | The `Secure` flag needs HTTPS, so it can't be checked here |
+| F-16  | Signing out in one browser doesn't end the user's session in another                            | student, admin | lms §Сесія і cookie                                               | **fully**: API-0304                                                                        | medium: unexpected sign-outs                       | API        | —                                                          |
+| F-17  | After sign-out in one tab, the next action in another tab shows `Увійдіть до облікового запису` | student        | lms §Сесія і cookie; flows §Sign-in                               | **fully**: E2E-0302                                                                        | medium: work could seem saved when it isn't        | UI         | Two tabs (`openNewTab`)                                    |
+| F-18  | An invalid session cookie is treated as no session                                              | guest          | lms §Видалення користувача (401: `недійсна`); api §General errors | none                                                                                       | high: forged sessions                              | API        | —                                                          |
+| F-19  | Sign-out without a session still succeeds                                                       | guest          | lms §Сесія і cookie; api §Accounts                                | **fully**: API-0305                                                                        | low: harmless                                      | API        | —                                                          |
+| F-131 | Going back after sign-out ends on `/sign-in` and never shows the protected page's content       | student, admin | lms §Сесія і cookie; flows §Sign-in                               | **fully**: E2E-0306 (dashboard), E2E-0307 (lesson). Admin pages: not planned, see the plan | medium: private content on a shared computer       | UI         | Delay the page's response with `page.route`                |
 
 ### Roles and access
 
