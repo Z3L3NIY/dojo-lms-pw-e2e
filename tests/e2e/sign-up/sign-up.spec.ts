@@ -1,3 +1,4 @@
+// plan: specs/sign-up.plan.md
 import { expect, test } from "@fixtures";
 
 test.describe("Successful sign-up", () => {
@@ -28,6 +29,7 @@ test.describe("Successful sign-up", () => {
 
             await test.step("The header shows the student's name and links", async () => {
                 const header = dashboardPage.header.locators;
+                await expect(header.username).toBeVisible();
                 await expect(header.username).toHaveText(shortestName);
                 await expect(header.signOutButton).toBeVisible();
                 await expect(header.dashboardLink).toBeVisible();

@@ -7,4 +7,14 @@ export const messages = {
     shortPassword: "Пароль — щонайменше 8 символів",
     emailTaken: "Цей email уже зареєстровано",
     tooManyAttempts: "Забагато спроб. Повторіть через 15 хвилин",
+    nameTooLong: "Не більше 80 символів: name",
+    passwordTooLong: "Не більше 128 символів: password",
+    nameRequired: "Обов’язкове поле: name",
+    passwordRequired: "Обов’язкове поле: password",
+    nameNotText: "Потрібен текст: name",
+    passwordNotText: "Потрібен текст: password",
+
+    // Access
+    signInRequired: "Увійдіть до облікового запису",
+    adminRightsRequired: "Потрібні права адміністратора",
 };

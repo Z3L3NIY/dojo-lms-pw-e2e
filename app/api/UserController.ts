@@ -32,6 +32,11 @@ export class UserController extends BaseController {
         return this.send("POST", "/api/auth/sign-in", { data }, options);
     }
 
+    /** Ends the session of the request context and removes its cookie. */
+    async signOutRequest(options?: RequestOptions): Promise<APIResponse> {
+        return this.send("POST", "/api/auth/sign-out", {}, options);
+    }
+
     async deleteUserRequest(
         userId: string,
         options?: RequestOptions,

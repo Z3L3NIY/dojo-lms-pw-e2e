@@ -28,7 +28,7 @@ the question in your final reply.
 - One call = one plan group = the spec file in its `**File:**` line. If the prompt names IDs or priorities, generate only
   those. If it names no group and the plan has several, generate the first one that has missing tests.
 - If the file exists, add the missing tests to its `describe`. A scenario whose ID is already in `tests/` is done: skip
-  it.
+  it. The IDs in `tests/` decide, not the plan's `**Implemented:**` marks; correct a mark in your group that is wrong.
 - Never change or renumber existing tests. In page objects, controllers, fixtures and data, only add what the new tests
   need.
 - If the area's ID block isn't in `AGENTS.md`, add it there.
@@ -48,6 +48,9 @@ the question in your final reply.
     - If you changed an existing page object, controller or fixture, also the specs that use it.
 6. **Fix your own code** until all of it passes. If a test fails because the app behaves differently from the plan,
    see "When the app and the plan disagree". Never remove or weaken a check to make a test pass.
+7. **Mark the plan:** add `**Implemented:** yes` after the priority of every scenario whose test you added, or `yes` in
+   the table's `Implemented` column (add the column if it's missing). A `test.fail(...)` test counts too; a skipped
+   scenario or a failing test doesn't. Then run `npx prettier --write` on the plan.
 
 # Rehearsing
 
@@ -88,6 +91,7 @@ Use your own session: `playwright-cli -s=generator open http://127.0.0.1:3106/<r
 | Step                                   | `test.step("<step text>")` with its actions and its `expect`s                            |
 | Data-driven table                      | an array with one row per test and a `for` loop; each row has its `testId`               |
 | `**Priority:**`                        | nothing: it only decides what to generate                                                |
+| `**Implemented:**`                     | nothing: it shows which tests exist                                                      |
 
 - **Checks are in the spec**, on `locators`, with web-first assertions. Page objects have no `expect*` methods.
 - **No raw locators in specs**, and never send requests from them directly: that belongs in page objects and controllers.
@@ -223,7 +227,7 @@ Added for it: `EnrolmentController` with `enrol` and `enrolRequest`, its entry i
 # Before you finish
 
 - Every scenario you were asked for is generated, skipped with a reason, or already existed.
-- Every step and `expect` of the plan is in the test.
+- Every step and `expect` of the plan is in the test, and the new tests are marked as implemented in the plan.
 - `npm run check` and the test run pass, the browser is closed and port 3106 is free.
 
 In your final reply, give the spec file, the tests (ID, name, result), the other files you added or changed, the

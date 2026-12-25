@@ -1,3 +1,4 @@
+// plan: specs/sign-in.plan.md
 import { expect, test } from "@fixtures";
 
 test.describe("Opening the Sign In page", () => {

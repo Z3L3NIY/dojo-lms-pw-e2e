@@ -8,9 +8,9 @@ description: Business and domain context for Dojo LMS Lite (http://127.0.0.1:310
 This skill says **what the app is and how it behaves**, so tests check real rules with real data. How to write the code
 is in `AGENTS.md` and the other skills.
 
-Observed on **2026-12-23** in the running app, through the browser and the HTTP API. Facts marked _(source)_ were only
-read in the source. Before relying on any fact here, run
-`git -C ../dojo.lms.lite diff --stat 24c7785 -- src scripts/seed.ts`. No output means that the facts still hold;
+Observed on **2026-12-23** in the running app, through the browser and the HTTP API. What the app's fixes changed up to
+commit `2b14479` was observed again on **2026-12-25**. Facts marked _(source)_ were only read in the source. Before
+relying on any fact here, run `git -C ../dojo.lms.lite diff --stat 2b14479 -- src scripts/seed.ts`. No output means that the facts still hold;
 otherwise re-check the values your test depends on.
 
 ## The application in one paragraph
@@ -57,27 +57,32 @@ dashboard. Everything is stored in SQLite. There is no e-mail, payment, password
 ## Business rules you will test most often
 
 - **Completion**: a chapter is complete when it is marked as read **and** all its exercises are passed **and** its
-  homework (if it has any) is `ACCEPTED`. Percent = complete published chapters / published chapters, rounded. A course
-  without published chapters is at 0%. At 100% the badge changes from `У процесі` [In progress] to `Завершено`
-  [Completed].
+  homework (if it has any) is `ACCEPTED`. Percent = complete published chapters / published chapters, rounded, but at
+  most 99% until all are complete (199 of 200 is 99%). A course without published chapters is at 0%. Only at 100% does
+  the badge change from `У процесі` [In progress] to `Завершено` [Completed].
 - **Progress can drop**: publishing another chapter or adding an exercise raises the bar. Saving an exercise resets every
   student's result for it, even when nothing was changed.
 - **A pass is permanent**: a wrong attempt after a right one keeps `✓ Виконано` [Done], but the wrong answer is what
   shows after a reload.
 - **Homework**: `PENDING` → `REVISION` (comment required) → resubmitted → `PENDING` (old comment cleared) → `ACCEPTED`.
-  The student can overwrite a pending submission, but not an accepted one (409). The admin can return an accepted one
-  for revision.
+  The student can't change a pending or an accepted submission (409). The admin can return an accepted one for
+  revision.
+- **Blank homework is no homework**: homework of only whitespace is stored as `""`. The chapter has no `ДЗ` tab and
+  doesn't need homework to be complete.
 - **Enrolment**: students enrol themselves in published courses. The admin adds or removes registered users by e-mail,
-  also in draft courses (the student sees the course only once it is published). Enrolling twice is not an error.
+  also in draft courses (the student sees the course only once it is published). Enrolling twice is not an error. Admins
+  can be participants too: they are listed and counted in `Учасники (N)` and see the course on their dashboard. Revoking
+  removes both, but not their access.
 - **Revoking access** closes lessons and files at once, but is not a ban: the student can enrol again and finds the old
-  progress, attempts and homework kept.
+  progress, attempts and homework kept. Until then, the homework stays in the admin's list and can be reviewed.
 - **Drafts**: new courses and chapters are drafts unless `Опубліковано` [Published] is ticked. Unpublishing hides a
-  course from enrolled students, including on their dashboard.
+  course from enrolled students, including on their dashboard. A PATCH without `published` unpublishes.
 - **JavaScript exercises** run in the browser, not on the server. The server trusts the `passed` flag it receives. The
   docs call this intentional: it is not a bug.
 - **Deleting** a course removes its chapters, files and results. Deleting a user removes their sessions, enrolments,
   progress and homework, and signs them out. Admins can't delete themselves (409).
-- **Sessions** last 7 days (cookie `dojo_session`, HttpOnly, SameSite=Lax) and survive a reload.
+- **Sessions** last 7 days from the sign-in (cookie `dojo_session`, HttpOnly, SameSite=Lax), survive a reload and aren't
+  extended by activity. Signing out ends only the current session, not those in other browsers.
 
 ## Seed data (fresh at every start)
 
@@ -111,7 +116,8 @@ Full list and confirmed app bugs: [known-issues.md](references/known-issues.md).
    the role.
 4. **`Збережено` [Saved] is not always shown**: not after an upload, reorder, enrolment or delete. Wait for the changed
    content instead.
-5. **Catalog search is case-sensitive for Cyrillic**: `Перші` finds the demo course, `перші` doesn't.
+5. **`Завершено` appears twice in a dashboard card**: in the badge and in `Завершено розділів: X / Y`. Match the badge by
+   its exact text.
 6. **Other open pages don't update**: after a review, the student sees the new status only after a reload.
 7. **An infinite loop takes 5 seconds to stop**, as long as Playwright's default `expect` timeout. Give that check
    `{ timeout: 10_000 }`.

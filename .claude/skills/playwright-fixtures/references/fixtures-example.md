@@ -119,7 +119,7 @@ test.describe("Rejected sign-in", () => {
         test(
             "[E2E-0206] Sign-in with wrong password is rejected",
             { tag: ["@e2e", "@sign-in"] },
-            async ({ signInPage, registeredStudent }) => {
+            async ({ page, signInPage, registeredStudent }) => {
                 await test.step("Sign in with a wrong password", async () => {
                     await signInPage.open();
                     await signInPage.signIn({
@@ -132,6 +132,15 @@ test.describe("Rejected sign-in", () => {
                     await expect(signInPage.locators.errorMessage).toHaveText(
                         messages.invalidCredentials,
                     );
+                });
+
+                await test.step("The user is still a guest after a reload", async () => {
+                    await page.reload();
+
+                    await expect(page).toHaveURL("/sign-in");
+                    await expect(
+                        signInPage.header.locators.signInLink,
+                    ).toBeVisible();
                 });
             },
         );

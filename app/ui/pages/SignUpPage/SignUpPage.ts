@@ -23,6 +23,20 @@ export class SignUpPage extends BasePage {
         return user.id;
     }
 
+    /**
+     * Submits input that the app should reject, and waits for the answer without checking it.
+     * Returns the user's ID if the app created one anyway, so that it can be cleaned up.
+     */
+    async signUpIfAccepted(student: SignUpData): Promise<string | undefined> {
+        const responsePromise = this.page.waitForResponse(isSignUp);
+        await this.attemptSignUp(student);
+        const response = await responsePromise;
+
+        if (response.status() !== 201) return undefined;
+        const { user } = (await response.json()) as { user: User };
+        return user.id;
+    }
+
     /** Only fills in and submits the form, for input that the app rejects. */
     async attemptSignUp({ name, email, password }: SignUpData): Promise<void> {
         await this.locators.nameInput.fill(name);

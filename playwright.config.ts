@@ -15,8 +15,9 @@ export default defineConfig({
     /* The app hashes at most 2 passwords at once and answers 429 to the rest. More workers make sign-up and sign-in fail. */
     workers: 2,
     /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-    // reporter: "html",
-    reporter: env.CI ? "github" : "html",
+    reporter: env.CI
+        ? [["list"], ["github"], ["html", { open: "never" }]]
+        : "html",
     /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
     use: {
         /* Base URL to use in actions like `await page.goto('')`. */

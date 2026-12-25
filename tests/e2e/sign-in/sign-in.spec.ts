@@ -1,3 +1,4 @@
+// plan: specs/sign-in.plan.md
 import { seededUsers } from "@data";
 import { expect, test } from "@fixtures";
 
@@ -15,6 +16,7 @@ test.describe("Successful sign-in", () => {
 
             await test.step("The header shows the admin's name and links", async () => {
                 const header = dashboardPage.header.locators;
+                await expect(header.username).toBeVisible();
                 await expect(header.username).toHaveText("Адміністратор");
                 await expect(header.dashboardLink).toBeVisible();
                 await expect(header.manageCoursesLink).toBeVisible();
@@ -36,6 +38,7 @@ test.describe("Successful sign-in", () => {
 
             await test.step("The header shows the student's name and links", async () => {
                 const header = dashboardPage.header.locators;
+                await expect(header.username).toBeVisible();
                 await expect(header.username).toHaveText(
                     registeredStudent.name,
                 );

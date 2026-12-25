@@ -1,5 +1,10 @@
 import { request, type APIRequestContext } from "@playwright/test";
-import { CourseController, UserController, type Credentials } from "@api";
+import {
+    CourseController,
+    EnrolmentController,
+    UserController,
+    type Credentials,
+} from "@api";
 import { env } from "@config";
 import { seededUsers } from "@data";
 import { getSession } from "@utils";
@@ -9,6 +14,7 @@ import { test as base, type RegisteredStudent } from "./auth";
 const createControllers = (context: APIRequestContext) => ({
     users: new UserController(context),
     courses: new CourseController(context),
+    enrolments: new EnrolmentController(context),
 });
 
 /** All controllers, sharing one session. */

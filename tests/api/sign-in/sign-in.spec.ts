@@ -1,3 +1,4 @@
+// plan: specs/sign-in.plan.md
 import type { User } from "@api";
 import { expect, test } from "@fixtures";
 

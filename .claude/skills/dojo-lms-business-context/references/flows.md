@@ -1,6 +1,6 @@
 # UI flows by area
 
-Observed 2026-12-23. Names are accessible names, quoted exactly. `(source)` = read in the source, not observed.
+Observed 2026-12-23, and again 2026-12-25 where fixes changed the app. Names are accessible names, quoted exactly. `(source)` = read in the source, not observed.
 
 ## On every page
 
@@ -14,10 +14,14 @@ Observed 2026-12-23. Names are accessible names, quoted exactly. `(source)` = re
 - `<title>` is `Dojo LMS Lite` on every page. Identify pages by URL and `h1`.
 - Unknown route, or a missing or hidden course or chapter: HTTP 404, `h1` `Сторінку не знайдено`, link
   `Повернутися до курсів →`.
+- A page that fails on the server: `Не вдалося завантажити сторінку` with `Спробувати ще раз` (source). No known action
+  leads to it.
 
 **Forms.** While a request runs, the button is disabled and reads `Зачекайте…` (source). An error appears as
 `role="alert"` inside the form. Success shows `role="status"` `Збережено`, if the form is still on the page. Saving
-sends JSON, then refreshes the page data without a reload.
+sends JSON, then refreshes the page data without a reload. After an error the input, chosen file and code stay, and the
+button is enabled again. Without a response the error is `Помилка мережі`; see
+[Q10](known-issues.md#q10-some-errors-in-forms-arent-the-apps-own-text) for the exceptions.
 
 **Validation has two layers.** The browser blocks empty required fields, a bad e-mail and too short values with native
 tooltips in the browser's own language: check `validationMessage`/`:invalid` and that no request was sent, never the
@@ -45,8 +49,8 @@ tooltip text. The server handles the rest and returns the messages below.
 | E-mail such as `a@b`                                                   | server     | `Вкажіть коректний email`     |
 | E-mail already registered (any letter case)                            | server     | `Цей email уже зареєстровано` |
 
-Limits: name 2–80, e-mail up to 254, password 8–128. The fields' `maxlength` stops longer input in the UI. Names are
-trimmed and e-mails are stored in lower case.
+Limits: name 2–80, e-mail up to 254, password 8–128. The fields' `maxlength` cuts longer input without a
+message ([bug B2](known-issues.md)). Names are trimmed and e-mails are stored in lower case.
 
 ## Sign-in, sign-out and session
 
@@ -55,11 +59,18 @@ Success opens `/dashboard`, whatever page the user came from.
 
 - Wrong password and unknown e-mail give the same message: `Неправильний email або пароль`.
 - The e-mail is not case-sensitive.
+- Limits: e-mail up to 254, password 8–128. As at sign-up, the fields' `maxlength` cuts longer input without a message
+  ([bug B2](known-issues.md)).
 - Too many sign-ins give one of two 429 messages: see [api.md](api.md#accounts).
-- `Вийти` → `/sign-in`. Going back doesn't reopen the dashboard.
-- After sign-out in one tab, an open second tab keeps its content, but its next action shows
-  `Увійдіть до облікового запису` and stays on the page.
+- `Вийти` → `/sign-in`. Going back to a protected page ends on `/sign-in` and never shows its content or the user's
+  name. Only the address may show the protected page for a moment.
+- After sign-out in one tab, an open second tab keeps its content, also the name and `Вийти` in the header. Its next
+  action that needs a session gets 401, shows `Увійдіть до облікового запису` and stays on the page, with the button
+  enabled again. After a reload a public page shows the guest header, and a protected page goes to `/sign-in`.
 - If the admin deletes the user, their next page load goes to `/sign-in`.
+- An invalid `dojo_session` cookie (made-up, changed, malformed or empty) means the same as no session: public pages show
+  the guest header, protected pages go to `/sign-in`, and signing in or up works as usual. The app doesn't delete the
+  rejected cookie: the next sign-in or sign-up replaces it, and sign-out deletes it.
 
 ## Course catalog
 
@@ -69,7 +80,10 @@ published courses), button `Знайти`, link `Скинути` (→ `/courses`
 - Each course is an `article`: category badge (`Навчання` when empty), `h2` with a link, the first 160 characters of the
   description as plain text, `Розділів: N` (published chapters only), link `Відкрити →`.
 - Newest first, up to 200 (source). Drafts are never listed, not even for admins.
-- `q` matches part of the title or description. See [search quirks](known-issues.md#q3-search-is-case-sensitive-for-cyrillic).
+- `q` matches part of the title or description, in any letter case, also Cyrillic. `%` and `_` are normal characters.
+- If a parameter is repeated, only its first value counts, even an empty one.
+- After `Знайти`, Back and Forward the fields show the URL's filters ([Q12](known-issues.md#q12-an-unknown-category-in-the-url-isnt-shown-in-the-filter)
+  is an exception). `Скинути` also clears values that weren't submitted.
 - Nothing found: `Курсів не знайдено. Спробуйте інший запит.`
 
 ## Course page and enrolment
@@ -96,7 +110,9 @@ can't leave a course themselves.
 - No courses: `Ви ще не записані на курси.` and link `Обрати курс →`.
 - Each enrolled, published course is an `article`: badge `У процесі`/`Завершено`, `h2` title (not a link),
   `Завершено розділів: X / Y`, progressbar `Прогрес: <title>`, `N%`, link `Продовжити →`.
-- `Продовжити →` always opens the **first** chapter, not the last visited one. Without chapters it opens the course page.
+- `Продовжити →` opens the first published chapter, in course order, where the student still has something to do: unread,
+  an exercise not passed, or homework not submitted or in `REVISION`. If only `PENDING` homework is left, the first
+  chapter that waits for a review; if everything is complete, the first chapter; without chapters, the course page.
 - Checked for one chapter with a quiz and homework: accepted homework only → 0%; and read → 0%; and quiz passed → 100%.
 
 ## Lesson
@@ -105,7 +121,10 @@ can't leave a course themselves.
 current one has `aria-current="page"`); `article` with `h1` = chapter title and the tabs.
 
 - Tablist `Матеріали розділу`. `Конспект` is always there; `Відео`, `ДЗ` and `Вправи` only if the chapter has them. The
-  selected tab isn't in the URL: a reload goes back to `Конспект`.
+  selected tab isn't in the URL: a reload goes back to `Конспект`. Opening another tab discards unsent homework, code and
+  quiz choices.
+- Tabs with the keyboard: the list is one Tab stop, on the open tab. Left/Right (wrap around), Home and End only move the
+  focus; Enter or Space opens the tab and keeps the focus on it. Closed tabs have an empty hidden `tabpanel`.
 - `Конспект`: Markdown notes (`Конспект ще готується.` when empty), then button `Позначити як прочитане`. After it:
   `✓ Конспект прочитано` and button `Скасувати позначку прочитання`, which undoes it.
 - Raw HTML in Markdown is shown as text, not executed. GitHub tables work.
@@ -138,7 +157,8 @@ Right: `✓ Правильно!` Wrong: `Відповідь неправильн
 
 - `const solve = (a, b) => …` works too. `solve` may be async (source).
 - Values are compared as JSON: types and array order matter, object key order doesn't.
-- When the code ends in an `alert`, nothing is sent to the server, so that code isn't saved (source).
+- When the code ends in an `alert`, nothing is sent to the server, so that code isn't saved.
+- Student code has no network, page or storage access: `fetch` fails, `document` and `localStorage` are undefined.
 - Syntax error texts come from the browser engine: match them loosely.
 
 ## Homework
@@ -146,11 +166,14 @@ Right: `✓ Правильно!` Wrong: `Відповідь неправильн
 Tab `ДЗ`: the task, textbox `Відповідь або посилання` (3–10 000 characters after trimming), button `Надіслати роботу`.
 Too short after trimming: `Додайте відповідь або посилання`.
 
-| Status     | Label                    | Student sees                                          |
-| ---------- | ------------------------ | ----------------------------------------------------- |
-| `PENDING`  | `Очікує перевірки`       | own text in the form, button `Надіслати повторно`     |
-| `REVISION` | `Потрібне доопрацювання` | the same, plus the admin's comment                    |
-| `ACCEPTED` | `Зараховано`             | `✓ Домашнє завдання зараховано`; no form, no own text |
+| Status     | Label                    | Student sees                                                                       |
+| ---------- | ------------------------ | ---------------------------------------------------------------------------------- |
+| `PENDING`  | `Очікує перевірки`       | own text as plain text (no Markdown, HTML or links); no form, no button            |
+| `REVISION` | `Потрібне доопрацювання` | the admin's comment, the form with the own text, button `Надіслати повторно`       |
+| `ACCEPTED` | `Зараховано`             | the admin's comment, if any, `✓ Домашнє завдання зараховано`; no form, no own text |
+
+On an outdated page, such as a second tab, sending pending homework again shows `Робота вже очікує перевірки` and keeps
+the text. After a reload the page shows the pending view.
 
 ## Admin: courses
 
@@ -168,13 +191,14 @@ Too short after trimming: `Додайте відповідь або посила
 - `Розділи`: numbered links with buttons `↑ <title>` and `↓ <title>` (no `↑` on the first, no `↓` on the last). The
   collapsed `Новий розділ` has only `Назва розділу`, `Опубліковано` and `Створити розділ` → opens the chapter's page.
 - `Матеріали курсу`: file input `Файл до 5 MB`, button `Додати файл`; each file has a link and `Видалити файл`.
-  Errors: `Дозволено PDF, TXT, MD, CSV, JSON, PNG, JPG, ZIP`, `Файл має бути від 1 байта до 5 MB`.
+  Errors: `Дозволено PDF, TXT, MD, CSV, JSON, PNG, JPG, ZIP` from the server; `Файл має бути від 1 байта до 5 MB` at once,
+  without a request, so don't wait for a response.
 - `Домашні роботи`: `Робіт на перевірку поки немає.` or collapsed rows `<name> · <chapter> · <status label>`. Inside:
   e-mail, answer, combobox `Рішення` (`На доопрацювання`, preselected unless accepted, or `Зараховано`), textbox
   `Коментар`, button `Зберегти перевірку`. Revision without a comment: `Поясніть, що потрібно доопрацювати`. The row
   stays open after saving.
 - `complementary`: `Учасники (N)`, `Email студента`, button `Додати учасника`; each participant has a name, e-mail and
-  `Відкликати доступ`. Not registered: `Користувача з таким email не знайдено`.
+  `Відкликати доступ`. Not registered: `Користувача з таким email не знайдено`; `a@b`: `Вкажіть коректний email`.
 
 ## Admin: one chapter
 
@@ -188,7 +212,8 @@ preview, works for drafts).
   `<title> · JavaScript`) and a collapsed `Нова вправа`.
 - Exercise editor: `Назва вправи`, `Тип` (`Тест`, `JavaScript`), `Умова`, `Варіанти тесту (JSON масив рядків)`,
   `Правильна відповідь тесту (нумерація від 0)`, `Стартовий JavaScript — функція solve`, `Тести JavaScript (JSON)`,
-  button `Додати вправу`/`Зберегти вправу`. All fields show for both types and have example values.
+  button `Додати вправу`/`Зберегти вправу`. All fields show for both types. `Нова вправа` has example values, and an
+  example starter that is saved unless it's changed. An existing exercise shows its stored starter, even an empty one.
 - Editor errors: `Некоректний JSON: options` (or `tests`; checked in the browser, nothing is sent),
   `Додайте 2–8 варіантів і правильний номер відповіді`, `Додайте хоча б один тест для solve(...args)`.
 - After `Додати вправу` the form stays open and keeps its values, so its labels can repeat an open editor's labels.
