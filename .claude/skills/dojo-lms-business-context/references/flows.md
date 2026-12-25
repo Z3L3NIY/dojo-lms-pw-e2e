@@ -62,9 +62,11 @@ Success opens `/dashboard`, whatever page the user came from.
 - Limits: e-mail up to 254, password 8–128. As at sign-up, the fields' `maxlength` cuts longer input without a message
   ([bug B2](known-issues.md)).
 - Too many sign-ins give one of two 429 messages: see [api.md](api.md#accounts).
-- `Вийти` → `/sign-in`. Going back doesn't reopen the dashboard.
-- After sign-out in one tab, an open second tab keeps its content, but its next action shows
-  `Увійдіть до облікового запису` and stays on the page.
+- `Вийти` → `/sign-in`. Going back to a protected page ends on `/sign-in` and never shows its content or the user's
+  name. Only the address may show the protected page for a moment.
+- After sign-out in one tab, an open second tab keeps its content, also the name and `Вийти` in the header. Its next
+  action that needs a session gets 401, shows `Увійдіть до облікового запису` and stays on the page, with the button
+  enabled again. After a reload a public page shows the guest header, and a protected page goes to `/sign-in`.
 - If the admin deletes the user, their next page load goes to `/sign-in`.
 
 ## Course catalog
