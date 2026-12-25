@@ -68,6 +68,9 @@ Success opens `/dashboard`, whatever page the user came from.
   action that needs a session gets 401, shows `Увійдіть до облікового запису` and stays on the page, with the button
   enabled again. After a reload a public page shows the guest header, and a protected page goes to `/sign-in`.
 - If the admin deletes the user, their next page load goes to `/sign-in`.
+- An invalid `dojo_session` cookie (made-up, changed, malformed or empty) means the same as no session: public pages show
+  the guest header, protected pages go to `/sign-in`, and signing in or up works as usual. The app doesn't delete the
+  rejected cookie: the next sign-in or sign-up replaces it, and sign-out deletes it.
 
 ## Course catalog
 
