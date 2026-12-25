@@ -26,10 +26,12 @@ the question in your final reply.
 1. **Read what exists.**
     - The feature's sections in the skill: `references/flows.md`, `api.md`, `known-issues.md`.
     - The app's docs, for the expected behaviour. Never read the app's own tests.
-    - Existing coverage: `grep -rnE "(E2E|API)-[0-9]{4}" tests specs`, and the area's specs. Don't plan a scenario that is
-      already covered; name its test in the overview instead.
+    - Existing tests: `grep -rnE "(E2E|API)-[0-9]{4}" tests specs`, and the area's specs and `.data.ts` files. The plan
+      covers the whole feature: include every existing test of the area as an implemented scenario (see "Scenarios"), and
+      plan what is missing. If a test of another area covers a rule, name it in the overview instead.
     - If the plan already exists, extend it: keep its groups, scenarios and IDs, and add new ones after them. Report
-      outdated scenarios under `## Findings`; don't rewrite them.
+      outdated scenarios under `## Findings`; don't rewrite them. Only correct the `**Implemented:**` marks and add
+      existing tests that are missing from the plan.
 2. **Start the app** as `AGENTS.md` says ("Running the app while exploring").
 3. **Explore** (see below).
 4. **Write the plan** while the app is still running. Check there every value in an `expect` that you haven't seen yet.
@@ -91,7 +93,7 @@ Use exactly this structure. The values are an example, checked in the app on 202
 
 ## Application Overview
 
-<One paragraph: what the feature does, for whom, and why it matters. Then what existing tests already cover.>
+<One paragraph: what the feature does, for whom, and why it matters. Then what tests of other areas already cover, if anything.>
 
 ## Test Scenarios
 
@@ -139,10 +141,10 @@ Use exactly this structure. The values are an example, checked in the app on 202
 1. Send the request
     - expect: the status and the error message from the table
 
-| ID       | Priority | Scenario name                       | Sender      | Course      | Status | Error                           |
-| -------- | -------- | ----------------------------------- | ----------- | ----------- | ------ | ------------------------------- |
-| API-0602 | P1       | Guest can't enrol                   | guest       | demo course | 401    | `Увійдіть до облікового запису` |
-| API-0603 | P2       | Unknown course can't be enrolled in | new student | unknown ID  | 404    | `Курс не знайдено`              |
+| ID       | Priority | Scenario name                       | Sender      | Course      | Status | Error                           | Implemented |
+| -------- | -------- | ----------------------------------- | ----------- | ----------- | ------ | ------------------------------- | ----------- |
+| API-0602 | P1       | Guest can't enrol                   | guest       | demo course | 401    | `Увійдіть до облікового запису` |             |
+| API-0603 | P2       | Unknown course can't be enrolled in | new student | unknown ID  | 404    | `Курс не знайдено`              |             |
 
 ## Findings
 
@@ -164,6 +166,9 @@ Use exactly this structure. The values are an example, checked in the app on 202
 
 - A group is one spec file, either UI or API: its scenarios share the start and the sign-in state. If they differ, make
   another group.
+- Existing spec files stay as they are: one group per file, named after its top-level `describe`, even if its tests start
+  on different routes. Then step 1 of each scenario names the route. Missing scenarios go to the group they fit, or to a
+  new group with a new file.
 - `**Start:**` for UI groups: the route, then one of
     - guest
     - guest, with a registered student (`registeredStudent`)
@@ -184,6 +189,10 @@ Use exactly this structure. The values are an example, checked in the app on 202
     - P1: the feature is unusable or insecure if this fails (main flow, access by role).
     - P2: important rules and common errors (validation, rejected input, progress).
     - P3: rare cases and details (boundaries, empty states, texts).
+- `**Implemented:** yes` goes on the line after the priority if the test exists in `tests/`; in data-driven tables it's
+  the last column. Leave the line out, or the cell empty, if the test is missing: the generator adds the mark.
+- An implemented scenario has the test's exact ID and title, and the steps and checks that the test really has. If the
+  test checks too little or contradicts the docs, say so under `## Findings`, and plan a new scenario for what is missing.
 - `**Setup:**` lists the data the scenario needs beyond the group's start, and who creates it. Setup goes through the API
   unless the UI is what the test checks. Leave the line out if nothing is needed.
 - The same steps with different data are one data-driven scenario: no ID in the heading, one table row per test.
@@ -206,7 +215,9 @@ Use exactly this structure. The values are an example, checked in the app on 202
 
 - Every value in an `expect` was seen in the running app, except in scenarios with `**Possible bug:**`.
 - IDs are unique in `tests/` and `specs/`. Every group has `Start`, `File` and `Tags`, and every scenario a priority.
+- Every test ID in the area's specs is in the plan exactly once and marked as implemented. No other scenario is.
 - The browser is closed and port 3106 is free.
 
-In your final reply, give the plan's path, the scenarios (ID, priority and name), everything under `## Findings`, and
-what you couldn't check. Point out every `**Possible bug:**` scenario: asking to generate it confirms the bug.
+In your final reply, give the plan's path, the implemented and the missing scenarios (ID, priority and name), everything
+under `## Findings`, and what you couldn't check. Point out every `**Possible bug:**` scenario: asking to generate it
+confirms the bug.
