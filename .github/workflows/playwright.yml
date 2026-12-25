@@ -1,6 +1,18 @@
 name: Playwright Tests
+run-name: "Playwright Tests: ${{ inputs.grep || inputs.area }}"
 on:
   workflow_dispatch:
+    inputs:
+      # Each option except "all" is a tag of the tests, without the @
+      area:
+        description: Feature to test
+        type: choice
+        default: all
+        options: [all, sign-up, sign-in, sign-out, session]
+      grep:
+        description: "Test ID, tag or title, such as E2E-0201 (replaces the feature)"
+        type: string
+        required: false
   # push:
   # branches: [main, master]
   # pull_request:
@@ -40,8 +52,18 @@ jobs:
       - name: Install Playwright Browsers
         run: npx playwright install --with-deps
       - name: Run Playwright tests
-        run: npm test
+        run: |
+          args=(--project=chromium)
+          if [[ -n "$GREP" ]]; then
+            args+=(--grep="$GREP")
+          elif [[ "$AREA" != "all" ]]; then
+            args+=(--grep="@$AREA")
+          fi
+          npx playwright test "${args[@]}"
         env:
+          # Through env, so that typed text can't run as a shell command
+          AREA: ${{ inputs.area }}
+          GREP: ${{ inputs.grep }}
           BASE_URL: http://127.0.0.1:3106
           FAIL_ON_CONSOLE_ERRORS: true
           # Not secrets: the app's scripts/e2e-server.mjs creates these accounts

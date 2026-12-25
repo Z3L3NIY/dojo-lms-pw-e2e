@@ -50,7 +50,7 @@ npm run check                                  # lint + format check + type chec
 - `workers: 2` is deliberate: the app checks at most 2 passwords at once and answers 429 to the rest. Don't raise it.
 - Commit only when asked, with Conventional Commits messages (`feat:`, `docs:`, `refactor:`).
 - CI (`.github/workflows/playwright.yml`) is manual (`workflow_dispatch`). It checks out both repos side by side, builds
-  the app, runs `npm run check` and `npm test`.
+  the app, runs `npm run check` and the tests: all of them, one area (`area` input) or those that match `grep`.
 
 ## Running the app while exploring
 
@@ -119,8 +119,9 @@ through their `index.ts`, and these aliases exist: `@pages`, `@components`, `@ap
 - Titles look like `[E2E-0201] Scenario name` (API specs: `[API-0201] ...`). IDs are unique across the repo. The prefix
   counts: `E2E-0601` and `API-0601` are two different IDs in the same block. Blocks of 100 per area: sign-up 01xx,
   sign-in 02xx, sign-out 03xx, session 04xx, courses 05xx, enrolment 06xx. A new area takes the next block that isn't in
-  this list, `tests/` or `specs/`; the generator adds it here. IDs in the skills' and agents' examples are only
-  illustrations. Never renumber. In data-driven tests, each row carries its own `testId`.
+  this list, `tests/` or `specs/`; the generator adds it here, and adds the area's tag to the `area` options in
+  `.github/workflows/playwright.yml` once it has tests. IDs in the skills' and agents' examples are only illustrations.
+  Never renumber. In data-driven tests, each row carries its own `testId`.
 - Put tags in the details argument: `{ tag: ["@e2e", "@sign-in"] }` (`@api` instead of `@e2e` for API specs), in
   kebab case. Add `@smoke` or `@regression` only when the user asks.
 - Wrap each logical step in `test.step("...")`, using the plan's wording.
