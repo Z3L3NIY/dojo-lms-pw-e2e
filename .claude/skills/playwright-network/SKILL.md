@@ -29,7 +29,7 @@ Usually not: every action has a visible result, and a web-first assertion on it 
 | to know that an action has worked                  | no network wait: check the visible result                      |
 | the ID of a user or course created through the UI  | `waitForResponse` inside the page object action                |
 | to check what the browser sent                     | `waitForRequest` in the spec                                   |
-| to check that nothing was sent                     | a list filled by `page.on("request")`                          |
+| to check that nothing was sent                     | the `apiRequests` fixture                                      |
 | to see how the UI handles a failed or slow request | `page.route`                                                   |
 | to check a status or an error body                 | an API test with a controller (`api-controller-creator` skill) |
 
@@ -76,18 +76,16 @@ const request = await requestPromise;
 expect(request.postDataJSON()).toMatchObject({ published: false });
 ```
 
-**That nothing was sent**: start this list before the action, and check that it's empty after a check of the UI. Never
+**That nothing was sent**: take `apiRequests` from the fixtures, and check that it's empty after a check of the UI. Never
 wait for a timeout to prove it.
 
 ```typescript
-const apiRequests: string[] = [];
-page.on("request", (request) => {
-    const { pathname } = new URL(request.url());
-    if (pathname.startsWith("/api/")) {
-        apiRequests.push(`${request.method()} ${pathname}`);
-    }
-});
+await expect(signInPage.locators.emailInput).toBeFocused();
+expect(apiRequests).toEqual([]);
 ```
+
+The list holds every `/api/...` request that the test's page has sent since the test started, as `POST /api/courses`. So
+prepare data with controllers: their requests aren't in it. Neither are those of other tabs and browsers.
 
 ## Native confirm
 

@@ -1,6 +1,5 @@
 // plan: specs/session.plan.md
 import type { APIResponse } from "@playwright/test";
-import type { User } from "@api";
 import { demoCourse, messages } from "@data";
 import { expect, test } from "@fixtures";
 
@@ -41,15 +40,6 @@ function checkSessionCookieAttributes(response: APIResponse): void {
     expect(attributes).not.toHaveProperty("domain");
 }
 
-/** Registers the created user for cleanup, if the response has one. Call it before any check. */
-async function registerForCleanup(
-    response: APIResponse,
-    cleanup: { addUser: (userId: string) => void },
-): Promise<void> {
-    const { user } = (await response.json()) as { user?: User };
-    if (user) cleanup.addUser(user.id);
-}
-
 test.describe("Session cookie", () => {
     test(
         "[API-0402] Sign-in sets a 7-day session cookie that is HttpOnly and SameSite=Lax",
@@ -82,7 +72,7 @@ test.describe("Session cookie", () => {
             const response = await test.step("Sign up as a guest", async () => {
                 const signUpResponse =
                     await guestApi.users.signUpRequest(unregisteredStudent);
-                await registerForCleanup(signUpResponse, cleanup);
+                await cleanup.addUserFrom(signUpResponse);
 
                 expect(signUpResponse.status()).toBe(201);
                 expect(setCookieHeaders(signUpResponse)).toEqual([

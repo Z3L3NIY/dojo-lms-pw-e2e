@@ -1,6 +1,7 @@
 // plan: specs/sign-in.plan.md
 import { createStudentCredentials, messages } from "@data";
 import { expect, test } from "@fixtures";
+import { collectStatuses } from "@utils";
 import {
     clientValidationCases,
     longestPassword,
@@ -62,15 +63,12 @@ test.describe("Rejected sign-in", () => {
             test(
                 `[${testId}] ${title}`,
                 { tag: ["@e2e", "@sign-in"] },
-                async ({ page, signInPage, unregisteredStudent }) => {
-                    const apiRequests: string[] = [];
-                    page.on("request", (request) => {
-                        const { pathname } = new URL(request.url());
-                        if (pathname.startsWith("/api/")) {
-                            apiRequests.push(`${request.method()} ${pathname}`);
-                        }
-                    });
-
+                async ({
+                    page,
+                    signInPage,
+                    unregisteredStudent,
+                    apiRequests,
+                }) => {
                     await test.step("Submit the form with an invalid field", async () => {
                         await signInPage.open();
                         await signInPage.signIn({
@@ -120,11 +118,10 @@ test.describe("Rejected sign-in", () => {
                 };
 
                 await test.step("Use up the limit of the e-mail through the API", async () => {
-                    for (let count = 1; count <= 20; count++) {
-                        const response =
-                            await guestApi.users.signInRequest(credentials);
-                        expect(response.status(), `request ${count}`).toBe(401);
-                    }
+                    const statuses = await collectStatuses(20, () =>
+                        guestApi.users.signInRequest(credentials),
+                    );
+                    expect(statuses).toEqual(Array(20).fill(401));
                 });
 
                 await test.step("Open `/sign-in`, enter this e-mail and the password `Wrong1234!`, and click `Увійти` in the form", async () => {

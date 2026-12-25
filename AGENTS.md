@@ -98,10 +98,10 @@ through their `index.ts`, and these aliases exist: `@pages`, `@components`, `@ap
   tests. Tests get controllers from the fixtures in `api.ts`, never with `new`. Details: `api-controller-creator` skill.
 - **`app/config/`** (`@config`): `env`, the validated environment variables (`BASE_URL`, `ADMIN_*`, `STUDENT_*`,
   `FAIL_ON_CONSOLE_ERRORS`), defined in `env.ts`. `.env.example` lists every variable.
-- **`app/utils/`** (`@utils`): generic helpers without test data (session caching, console filtering).
+- **`app/utils/`** (`@utils`): generic helpers without test data (session caching, console filtering, repeated requests).
 - **`tests/fixtures/`** (`@fixtures`): one file per concern, merged in `index.ts`: `pages.ts` (page objects), `auth.ts`
   (signed-in users, new students), `api.ts` (controllers per user), `cleanup.ts` (deletes a test's users and courses),
-  `console.ts` (console errors). **Register every new page object in `pages.ts` and every new controller in `api.ts`.**
+  `console.ts` (console errors), `network.ts` (the page's API requests). **Register every new page object in `pages.ts` and every new controller in `api.ts`.**
   Details: `playwright-fixtures` skill.
 - **`tests/data/`** (`@data`): only data used by several areas or by API specs. `users.ts` has
   `seededUsers.admin`/`.student` (from env) and `createStudentCredentials()`. `messages.ts` has the Ukrainian sentences
@@ -128,11 +128,14 @@ through their `index.ts`, and these aliases exist: `@pages`, `@components`, `@ap
 - **Checks live in specs**: `await expect(signInPage.locators.errorMessage).toHaveText(messages.invalidCredentials)`.
   Page objects hold locators and actions only, with no `expect*` methods. One exception: an action may check what it
   needs to be reliable, such as waiting for a request and checking its status.
+- No `if` or other conditions inside tests (ESLint error): put them in a fixture, a page object or a helper. To send a
+  request many times, use `collectStatuses` (`@utils`), not a loop. Loops around tests, for data rows, are fine.
 - Signed-in state: `test.use({ signedInAs: seededUsers.admin })` for seeded accounts, the `signedInStudent` fixture for
   a new student. Tests that change student state (enrolment, progress, homework) use a new student. Never change or
   delete seeded accounts or the seeded demo course; create your own.
 - Register data created through the UI for cleanup right after it's created (the page object returns its ID): `signUp`
-  must succeed and returns the ID, `attemptSignUp` only submits, for input that the app rejects.
+  must succeed and returns the ID, `attemptSignUp` only submits, for input that the app rejects. For a sign-up request
+  sent with a controller, use `cleanup.addUserFrom(response)`.
 - Never sign out of a seeded account's cached session (`signedInAs`, `openBrowserAs`): parallel tests share it. Use
   `signedInStudent`, or sign in through the UI.
 - No `waitForTimeout`, no `networkidle` (ESLint reports both as errors).

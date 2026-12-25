@@ -3,6 +3,7 @@ import { test as apiTest } from "./api";
 import { test as authTest } from "./auth";
 import { test as cleanupTest } from "./cleanup";
 import { test as consoleTest } from "./console";
+import { test as networkTest } from "./network";
 import { test as pagesTest } from "./pages";
 
 export const test = mergeTests(
@@ -10,6 +11,7 @@ export const test = mergeTests(
     authTest,
     cleanupTest,
     consoleTest,
+    networkTest,
     apiTest,
 );
 export { expect } from "@playwright/test";

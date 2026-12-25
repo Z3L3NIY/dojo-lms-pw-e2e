@@ -1,6 +1,7 @@
 // plan: specs/sign-in.plan.md
 import { messages } from "@data";
 import { expect, test } from "@fixtures";
+import { collectStatuses } from "@utils";
 import { serverValidationCases } from "./sign-in.data";
 
 test.describe("Rejected sign-in", () => {
@@ -35,14 +36,14 @@ test.describe("Rejected sign-in", () => {
             const { email, password } = registeredStudent;
 
             await test.step("Fail to sign in until the limit is used up", async () => {
-                // Starts at 2: the student's sign-up was the first request with this email
-                for (let count = 2; count <= 20; count++) {
-                    const response = await guestApi.users.signInRequest({
+                // 19, not 20: the student's sign-up was the first request with this email
+                const statuses = await collectStatuses(19, () =>
+                    guestApi.users.signInRequest({
                         email,
                         password: "Wrong1234!",
-                    });
-                    expect(response.status(), `request ${count}`).toBe(401);
-                }
+                    }),
+                );
+                expect(statuses).toEqual(Array(19).fill(401));
             });
 
             await test.step("Sign in with the correct password", async () => {
@@ -68,13 +69,13 @@ test.describe("Rejected sign-in", () => {
             await test.step("Send 20 requests with the password `Wrong1234!`, writing the e-mail in lower case and in upper case by turns", async () => {
                 const spellings = [email.toLowerCase(), email.toUpperCase()];
 
-                for (let count = 1; count <= 20; count++) {
-                    const response = await guestApi.users.signInRequest({
-                        email: spellings[(count - 1) % spellings.length],
+                const statuses = await collectStatuses(20, (index) =>
+                    guestApi.users.signInRequest({
+                        email: spellings[index % spellings.length],
                         password: "Wrong1234!",
-                    });
-                    expect(response.status(), `request ${count}`).toBe(401);
-                }
+                    }),
+                );
+                expect(statuses).toEqual(Array(20).fill(401));
             });
 
             await test.step("Send one more with the first letter of the e-mail in upper case and the rest in lower case", async () => {
@@ -121,13 +122,13 @@ test.describe("Rejected sign-in", () => {
             const { email } = unregisteredStudent;
 
             await test.step("Send 20 requests with this e-mail and the password `1234567`", async () => {
-                for (let count = 1; count <= 20; count++) {
-                    const response = await guestApi.users.signInRequest({
+                const statuses = await collectStatuses(20, () =>
+                    guestApi.users.signInRequest({
                         email,
                         password: "1234567",
-                    });
-                    expect(response.status(), `request ${count}`).toBe(400);
-                }
+                    }),
+                );
+                expect(statuses).toEqual(Array(20).fill(400));
             });
 
             await test.step("Sign in with this e-mail and the password `Wrong1234!`", async () => {

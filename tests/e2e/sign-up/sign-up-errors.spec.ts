@@ -18,15 +18,12 @@ test.describe("Rejected sign-up", () => {
             test(
                 `[${testId}] ${title}`,
                 { tag: ["@e2e", "@sign-up"] },
-                async ({ page, signUpPage, unregisteredStudent }) => {
-                    const apiRequests: string[] = [];
-                    page.on("request", (request) => {
-                        const { pathname } = new URL(request.url());
-                        if (pathname.startsWith("/api/")) {
-                            apiRequests.push(`${request.method()} ${pathname}`);
-                        }
-                    });
-
+                async ({
+                    page,
+                    signUpPage,
+                    unregisteredStudent,
+                    apiRequests,
+                }) => {
                     await test.step("Submit the form with an invalid field", async () => {
                         await signUpPage.open();
                         await signUpPage.attemptSignUp({
@@ -117,8 +114,7 @@ test.describe("Rejected sign-up", () => {
                             ...unregisteredStudent,
                             ...overrides,
                         });
-                        // eslint-disable-next-line playwright/no-conditional-in-test -- cleanup only, the checks always run
-                        if (userId) cleanup.addUser(userId);
+                        cleanup.addUser(userId);
                     });
 
                     await test.step("The error is shown and the user stays on the page", async () => {

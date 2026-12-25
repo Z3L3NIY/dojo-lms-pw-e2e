@@ -135,6 +135,16 @@ expect(response.status()).toBe(403);
 - Fixtures and helpers (`auth.ts`, `cleanup.ts`, `getSession`) may construct a controller on a context they own and
   dispose of.
 
+**To send the same request many times**, such as up to the sign-in limit, use `collectStatuses` from `@utils`. It sends
+them one after another and returns the statuses:
+
+```typescript
+const statuses = await collectStatuses(20, () =>
+    guestApi.users.signInRequest(credentials),
+);
+expect(statuses).toEqual(Array(20).fill(401));
+```
+
 **API tests check the status and the message**: `expect(response.status()).toBe(403)`, then
 `expect(await response.json()).toEqual({ error: messages.adminRightsRequired })`. Never use `response.ok()`. The order
 of checks is in `api.md`; send a request that is wrong in one way only.
