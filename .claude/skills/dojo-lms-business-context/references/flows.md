@@ -59,6 +59,8 @@ Success opens `/dashboard`, whatever page the user came from.
 
 - Wrong password and unknown e-mail give the same message: `Неправильний email або пароль`.
 - The e-mail is not case-sensitive.
+- Limits: e-mail up to 254, password 8–128. As at sign-up, the fields' `maxlength` cuts longer input without a message
+  ([bug B2](known-issues.md)).
 - Too many sign-ins give one of two 429 messages: see [api.md](api.md#accounts).
 - `Вийти` → `/sign-in`. Going back doesn't reopen the dashboard.
 - After sign-out in one tab, an open second tab keeps its content, but its next action shows

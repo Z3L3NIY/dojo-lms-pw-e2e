@@ -9,19 +9,24 @@ change `test.fail` to `test` and report it. For a Q item, write a normal test th
 changed and removed only with the user's approval. Numbers are never reused: B1, Q3, Q9 and Q11 are fixed in the app
 (commit `2b14479` or earlier).
 
-## B2. The sign-up form cuts long input without a message
+## B2. The sign-up and sign-in forms cut long input without a message
 
-The fields have `maxlength` (name 80, e-mail 254, password 128). Longer input is cut to the limit, no error appears, and
-the sign-up succeeds with the cut value (201, `/dashboard`). An e-mail of 255 characters ending in `.test` creates an
-account with the address ending in `.tes`.
+The fields have `maxlength` (name 80, e-mail 254, password 128). Longer input is cut to the limit without a message, and
+the form sends the cut value:
 
-Expected (`lms.md` §Реєстрація): the form shows the API's error text and creates no account:
+- Sign-up succeeds (201, `/dashboard`). An e-mail of 255 characters ending in `.test` creates an account with the address
+  ending in `.tes`.
+- Sign-in with a correct password of 128 characters plus extra ones succeeds (200, `/dashboard`). An e-mail of 255
+  characters gives 401 and `Неправильний email або пароль`.
 
-- name: `Не більше 80 символів: name`
+Expected (`lms.md` §Реєстрація, §Вхід): the form shows the API's error text, and no account is created or nobody is signed
+in:
+
+- name (sign-up only): `Не більше 80 символів: name`
 - e-mail: `Вкажіть коректний email`
 - password: `Не більше 128 символів: password`
 
-While the bug exists, a test creates a user: register it for cleanup.
+While the bug exists, a sign-up test creates a user: register it for cleanup.
 
 ## Q1. Extra `alert` on every page
 

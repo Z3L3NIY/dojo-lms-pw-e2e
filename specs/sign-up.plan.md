@@ -83,8 +83,8 @@ A guest creates a student account on `/sign-up` (or with `POST /api/auth/sign-up
 
 | ID       | Priority | Scenario name                             | Field  | Value        | Error                                            | Implemented |
 | -------- | -------- | ----------------------------------------- | ------ | ------------ | ------------------------------------------------ | ----------- |
-| E2E-0115 | P2       | Name of only spaces shows an error        | name   | three spaces | `Вкажіть ім’я` [Enter a name]                    |             |
-| E2E-0116 | P2       | Email without a top-level domain is shown | e-mail | `a@b`        | `Вкажіть коректний email` [Enter a valid e-mail] |             |
+| E2E-0115 | P2       | Name of only spaces shows an error        | name   | three spaces | `Вкажіть ім’я` [Enter a name]                    | yes         |
+| E2E-0116 | P2       | Email without a top-level domain is shown | e-mail | `a@b`        | `Вкажіть коректний email` [Enter a valid e-mail] | yes         |
 
 #### 2.4. Input over the limit shows an error (data-driven)
 
@@ -101,9 +101,9 @@ A guest creates a student account on `/sign-up` (or with `POST /api/auth/sign-up
 
 | ID       | Priority | Scenario name                               | Field    | Value                  | Error                              | Implemented |
 | -------- | -------- | ------------------------------------------- | -------- | ---------------------- | ---------------------------------- | ----------- |
-| E2E-0133 | P2       | Name over 80 characters shows an error      | name     | 81 × `a`               | `Не більше 80 символів: name`      |             |
-| E2E-0134 | P2       | Email over 254 characters shows an error    | e-mail   | a valid address of 255 | `Вкажіть коректний email`          |             |
-| E2E-0135 | P2       | Password over 128 characters shows an error | password | 129 × `p`              | `Не більше 128 символів: password` |             |
+| E2E-0133 | P2       | Name over 80 characters shows an error      | name     | 81 × `a`               | `Не більше 80 символів: name`      | yes         |
+| E2E-0134 | P2       | Email over 254 characters shows an error    | e-mail   | a valid address of 255 | `Вкажіть коректний email`          | yes         |
+| E2E-0135 | P2       | Password over 128 characters shows an error | password | 129 × `p`              | `Не більше 128 символів: password` | yes         |
 
 ### 3. Rejected sign-up (API)
 
@@ -115,6 +115,7 @@ A guest creates a student account on `/sign-up` (or with `POST /api/auth/sign-up
 #### 3.1. [API-0117] Registered email in another letter case is rejected
 
 **Priority:** P1
+**Implemented:** yes
 **Setup:** a registered student (`registeredStudent`)
 
 **Steps:**
@@ -135,21 +136,22 @@ A guest creates a student account on `/sign-up` (or with `POST /api/auth/sign-up
 | API-0101 | P2       | Email a@b is rejected                          | `email`: `a@b`                         | `Вкажіть коректний email`                                            | yes         |
 | API-0102 | P2       | Name of only spaces is rejected                | `name`: three spaces                   | `Вкажіть ім’я`                                                       | yes         |
 | API-0103 | P2       | Password under 8 characters is rejected        | `password`: `1234567`                  | `Пароль — щонайменше 8 символів` [Password of at least 8 characters] | yes         |
-| API-0118 | P2       | Name over 80 characters is rejected            | `name`: 81 × `a`                       | `Не більше 80 символів: name` [No more than 80 characters]           |             |
-| API-0119 | P2       | Email over 254 characters is rejected          | `email`: a valid address of 255        | `Вкажіть коректний email`                                            |             |
-| API-0120 | P2       | Password over 128 characters is rejected       | `password`: 129 × `p`                  | `Не більше 128 символів: password`                                   |             |
-| API-0121 | P2       | Name of 1 character between spaces is rejected | `name`: `a` with 2 spaces on each side | `Вкажіть ім’я`                                                       |             |
-| API-0122 | P2       | Email with spaces around it is rejected        | `email`: a space before and after      | `Вкажіть коректний email`                                            |             |
-| API-0123 | P2       | Missing name is rejected                       | no `name`                              | `Обов’язкове поле: name` [Required field]                            |             |
-| API-0124 | P2       | Missing email is rejected                      | no `email`                             | `Вкажіть коректний email`                                            |             |
-| API-0125 | P2       | Missing password is rejected                   | no `password`                          | `Обов’язкове поле: password`                                         |             |
-| API-0126 | P3       | Name that isn't a string is rejected           | `name`: `12345` (number)               | `Потрібен текст: name` [Text required]                               |             |
-| API-0127 | P3       | Email that isn't a string is rejected          | `email`: `12345` (number)              | `Вкажіть коректний email`                                            |             |
-| API-0128 | P3       | Password that isn't a string is rejected       | `password`: `123456789` (number)       | `Потрібен текст: password`                                           |             |
+| API-0118 | P2       | Name over 80 characters is rejected            | `name`: 81 × `a`                       | `Не більше 80 символів: name` [No more than 80 characters]           | yes         |
+| API-0119 | P2       | Email over 254 characters is rejected          | `email`: a valid address of 255        | `Вкажіть коректний email`                                            | yes         |
+| API-0120 | P2       | Password over 128 characters is rejected       | `password`: 129 × `p`                  | `Не більше 128 символів: password`                                   | yes         |
+| API-0121 | P2       | Name of 1 character between spaces is rejected | `name`: `a` with 2 spaces on each side | `Вкажіть ім’я`                                                       | yes         |
+| API-0122 | P2       | Email with spaces around it is rejected        | `email`: a space before and after      | `Вкажіть коректний email`                                            | yes         |
+| API-0123 | P2       | Missing name is rejected                       | no `name`                              | `Обов’язкове поле: name` [Required field]                            | yes         |
+| API-0124 | P2       | Missing email is rejected                      | no `email`                             | `Вкажіть коректний email`                                            | yes         |
+| API-0125 | P2       | Missing password is rejected                   | no `password`                          | `Обов’язкове поле: password`                                         | yes         |
+| API-0126 | P3       | Name that isn't a string is rejected           | `name`: `12345` (number)               | `Потрібен текст: name` [Text required]                               | yes         |
+| API-0127 | P3       | Email that isn't a string is rejected          | `email`: `12345` (number)              | `Вкажіть коректний email`                                            | yes         |
+| API-0128 | P3       | Password that isn't a string is rejected       | `password`: `123456789` (number)       | `Потрібен текст: password`                                           | yes         |
 
 #### 3.3. [API-0129] Sign-up is blocked after 20 sign-in requests with the same email
 
 **Priority:** P2
+**Implemented:** yes
 **Setup:** a unique e-mail that isn't registered and that nothing else uses
 **Notes:** If the sign-up isn't blocked, it creates a user: register it for cleanup before checking the status.
 
@@ -170,6 +172,7 @@ A guest creates a student account on `/sign-up` (or with `POST /api/auth/sign-up
 #### 4.1. [API-0130] Sign-up creates a student even if the body asks for the admin role
 
 **Priority:** P1
+**Implemented:** yes
 
 **Steps:**
 
@@ -182,6 +185,7 @@ A guest creates a student account on `/sign-up` (or with `POST /api/auth/sign-up
 #### 4.2. [API-0131] Name is trimmed and email is stored in lower case
 
 **Priority:** P3
+**Implemented:** yes
 
 **Steps:**
 
@@ -193,6 +197,7 @@ A guest creates a student account on `/sign-up` (or with `POST /api/auth/sign-up
 #### 4.3. [API-0132] Sign-up accepts the maximum lengths of name, email and password
 
 **Priority:** P3
+**Implemented:** yes
 **Setup:** a unique, lower-case e-mail of exactly 254 characters: a local part of 64 characters that starts with a unique ID, and domain labels of at most 63 characters, ending in `.test`
 
 **Steps:**

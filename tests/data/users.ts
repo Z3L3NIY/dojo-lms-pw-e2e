@@ -18,3 +18,14 @@ export const createStudentCredentials = (
         ...overrides,
     };
 };
+
+/** A unique, valid email of exactly `length` characters, at least 80. */
+export const createEmailOfLength = (length: number): string => {
+    // The longest local part that is valid, unique by its start
+    const localPart = crypto.randomUUID().padEnd(64, "a");
+    // What is left after "@" and ".test", in labels of at most 63 characters
+    const domain = "d"
+        .repeat(length - localPart.length - "@.test".length)
+        .replace(/(d{63})d(?=d)/g, "$1.");
+    return `${localPart}@${domain}.test`;
+};
