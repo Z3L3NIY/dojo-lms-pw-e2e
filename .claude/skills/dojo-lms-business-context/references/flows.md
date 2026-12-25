@@ -49,8 +49,8 @@ tooltip text. The server handles the rest and returns the messages below.
 | E-mail such as `a@b`                                                   | server     | `Вкажіть коректний email`     |
 | E-mail already registered (any letter case)                            | server     | `Цей email уже зареєстровано` |
 
-Limits: name 2–80, e-mail up to 254, password 8–128. The fields' `maxlength` stops longer input in the UI. Names are
-trimmed and e-mails are stored in lower case.
+Limits: name 2–80, e-mail up to 254, password 8–128. The fields' `maxlength` cuts longer input without a
+message ([bug B2](known-issues.md)). Names are trimmed and e-mails are stored in lower case.
 
 ## Sign-in, sign-out and session
 

@@ -1,13 +1,27 @@
 # Known issues and quirks
 
-Observed 2026-12-23; Q10 and Q12 on 2026-12-25. **B** = confirmed app bug: contradicts the docs, and the user has
+Observed 2026-12-23; B2, Q10 and Q12 on 2026-12-25. **B** = confirmed app bug: contradicts the docs, and the user has
 confirmed it. **Q** = quirk: works as built, or the docs don't say what is right, but it breaks naive tests.
 
 For a B item, write the test for the **documented** behaviour and mark it `test.fail()` with a comment naming the item.
 Never assert the buggy behaviour as correct. When the app fixes it, the test starts to pass and Playwright reports that:
 change `test.fail` to `test` and report it. For a Q item, write a normal test that follows its notes. Items are added,
 changed and removed only with the user's approval. Numbers are never reused: B1, Q3, Q9 and Q11 are fixed in the app
-(commit `2b14479` or earlier). There are no B items now.
+(commit `2b14479` or earlier).
+
+## B2. The sign-up form cuts long input without a message
+
+The fields have `maxlength` (name 80, e-mail 254, password 128). Longer input is cut to the limit, no error appears, and
+the sign-up succeeds with the cut value (201, `/dashboard`). An e-mail of 255 characters ending in `.test` creates an
+account with the address ending in `.tes`.
+
+Expected (`lms.md` §Реєстрація): the form shows the API's error text and creates no account:
+
+- name: `Не більше 80 символів: name`
+- e-mail: `Вкажіть коректний email`
+- password: `Не більше 128 символів: password`
+
+While the bug exists, a test creates a user: register it for cleanup.
 
 ## Q1. Extra `alert` on every page
 
