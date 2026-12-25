@@ -82,6 +82,7 @@ A registered student or admin signs in on `/sign-in` (or with `POST /api/auth/si
 #### 2.3. [E2E-0214] Too many attempts are reported in the form
 
 **Priority:** P2
+**Implemented:** yes
 **Setup:** a unique e-mail that isn't registered and that nothing else uses (`unregisteredStudent`); 20 `POST /api/auth/sign-in` requests with it and the password `Wrong1234!`, sent one after another through the API, each answered with status 401
 
 **Steps:**
@@ -110,8 +111,8 @@ A registered student or admin signs in on `/sign-in` (or with `POST /api/auth/si
 
 | ID       | Priority | Scenario name                               | E-mail                 | Password      | Error                                                            | Implemented |
 | -------- | -------- | ------------------------------------------- | ---------------------- | ------------- | ---------------------------------------------------------------- | ----------- |
-| E2E-0229 | P2       | Password over 128 characters shows an error | the student's          | 129 × `p`     | `Не більше 128 символів: password` [No more than 128 characters] |             |
-| E2E-0230 | P2       | Email over 254 characters shows an error    | a valid address of 255 | the student's | `Вкажіть коректний email` [Enter a valid e-mail]                 |             |
+| E2E-0229 | P2       | Password over 128 characters shows an error | the student's          | 129 × `p`     | `Не більше 128 символів: password` [No more than 128 characters] | yes         |
+| E2E-0230 | P2       | Email over 254 characters shows an error    | a valid address of 255 | the student's | `Вкажіть коректний email` [Enter a valid e-mail]                 | yes         |
 
 ### 3. Opening the Sign In page
 
@@ -226,6 +227,7 @@ A registered student or admin signs in on `/sign-in` (or with `POST /api/auth/si
 #### 6.3. [API-0215] The request limit ignores the letter case of the email
 
 **Priority:** P2
+**Implemented:** yes
 **Setup:** a unique e-mail that isn't registered and that nothing else uses (`unregisteredStudent`)
 
 **Steps:**
@@ -245,22 +247,23 @@ A registered student or admin signs in on `/sign-in` (or with `POST /api/auth/si
 
 | ID       | Priority | Scenario name                            | Changed in the body               | Error                                                                | Implemented |
 | -------- | -------- | ---------------------------------------- | --------------------------------- | -------------------------------------------------------------------- | ----------- |
-| API-0216 | P2       | Email without @ is rejected              | `email`: `not-an-email`           | `Вкажіть коректний email` [Enter a valid e-mail]                     |             |
-| API-0217 | P2       | Email a@b is rejected                    | `email`: `a@b`                    | `Вкажіть коректний email`                                            |             |
-| API-0218 | P2       | Empty email is rejected                  | `email`: empty string             | `Вкажіть коректний email`                                            |             |
-| API-0219 | P2       | Password under 8 characters is rejected  | `password`: `1234567`             | `Пароль — щонайменше 8 символів` [Password of at least 8 characters] |             |
-| API-0220 | P2       | Empty password is rejected               | `password`: empty string          | `Пароль — щонайменше 8 символів`                                     |             |
-| API-0221 | P2       | Missing email is rejected                | no `email`                        | `Вкажіть коректний email`                                            |             |
-| API-0222 | P2       | Missing password is rejected             | no `password`                     | `Обов’язкове поле: password` [Required field]                        |             |
-| API-0223 | P3       | Email with spaces around it is rejected  | `email`: a space before and after | `Вкажіть коректний email`                                            |             |
-| API-0224 | P3       | Email over 254 characters is rejected    | `email`: a valid address of 255   | `Вкажіть коректний email`                                            |             |
-| API-0225 | P3       | Password over 128 characters is rejected | `password`: 129 × `p`             | `Не більше 128 символів: password` [No more than 128 characters]     |             |
-| API-0226 | P3       | Password that isn't a string is rejected | `password`: `123456789` (number)  | `Потрібен текст: password` [Text required]                           |             |
-| API-0228 | P3       | Email that isn't a string is rejected    | `email`: `12345` (number)         | `Вкажіть коректний email`                                            |             |
+| API-0216 | P2       | Email without @ is rejected              | `email`: `not-an-email`           | `Вкажіть коректний email` [Enter a valid e-mail]                     | yes         |
+| API-0217 | P2       | Email a@b is rejected                    | `email`: `a@b`                    | `Вкажіть коректний email`                                            | yes         |
+| API-0218 | P2       | Empty email is rejected                  | `email`: empty string             | `Вкажіть коректний email`                                            | yes         |
+| API-0219 | P2       | Password under 8 characters is rejected  | `password`: `1234567`             | `Пароль — щонайменше 8 символів` [Password of at least 8 characters] | yes         |
+| API-0220 | P2       | Empty password is rejected               | `password`: empty string          | `Пароль — щонайменше 8 символів`                                     | yes         |
+| API-0221 | P2       | Missing email is rejected                | no `email`                        | `Вкажіть коректний email`                                            | yes         |
+| API-0222 | P2       | Missing password is rejected             | no `password`                     | `Обов’язкове поле: password` [Required field]                        | yes         |
+| API-0223 | P3       | Email with spaces around it is rejected  | `email`: a space before and after | `Вкажіть коректний email`                                            | yes         |
+| API-0224 | P3       | Email over 254 characters is rejected    | `email`: a valid address of 255   | `Вкажіть коректний email`                                            | yes         |
+| API-0225 | P3       | Password over 128 characters is rejected | `password`: 129 × `p`             | `Не більше 128 символів: password` [No more than 128 characters]     | yes         |
+| API-0226 | P3       | Password that isn't a string is rejected | `password`: `123456789` (number)  | `Потрібен текст: password` [Text required]                           | yes         |
+| API-0228 | P3       | Email that isn't a string is rejected    | `email`: `12345` (number)         | `Вкажіть коректний email`                                            | yes         |
 
 #### 6.5. [API-0227] Requests with invalid data don't count towards the limit
 
 **Priority:** P3
+**Implemented:** yes
 **Setup:** a unique e-mail that isn't registered and that nothing else uses (`unregisteredStudent`)
 
 **Steps:**

@@ -1,3 +1,4 @@
+// plan: specs/sign-in.plan.md
 import { seededUsers } from "@data";
 import { expect, test } from "@fixtures";
 
