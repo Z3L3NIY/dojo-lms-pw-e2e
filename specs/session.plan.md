@@ -38,6 +38,7 @@ A successful sign-in or sign-up creates a session, held in the cookie `dojo_sess
 #### 2.1. [API-0402] Sign-in sets a 7-day session cookie that is HttpOnly and SameSite=Lax
 
 **Priority:** P1
+**Implemented:** yes
 **Setup:** a registered student (`registeredStudent`)
 
 **Steps:**
@@ -56,6 +57,7 @@ A successful sign-in or sign-up creates a session, held in the cookie `dojo_sess
 #### 2.2. [API-0403] Sign-up sets a 7-day session cookie that is HttpOnly and SameSite=Lax
 
 **Priority:** P2
+**Implemented:** yes
 **Setup:** credentials that nobody has registered (`unregisteredStudent`); register the new user for cleanup
 
 **Steps:**
@@ -74,6 +76,7 @@ A successful sign-in or sign-up creates a session, held in the cookie `dojo_sess
 #### 2.3. [API-0404] Signed-in requests don't renew the session cookie
 
 **Priority:** P3
+**Implemented:** yes
 **Setup:** a registered student (`registeredStudent`), and an API context with that student's session (`studentApi`)
 
 **Steps:**
@@ -95,6 +98,7 @@ A successful sign-in or sign-up creates a session, held in the cookie `dojo_sess
 #### 3.1. [API-0405] A changed session token is rejected
 
 **Priority:** P1
+**Implemented:** yes
 **Setup:** a registered student (`registeredStudent`); the token is the value of `dojo_session` in the student's session
 
 **Steps:**
@@ -113,9 +117,9 @@ A successful sign-in or sign-up creates a session, held in the cookie `dojo_sess
 
 | ID       | Priority | Scenario name                  | Cookie value          | Implemented |
 | -------- | -------- | ------------------------------ | --------------------- | ----------- |
-| API-0406 | P1       | Made-up token is rejected      | 64 × `a`              |             |
-| API-0407 | P2       | Text in the cookie is rejected | `not-a-session-token` |             |
-| API-0408 | P3       | Empty cookie is rejected       | empty string          |             |
+| API-0406 | P1       | Made-up token is rejected      | 64 × `a`              | yes         |
+| API-0407 | P2       | Text in the cookie is rejected | `not-a-session-token` | yes         |
+| API-0408 | P3       | Empty cookie is rejected       | empty string          | yes         |
 
 ### 4. Invalid session cookie in the browser
 
@@ -127,11 +131,13 @@ A successful sign-in or sign-up creates a session, held in the cookie `dojo_sess
 #### 4.1. [E2E-0409] Browser with an invalid session cookie is treated as a guest
 
 **Priority:** P2
+**Implemented:** yes
 **Setup:** the browser holds a cookie `dojo_session` with the value 64 × `a` for the app's host, path `/`
 
 **Steps:**
 
 1. Open `/dashboard`
+    - expect: the request for `/dashboard` carries the cookie `dojo_session` with that value
     - expect: the URL is `/sign-in`
     - expect: the heading `Увійти до навчання` [Sign in to learn] is visible
     - expect: the header links `Увійти` [Sign in] and `Зареєструватися` [Sign up] are visible

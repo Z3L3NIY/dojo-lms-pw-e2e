@@ -1,8 +1,7 @@
 // plan: specs/sign-out.plan.md
 import type { Page } from "@playwright/test";
-import { messages } from "@data";
+import { demoCourse, messages } from "@data";
 import { expect, test } from "@fixtures";
-import { demoCourse } from "./sign-out.data";
 
 /** Holds the answers to matching requests until `release` is called. */
 async function holdResponses(
