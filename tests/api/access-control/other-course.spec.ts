@@ -352,11 +352,8 @@ test.describe("Resources of another course", () => {
                             chB,
                             firstAnswer,
                         );
-                        const lesson = await studentApi.chapters.getChapter(
-                            b,
-                            chB,
-                        );
-                        const submissionB = String(lesson.submission?.id);
+                        const submissionB =
+                            await studentApi.chapters.getSubmissionId(b, chB);
                         await adminApi.homework.reviewHomework(
                             b,
                             submissionB,

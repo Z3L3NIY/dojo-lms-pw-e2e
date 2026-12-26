@@ -3,6 +3,7 @@ import { test as apiTest } from "./api";
 import { test as authTest } from "./auth";
 import { test as cleanupTest } from "./cleanup";
 import { test as consoleTest } from "./console";
+import { test as lessonsTest } from "./lessons";
 import { test as networkTest } from "./network";
 import { test as pagesTest } from "./pages";
 
@@ -13,6 +14,7 @@ export const test = mergeTests(
     consoleTest,
     networkTest,
     apiTest,
+    lessonsTest,
 );
 export { expect } from "@playwright/test";
 export type { Api } from "./api";

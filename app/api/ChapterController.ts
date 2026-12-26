@@ -31,6 +31,18 @@ export class ChapterController extends BaseController {
         return (await response.json()) as Lesson;
     }
 
+    /** The ID of the user's homework, for its review. No endpoint lists submissions. */
+    async getSubmissionId(
+        courseId: string,
+        chapterId: string,
+    ): Promise<string> {
+        const { submission } = await this.getChapter(courseId, chapterId);
+        if (!submission) {
+            throw new Error(`No homework was sent for chapter ${chapterId}`);
+        }
+        return submission.id;
+    }
+
     async getChapterRequest(
         courseId: string,
         chapterId: string,
@@ -42,6 +54,15 @@ export class ChapterController extends BaseController {
             {},
             options,
         );
+    }
+
+    /** Not the JSON API: the lesson page, as HTML or, with `RSC: 1`, as its data. */
+    async getLessonPageRequest(
+        courseId: string,
+        chapterId: string,
+        options?: RequestOptions,
+    ): Promise<APIResponse> {
+        return this.send("GET", `/learn/${courseId}/${chapterId}`, {}, options);
     }
 
     /** The chapter with its quiz answers, for the admin. */

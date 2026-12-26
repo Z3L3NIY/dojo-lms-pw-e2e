@@ -21,6 +21,13 @@ export const messages = {
     invalidOrigin: "Неприпустиме джерело запиту",
     enrolFirst: "Спочатку запишіться на курс",
 
+    // Exercises
+    chooseAnswer: "Оберіть відповідь",
+    wrongAnswer: "Відповідь неправильна. Спробуйте ще раз.",
+    invalidRunResult: "Некоректний результат виконання",
+    runTimeLimit: "Час виконання перевищено (5 секунд)",
+    declareSolve: "Оголосіть функцію solve",
+
     // Enrolment
     enrolledInCourse: "Ви записані на курс.",
 
@@ -30,4 +37,18 @@ export const messages = {
     fileNotFound: "Файл не знайдено",
     submissionNotFound: "Роботу не знайдено",
     incompleteOrder: "Порядок має містити всі елементи без повторів",
+
+    // Homework
+    answerRequired: "Додайте відповідь або посилання",
+    answerTooLong: "Не більше 10000 символів: content",
+    answerMissing: "Обов’язкове поле: content",
+    answerNotText: "Потрібен текст: content",
+    noHomework: "Для цього розділу немає ДЗ",
+    homeworkPending: "Робота вже очікує перевірки",
+    homeworkAccepted: "Роботу вже зараховано",
+    revisionCommentRequired: "Поясніть, що потрібно доопрацювати",
+    unknownReviewStatus: "Потрібне одне зі значень ACCEPTED, REVISION: status",
+    reviewStatusMissing: "Обов’язкове поле: status",
+    feedbackNotText: "Потрібен текст: feedback",
+    feedbackTooLong: "Не більше 5000 символів: feedback",
 };

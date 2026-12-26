@@ -3,7 +3,13 @@ import { env } from "@config";
 
 export type RequestOptions = {
     /** Replaces a default header, or removes it with `undefined`. */
-    headers?: { Origin?: string; "Content-Type"?: string; Cookie?: string };
+    headers?: {
+        Origin?: string;
+        "Content-Type"?: string;
+        Cookie?: string;
+        /** Asks a page for its React Server Components payload. */
+        RSC?: string;
+    };
 };
 
 type RequestContent = {

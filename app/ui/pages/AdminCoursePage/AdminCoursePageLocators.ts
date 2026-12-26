@@ -7,4 +7,21 @@ export class AdminCoursePageLocators extends BasePageLocators {
     readonly heading: Locator = this.page
         .getByRole("main")
         .getByRole("heading", { level: 1 });
+    // CSS: the block is a section without an accessible name
+    readonly homeworkSection: Locator = this.page
+        .getByRole("main")
+        .locator("section.panel")
+        .filter({
+            has: this.page.getByRole("heading", {
+                level: 2,
+                name: "Домашні роботи",
+            }),
+        });
+    readonly noHomeworkMessage: Locator = this.homeworkSection.getByText(
+        "Робіт на перевірку поки немає.",
+        { exact: true },
+    );
+    readonly participantsHeading: Locator = this.page
+        .getByRole("main")
+        .getByRole("heading", { level: 2, name: /^Учасники/ });
 }
