@@ -32,6 +32,19 @@ export class LessonPage extends BasePage {
         expect(response.status(), await response.text()).toBe(200);
     }
 
+    async goToNextChapter(): Promise<void> {
+        await this.locators.nextChapterLink.click();
+    }
+
+    async goToPreviousChapter(): Promise<void> {
+        await this.locators.previousChapterLink.click();
+    }
+
+    /** Any element with this text, to check that it isn't on the page. */
+    pageText(text: string): Locator {
+        return this.page.getByText(text);
+    }
+
     async goToDashboard(): Promise<void> {
         await this.locators.dashboardLink.click();
     }

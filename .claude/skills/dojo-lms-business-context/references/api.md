@@ -102,6 +102,10 @@ In player and admin responses, `options` and `tests` are **JSON strings**, not a
 
 Paths start with `/api/courses/:courseId/chapters/:chapterId`. For enrolled students and admins.
 
+Drafts, for students: these requests, reading the chapter and downloading a course file answer 404 `Курс не знайдено` in a
+draft course, also without enrolment (checked before it). In a draft chapter of a published course, the chapter requests
+answer 404 `Розділ не знайдено` to enrolled students and 403 to others.
+
 | Request                             | Body                                  | Success                                 | Errors                                                                                                                          |
 | ----------------------------------- | ------------------------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | `POST …/progress`                   | `{done:true}`; `false` undoes it      | `{"ok":true}`                           | 400 if not a boolean                                                                                                            |

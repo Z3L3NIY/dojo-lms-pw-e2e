@@ -21,5 +21,6 @@ export const test = mergeTests(
 export { expect } from "@playwright/test";
 export type { Api } from "./api";
 export type { Cleanup } from "./cleanup";
+export type { CreatedCourse } from "./lessons";
 export type { PageObjects } from "./pages";
 export type { ChapterWork } from "./progress";

@@ -1,14 +1,9 @@
 // plan: specs/access-control.plan.md
 import type { APIResponse } from "@playwright/test";
 import type { RequestOptions } from "@api";
-import { demoCourse, messages } from "@data";
+import { demoCourse, fileContent, messages, textFile } from "@data";
 import { expect, test, type Api, type Cleanup } from "@fixtures";
-import {
-    fileContent,
-    homeworkTask,
-    secondAnswer,
-    textFile,
-} from "./access-control.data";
+import { homeworkTask, secondAnswer } from "./access-control.data";
 import {
     createTargetCourse,
     readCourseState,

@@ -1,5 +1,5 @@
 import { mergeTests } from "@playwright/test";
-import type { ChapterData, ExerciseData } from "@api";
+import type { ChapterData, CourseData, ExerciseData } from "@api";
 import { createCourseData, homeworkTask } from "@data";
 import { test as apiTest, type Api } from "./api";
 import { test as cleanupTest, type Cleanup } from "./cleanup";
@@ -23,6 +23,8 @@ export type CreatedChapter = Lesson & {
 export type CreatedCourse<Chapters extends ChapterSetup[]> = {
     courseId: string;
     title: string;
+    /** All fields as they were sent, for updates. */
+    data: Required<CourseData>;
     /** One per chapter, in the course's order. */
     chapters: { [Index in keyof Chapters]: CreatedChapter };
 };
@@ -36,7 +38,21 @@ export type SubmittedLesson = Lesson & {
     submissionId: string;
 };
 
+/** A published course and a draft one whose title starts with the published title. */
+export type CourseWithDraftTwin = {
+    published: CreatedCourse<[]>;
+    /** Titled `<title> чернетка`, with one published chapter. */
+    draft: CreatedCourse<[ChapterSetup]>;
+};
+
 type LessonFixtures = {
+    /** Creates a published and a draft course, each with a category of its own. They're deleted after the test. */
+    createCourseWithDraftTwin: () => Promise<CourseWithDraftTwin>;
+    /** Publishes or unpublishes a created course, as the admin. Its other fields stay. */
+    setCoursePublished: (
+        course: Pick<CreatedCourse<[]>, "courseId" | "data">,
+        published: boolean,
+    ) => Promise<void>;
     /** Creates a published course with the chapters, in this order. Nobody is enrolled. It's deleted after the test. */
     createCourse: <Chapters extends ChapterSetup[]>(
         ...chapters: Chapters
@@ -62,8 +78,9 @@ async function buildCourse<Chapters extends ChapterSetup[]>(
     adminApi: Api,
     cleanup: Cleanup,
     chapters: Chapters,
+    overrides: Partial<CourseData> = {},
 ): Promise<CreatedCourse<Chapters>> {
-    const course = createCourseData();
+    const course = createCourseData(overrides);
     const courseId = await adminApi.courses.createCourse(course);
     cleanup.addCourse(courseId);
 
@@ -92,6 +109,7 @@ async function buildCourse<Chapters extends ChapterSetup[]>(
     return {
         courseId,
         title: course.title,
+        data: course,
         chapters: created as CreatedCourse<Chapters>["chapters"],
     };
 }
@@ -127,6 +145,33 @@ async function createLesson(
 }
 
 export const test = mergeTests(apiTest, cleanupTest).extend<LessonFixtures>({
+    createCourseWithDraftTwin: async ({ adminApi, cleanup }, use) => {
+        await use(async () => {
+            const { title } = createCourseData();
+            const published = await buildCourse<[]>(adminApi, cleanup, [], {
+                title,
+                category: `cat-${crypto.randomUUID()}`,
+            });
+            const draft = await buildCourse<[ChapterSetup]>(
+                adminApi,
+                cleanup,
+                [{}],
+                {
+                    title: `${title} чернетка`,
+                    category: `cat-${crypto.randomUUID()}`,
+                    published: false,
+                },
+            );
+            return { published, draft };
+        });
+    },
+
+    setCoursePublished: async ({ adminApi }, use) => {
+        await use(({ courseId, data }, published) =>
+            adminApi.courses.updateCourse(courseId, { ...data, published }),
+        );
+    },
+
     createCourse: async ({ adminApi, cleanup }, use) => {
         await use((...chapters) => buildCourse(adminApi, cleanup, chapters));
     },

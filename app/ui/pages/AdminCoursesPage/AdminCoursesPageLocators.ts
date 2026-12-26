@@ -7,4 +7,8 @@ export class AdminCoursesPageLocators extends BasePageLocators {
         name: "Керування курсами",
         level: 1,
     });
+    // One item = one AdminCourseItem, built by the page's courseItem(title)
+    readonly courseItems: Locator = this.page
+        .getByRole("main")
+        .getByRole("listitem");
 }

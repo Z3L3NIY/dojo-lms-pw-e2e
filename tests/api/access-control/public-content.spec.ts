@@ -1,7 +1,7 @@
 // plan: specs/access-control.plan.md
-import { createCourseData } from "@data";
+import { createCourseData, textFile } from "@data";
 import { expect, test, type Api, type Cleanup } from "@fixtures";
-import { chapterTitle, textFile } from "./access-control.data";
+import { chapterTitle } from "./access-control.data";
 
 const quiz = {
     title: "SECRET-QUIZ-TITLE",

@@ -1,5 +1,5 @@
 // plan: specs/access-control.plan.md
-import { createCourseData, messages } from "@data";
+import { createCourseData, messages, textFile } from "@data";
 import { expect, test, type Api, type Cleanup } from "@fixtures";
 import {
     chapterTitle,
@@ -7,7 +7,6 @@ import {
     homeworkTask,
     quizExercise,
     secondAnswer,
-    textFile,
 } from "./access-control.data";
 
 type LessonIds = {

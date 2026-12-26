@@ -33,13 +33,19 @@ export class CoursePageLocators extends BasePageLocators {
         .getByRole("main")
         .getByRole("complementary")
         .getByText(/^Ви записані на курс/);
-    // The list has no name of its own, and the description may contain lists too: XPath finds the one after the heading
-    readonly programme: Locator = this.page
+    readonly programmeHeading: Locator = this.page
         .getByRole("main")
-        .getByRole("heading", { name: "Програма курсу", exact: true })
-        .locator("xpath=following-sibling::ol[1]");
+        .getByRole("heading", { name: "Програма курсу", exact: true });
+    // The list has no name of its own, and the description may contain lists too: XPath finds the one after the heading
+    readonly programme: Locator = this.programmeHeading.locator(
+        "xpath=following-sibling::ol[1]",
+    );
     // Every line, so that an unexpected one fails a check of the whole programme
     readonly programmeItems: Locator = this.programme.getByRole("listitem");
+    // The link of the 404 page
+    readonly backToCoursesLink: Locator = this.page
+        .getByRole("main")
+        .getByRole("link", { name: "Повернутися до курсів →" });
     readonly errorMessage: Locator = this.page
         .getByRole("main")
         .getByRole("alert");

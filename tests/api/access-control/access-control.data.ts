@@ -1,10 +1,9 @@
-import type { AttachmentData, ExerciseData, ReviewData } from "@api";
+import type { ExerciseData, ReviewData } from "@api";
 
 export const chapterTitle = "Перший розділ";
 export const homeworkTask = "Домашнє завдання";
 export const firstAnswer = "Перша відповідь";
 export const secondAnswer = "Друга відповідь";
-export const fileContent = "material";
 
 /** The admin's review that returns the homework. */
 export const revisionReview: ReviewData = {
@@ -28,12 +27,3 @@ export const codeExercise: ExerciseData = {
     starter: "function solve(a) {}",
     tests: [{ input: [1], expected: 1 }],
 };
-
-export const textFile = (
-    name = "material.txt",
-    content = fileContent,
-): AttachmentData => ({
-    name,
-    mimeType: "text/plain",
-    buffer: Buffer.from(content),
-});

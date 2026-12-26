@@ -1,12 +1,10 @@
 // plan: specs/access-control.plan.md
-import { createCourseData } from "@data";
+import { createCourseData, fileContent, textFile } from "@data";
 import { expect, test } from "@fixtures";
 import {
     chapterTitle,
-    fileContent,
     homeworkTask,
     quizExercise,
-    textFile,
 } from "./access-control.data";
 
 const adminAnswer = "Відповідь адміна";

@@ -1,5 +1,5 @@
 // The course that endpoint-access.spec.ts sends its requests about, and what they could change in it
-import { createCourseData, createStudentCredentials } from "@data";
+import { createCourseData, createStudentCredentials, textFile } from "@data";
 import type { Api, Cleanup } from "@fixtures";
 import {
     chapterTitle,
@@ -8,7 +8,6 @@ import {
     homeworkTask,
     quizExercise,
     revisionReview,
-    textFile,
 } from "./access-control.data";
 
 export type TargetCourse = {

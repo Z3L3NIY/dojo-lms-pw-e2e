@@ -7,6 +7,23 @@ export class LessonPageLocators extends BasePageLocators {
     readonly heading: Locator = this.page
         .getByRole("main")
         .getByRole("heading", { level: 1 });
+    // The block with the chapter list
+    readonly chapterNavigation: Locator = this.page
+        .getByRole("main")
+        .getByRole("complementary")
+        .filter({
+            has: this.page.getByRole("heading", {
+                name: "Розділи",
+                exact: true,
+            }),
+        });
+    readonly chapterLinks: Locator = this.chapterNavigation.getByRole("link");
+    readonly nextChapterLink: Locator = this.page
+        .getByRole("main")
+        .getByRole("link", { name: "Наступний розділ →", exact: true });
+    readonly previousChapterLink: Locator = this.page
+        .getByRole("main")
+        .getByRole("link", { name: "← Попередній розділ", exact: true });
     readonly notesPanel: Locator = this.page
         .getByRole("main")
         .getByRole("tabpanel", { name: "Конспект" });
