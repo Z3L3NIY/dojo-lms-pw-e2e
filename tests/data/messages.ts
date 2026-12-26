@@ -18,6 +18,16 @@ export const messages = {
     signInRequired: "Увійдіть до облікового запису",
     adminRightsRequired: "Потрібні права адміністратора",
 
+    invalidOrigin: "Неприпустиме джерело запиту",
+    enrolFirst: "Спочатку запишіться на курс",
+
     // Enrolment
     enrolledInCourse: "Ви записані на курс.",
+
+    // Course content
+    chapterNotFound: "Розділ не знайдено",
+    exerciseNotFound: "Вправу не знайдено",
+    fileNotFound: "Файл не знайдено",
+    submissionNotFound: "Роботу не знайдено",
+    incompleteOrder: "Порядок має містити всі елементи без повторів",
 };

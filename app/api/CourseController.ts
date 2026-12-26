@@ -46,6 +46,35 @@ export class CourseController extends BaseController {
         return this.send("GET", "/api/admin/courses", {}, options);
     }
 
+    /** The course with its drafts, for the admin. */
+    async getAdminCourseRequest(
+        courseId: string,
+        options?: RequestOptions,
+    ): Promise<APIResponse> {
+        return this.send("GET", `/api/admin/courses/${courseId}`, {}, options);
+    }
+
+    /** Not the JSON API: the HTML document of the admin's course page. */
+    async getAdminCoursePageHtmlRequest(
+        courseId: string,
+        options?: RequestOptions,
+    ): Promise<APIResponse> {
+        return this.send("GET", `/admin/courses/${courseId}`, {}, options);
+    }
+
+    async updateCourseRequest(
+        courseId: string,
+        data: unknown,
+        options?: RequestOptions,
+    ): Promise<APIResponse> {
+        return this.send(
+            "PATCH",
+            `/api/courses/${courseId}`,
+            { data },
+            options,
+        );
+    }
+
     async deleteCourseRequest(
         courseId: string,
         options?: RequestOptions,

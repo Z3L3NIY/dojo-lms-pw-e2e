@@ -9,12 +9,14 @@ import { env } from "@config";
 import { seededUsers } from "@data";
 import { getSession } from "@utils";
 
-type Cleanup = {
+export type Cleanup = {
     /** Ignores `undefined`: the app didn't create a user. */
     addUser: (userId: string | undefined) => void;
     /** Registers and returns the user in a sign-up response, if the app created one. */
     addUserFrom: (response: APIResponse) => Promise<User | undefined>;
     addCourse: (courseId: string) => void;
+    /** Registers the course in a create response, if the app created one. */
+    addCourseFrom: (response: APIResponse) => Promise<void>;
 };
 
 type CleanupFixtures = {
@@ -40,6 +42,14 @@ export const test = base.extend<CleanupFixtures>({
             });
         };
 
+        const addCourse: Cleanup["addCourse"] = (courseId) => {
+            deletions.push({
+                item: `course ${courseId}`,
+                remove: (api) =>
+                    new CourseController(api).deleteCourseRequest(courseId),
+            });
+        };
+
         await use({
             addUser,
             addUserFrom: async (response) => {
@@ -49,12 +59,12 @@ export const test = base.extend<CleanupFixtures>({
                 addUser(user?.id);
                 return user;
             },
-            addCourse: (courseId) => {
-                deletions.push({
-                    item: `course ${courseId}`,
-                    remove: (api) =>
-                        new CourseController(api).deleteCourseRequest(courseId),
-                });
+            addCourse,
+            addCourseFrom: async (response) => {
+                // An error may have a body that isn't JSON
+                if (!response.ok()) return;
+                const { id } = (await response.json()) as { id: string };
+                addCourse(id);
             },
         });
 

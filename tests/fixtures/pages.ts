@@ -1,5 +1,8 @@
 import { test as base, type Page } from "@playwright/test";
 import {
+    AdminChapterPage,
+    AdminCoursePage,
+    AdminCoursesPage,
     CoursePage,
     CoursesPage,
     DashboardPage,
@@ -16,6 +19,9 @@ export const createPageObjects = (page: Page) => ({
     coursesPage: new CoursesPage(page),
     coursePage: new CoursePage(page),
     lessonPage: new LessonPage(page),
+    adminCoursesPage: new AdminCoursesPage(page),
+    adminCoursePage: new AdminCoursePage(page),
+    adminChapterPage: new AdminChapterPage(page),
 });
 
 export type PageObjects = ReturnType<typeof createPageObjects>;
@@ -51,6 +57,15 @@ export const test = base.extend<PageFixtures>({
     },
     lessonPage: async ({ pageObjects }, use) => {
         await use(pageObjects.lessonPage);
+    },
+    adminCoursesPage: async ({ pageObjects }, use) => {
+        await use(pageObjects.adminCoursesPage);
+    },
+    adminCoursePage: async ({ pageObjects }, use) => {
+        await use(pageObjects.adminCoursePage);
+    },
+    adminChapterPage: async ({ pageObjects }, use) => {
+        await use(pageObjects.adminChapterPage);
     },
 
     openNewTab: async ({ context }, use) => {

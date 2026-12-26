@@ -7,6 +7,10 @@ export class LessonPage extends BasePage {
 
     readonly locators: LessonPageLocators = new LessonPageLocators(this.page);
 
+    async openById(courseId: string, chapterId: string): Promise<void> {
+        await this.page.goto(`${this.url}/${courseId}/${chapterId}`);
+    }
+
     noteText(text: string): Locator {
         return this.locators.notesPanel.getByText(text, { exact: true });
     }

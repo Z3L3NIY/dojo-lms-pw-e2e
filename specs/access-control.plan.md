@@ -78,32 +78,32 @@ The "outsider" (`<outsiderEmail>`) is the test's own new student (`studentApi`),
 
 | ID       | Priority | Scenario name                      | Request | Implemented |
 | -------- | -------- | ---------------------------------- | ------- | ----------- |
-| API-0701 | P1       | Guest can't list all courses       | R01     |             |
-| API-0702 | P1       | Guest can't read a course as admin | R02     |             |
-| API-0703 | P1       | Guest can't read quiz answers      | R03     |             |
-| API-0704 | P1       | Guest can't create a course        | R04     |             |
-| API-0705 | P1       | Guest can't update a course        | R05     |             |
-| API-0706 | P1       | Guest can't delete a course        | R06     |             |
-| API-0707 | P1       | Guest can't add a participant      | R07     |             |
-| API-0708 | P1       | Guest can't revoke access          | R08     |             |
-| API-0709 | P1       | Guest can't review homework        | R09     |             |
-| API-0710 | P1       | Guest can't upload a file          | R10     |             |
-| API-0711 | P1       | Guest can't delete a file          | R11     |             |
-| API-0712 | P1       | Guest can't create a chapter       | R12     |             |
-| API-0713 | P1       | Guest can't update a chapter       | R13     |             |
-| API-0714 | P1       | Guest can't delete a chapter       | R14     |             |
-| API-0715 | P1       | Guest can't reorder chapters       | R15     |             |
-| API-0716 | P1       | Guest can't create an exercise     | R16     |             |
-| API-0717 | P1       | Guest can't update an exercise     | R17     |             |
-| API-0718 | P1       | Guest can't delete an exercise     | R18     |             |
-| API-0719 | P1       | Guest can't reorder exercises      | R19     |             |
-| API-0720 | P1       | Guest can't delete a user          | R20     |             |
-| API-0721 | P1       | Guest can't enrol                  | R21     |             |
-| API-0722 | P1       | Guest can't read a lesson          | R22     |             |
-| API-0723 | P1       | Guest can't download a file        | R23     |             |
-| API-0724 | P1       | Guest can't mark a chapter as read | R24     |             |
-| API-0725 | P1       | Guest can't answer a quiz          | R25     |             |
-| API-0726 | P1       | Guest can't send homework          | R26     |             |
+| API-0701 | P1       | Guest can't list all courses       | R01     | yes         |
+| API-0702 | P1       | Guest can't read a course as admin | R02     | yes         |
+| API-0703 | P1       | Guest can't read quiz answers      | R03     | yes         |
+| API-0704 | P1       | Guest can't create a course        | R04     | yes         |
+| API-0705 | P1       | Guest can't update a course        | R05     | yes         |
+| API-0706 | P1       | Guest can't delete a course        | R06     | yes         |
+| API-0707 | P1       | Guest can't add a participant      | R07     | yes         |
+| API-0708 | P1       | Guest can't revoke access          | R08     | yes         |
+| API-0709 | P1       | Guest can't review homework        | R09     | yes         |
+| API-0710 | P1       | Guest can't upload a file          | R10     | yes         |
+| API-0711 | P1       | Guest can't delete a file          | R11     | yes         |
+| API-0712 | P1       | Guest can't create a chapter       | R12     | yes         |
+| API-0713 | P1       | Guest can't update a chapter       | R13     | yes         |
+| API-0714 | P1       | Guest can't delete a chapter       | R14     | yes         |
+| API-0715 | P1       | Guest can't reorder chapters       | R15     | yes         |
+| API-0716 | P1       | Guest can't create an exercise     | R16     | yes         |
+| API-0717 | P1       | Guest can't update an exercise     | R17     | yes         |
+| API-0718 | P1       | Guest can't delete an exercise     | R18     | yes         |
+| API-0719 | P1       | Guest can't reorder exercises      | R19     | yes         |
+| API-0720 | P1       | Guest can't delete a user          | R20     | yes         |
+| API-0721 | P1       | Guest can't enrol                  | R21     | yes         |
+| API-0722 | P1       | Guest can't read a lesson          | R22     | yes         |
+| API-0723 | P1       | Guest can't download a file        | R23     | yes         |
+| API-0724 | P1       | Guest can't mark a chapter as read | R24     | yes         |
+| API-0725 | P1       | Guest can't answer a quiz          | R25     | yes         |
+| API-0726 | P1       | Guest can't send homework          | R26     | yes         |
 
 #### 1.2. A student gets 403 from every admin endpoint and nothing changes (data-driven)
 
@@ -121,26 +121,26 @@ The "outsider" (`<outsiderEmail>`) is the test's own new student (`studentApi`),
 
 | ID       | Priority | Scenario name                        | Request | Implemented |
 | -------- | -------- | ------------------------------------ | ------- | ----------- |
-| API-0727 | P1       | Student can't list all courses       | R01     |             |
-| API-0728 | P1       | Student can't read a course as admin | R02     |             |
-| API-0729 | P1       | Student can't read quiz answers      | R03     |             |
-| API-0730 | P1       | Student can't create a course        | R04     |             |
-| API-0731 | P1       | Student can't update a course        | R05     |             |
-| API-0732 | P1       | Student can't delete a course        | R06     |             |
-| API-0733 | P1       | Student can't add a participant      | R07     |             |
-| API-0734 | P1       | Student can't revoke access          | R08     |             |
-| API-0735 | P1       | Student can't review homework        | R09     |             |
-| API-0736 | P1       | Student can't upload a file          | R10     |             |
-| API-0737 | P1       | Student can't delete a file          | R11     |             |
-| API-0738 | P1       | Student can't create a chapter       | R12     |             |
-| API-0739 | P1       | Student can't update a chapter       | R13     |             |
-| API-0740 | P1       | Student can't delete a chapter       | R14     |             |
-| API-0741 | P1       | Student can't reorder chapters       | R15     |             |
-| API-0742 | P1       | Student can't create an exercise     | R16     |             |
-| API-0743 | P1       | Student can't update an exercise     | R17     |             |
-| API-0744 | P1       | Student can't delete an exercise     | R18     |             |
-| API-0745 | P1       | Student can't reorder exercises      | R19     |             |
-| API-0746 | P1       | Student can't delete a user          | R20     |             |
+| API-0727 | P1       | Student can't list all courses       | R01     | yes         |
+| API-0728 | P1       | Student can't read a course as admin | R02     | yes         |
+| API-0729 | P1       | Student can't read quiz answers      | R03     | yes         |
+| API-0730 | P1       | Student can't create a course        | R04     | yes         |
+| API-0731 | P1       | Student can't update a course        | R05     | yes         |
+| API-0732 | P1       | Student can't delete a course        | R06     | yes         |
+| API-0733 | P1       | Student can't add a participant      | R07     | yes         |
+| API-0734 | P1       | Student can't revoke access          | R08     | yes         |
+| API-0735 | P1       | Student can't review homework        | R09     | yes         |
+| API-0736 | P1       | Student can't upload a file          | R10     | yes         |
+| API-0737 | P1       | Student can't delete a file          | R11     | yes         |
+| API-0738 | P1       | Student can't create a chapter       | R12     | yes         |
+| API-0739 | P1       | Student can't update a chapter       | R13     | yes         |
+| API-0740 | P1       | Student can't delete a chapter       | R14     | yes         |
+| API-0741 | P1       | Student can't reorder chapters       | R15     | yes         |
+| API-0742 | P1       | Student can't create an exercise     | R16     | yes         |
+| API-0743 | P1       | Student can't update an exercise     | R17     | yes         |
+| API-0744 | P1       | Student can't delete an exercise     | R18     | yes         |
+| API-0745 | P1       | Student can't reorder exercises      | R19     | yes         |
+| API-0746 | P1       | Student can't delete a user          | R20     | yes         |
 
 #### 1.3. A foreign Origin is rejected and nothing changes (data-driven)
 
@@ -158,27 +158,27 @@ The "outsider" (`<outsiderEmail>`) is the test's own new student (`studentApi`),
 
 | ID       | Priority | Scenario name                               | Request | Implemented |
 | -------- | -------- | ------------------------------------------- | ------- | ----------- |
-| API-0747 | P1       | Foreign origin can't create a course        | R04     |             |
-| API-0748 | P1       | Foreign origin can't update a course        | R05     |             |
-| API-0749 | P1       | Foreign origin can't delete a course        | R06     |             |
-| API-0750 | P1       | Foreign origin can't add a participant      | R07     |             |
-| API-0751 | P1       | Foreign origin can't revoke access          | R08     |             |
-| API-0752 | P1       | Foreign origin can't review homework        | R09     |             |
-| API-0753 | P1       | Foreign origin can't upload a file          | R10     |             |
-| API-0754 | P1       | Foreign origin can't delete a file          | R11     |             |
-| API-0755 | P1       | Foreign origin can't create a chapter       | R12     |             |
-| API-0756 | P1       | Foreign origin can't update a chapter       | R13     |             |
-| API-0757 | P1       | Foreign origin can't delete a chapter       | R14     |             |
-| API-0758 | P1       | Foreign origin can't reorder chapters       | R15     |             |
-| API-0759 | P1       | Foreign origin can't create an exercise     | R16     |             |
-| API-0760 | P1       | Foreign origin can't update an exercise     | R17     |             |
-| API-0761 | P1       | Foreign origin can't delete an exercise     | R18     |             |
-| API-0762 | P1       | Foreign origin can't reorder exercises      | R19     |             |
-| API-0763 | P1       | Foreign origin can't delete a user          | R20     |             |
-| API-0764 | P1       | Foreign origin can't enrol                  | R21     |             |
-| API-0765 | P1       | Foreign origin can't mark a chapter as read | R24     |             |
-| API-0766 | P1       | Foreign origin can't answer a quiz          | R25     |             |
-| API-0767 | P1       | Foreign origin can't send homework          | R26     |             |
+| API-0747 | P1       | Foreign origin can't create a course        | R04     | yes         |
+| API-0748 | P1       | Foreign origin can't update a course        | R05     | yes         |
+| API-0749 | P1       | Foreign origin can't delete a course        | R06     | yes         |
+| API-0750 | P1       | Foreign origin can't add a participant      | R07     | yes         |
+| API-0751 | P1       | Foreign origin can't revoke access          | R08     | yes         |
+| API-0752 | P1       | Foreign origin can't review homework        | R09     | yes         |
+| API-0753 | P1       | Foreign origin can't upload a file          | R10     | yes         |
+| API-0754 | P1       | Foreign origin can't delete a file          | R11     | yes         |
+| API-0755 | P1       | Foreign origin can't create a chapter       | R12     | yes         |
+| API-0756 | P1       | Foreign origin can't update a chapter       | R13     | yes         |
+| API-0757 | P1       | Foreign origin can't delete a chapter       | R14     | yes         |
+| API-0758 | P1       | Foreign origin can't reorder chapters       | R15     | yes         |
+| API-0759 | P1       | Foreign origin can't create an exercise     | R16     | yes         |
+| API-0760 | P1       | Foreign origin can't update an exercise     | R17     | yes         |
+| API-0761 | P1       | Foreign origin can't delete an exercise     | R18     | yes         |
+| API-0762 | P1       | Foreign origin can't reorder exercises      | R19     | yes         |
+| API-0763 | P1       | Foreign origin can't delete a user          | R20     | yes         |
+| API-0764 | P1       | Foreign origin can't enrol                  | R21     | yes         |
+| API-0765 | P1       | Foreign origin can't mark a chapter as read | R24     | yes         |
+| API-0766 | P1       | Foreign origin can't answer a quiz          | R25     | yes         |
+| API-0767 | P1       | Foreign origin can't send homework          | R26     | yes         |
 
 #### 1.4. A request without Origin is rejected and nothing changes (data-driven)
 
@@ -196,10 +196,10 @@ The "outsider" (`<outsiderEmail>`) is the test's own new student (`studentApi`),
 
 | ID       | Priority | Scenario name                                 | Request | Implemented |
 | -------- | -------- | --------------------------------------------- | ------- | ----------- |
-| API-0768 | P2       | Request without Origin can't create a course  | R04     |             |
-| API-0769 | P2       | Request without Origin can't delete a course  | R06     |             |
-| API-0770 | P2       | Request without Origin can't upload a file    | R10     |             |
-| API-0771 | P2       | Request without Origin can't update a chapter | R13     |             |
+| API-0768 | P2       | Request without Origin can't create a course  | R04     | yes         |
+| API-0769 | P2       | Request without Origin can't delete a course  | R06     | yes         |
+| API-0770 | P2       | Request without Origin can't upload a file    | R10     | yes         |
+| API-0771 | P2       | Request without Origin can't update a chapter | R13     | yes         |
 
 #### 1.5. Sign-up, sign-in and sign-out need the app's Origin (data-driven)
 
@@ -222,8 +222,8 @@ The "outsider" (`<outsiderEmail>`) is the test's own new student (`studentApi`),
 
 | ID       | Priority | Scenario name                           | Origin header          | Implemented |
 | -------- | -------- | --------------------------------------- | ---------------------- | ----------- |
-| API-0772 | P2       | Foreign origin can't sign up, in or out | `https://evil.example` |             |
-| API-0773 | P2       | Missing Origin can't sign up, in or out | no `Origin` header     |             |
+| API-0772 | P2       | Foreign origin can't sign up, in or out | `https://evil.example` | yes         |
+| API-0773 | P2       | Missing Origin can't sign up, in or out | no `Origin` header     | yes         |
 
 ### 2. Lessons and files are closed to an unenrolled student
 
@@ -247,12 +247,12 @@ The "outsider" (`<outsiderEmail>`) is the test's own new student (`studentApi`),
 
 | ID       | Priority | Scenario name                                   | Request                                                                        | Body                                                       | Implemented |
 | -------- | -------- | ----------------------------------------------- | ------------------------------------------------------------------------------ | ---------------------------------------------------------- | ----------- |
-| API-0774 | P1       | Unenrolled student can't read a lesson          | `GET /api/courses/<courseId>/chapters/<chapterId>`                             | none                                                       |             |
-| API-0775 | P1       | Unenrolled student can't download a course file | `GET /api/courses/<courseId>/attachments/<fileId>`                             | none                                                       |             |
-| API-0776 | P1       | Unenrolled student can't mark a chapter as read | `POST /api/courses/<courseId>/chapters/<chapterId>/progress`                   | `{"done":true}`                                            |             |
-| API-0777 | P1       | Unenrolled student can't answer a quiz          | `POST /api/courses/<courseId>/chapters/<chapterId>/exercises/<quizId>/attempt` | `{"answer":0}`                                             |             |
-| API-0778 | P1       | Unenrolled student can't send a code result     | `POST /api/courses/<courseId>/chapters/<chapterId>/exercises/<codeId>/attempt` | `{"code":"function solve(a) { return a; }","passed":true}` |             |
-| API-0779 | P1       | Unenrolled student can't send homework          | `POST /api/courses/<courseId>/chapters/<chapterId>/homework`                   | `{"content":"Друга відповідь"}`                            |             |
+| API-0774 | P1       | Unenrolled student can't read a lesson          | `GET /api/courses/<courseId>/chapters/<chapterId>`                             | none                                                       | yes         |
+| API-0775 | P1       | Unenrolled student can't download a course file | `GET /api/courses/<courseId>/attachments/<fileId>`                             | none                                                       | yes         |
+| API-0776 | P1       | Unenrolled student can't mark a chapter as read | `POST /api/courses/<courseId>/chapters/<chapterId>/progress`                   | `{"done":true}`                                            | yes         |
+| API-0777 | P1       | Unenrolled student can't answer a quiz          | `POST /api/courses/<courseId>/chapters/<chapterId>/exercises/<quizId>/attempt` | `{"answer":0}`                                             | yes         |
+| API-0778 | P1       | Unenrolled student can't send a code result     | `POST /api/courses/<courseId>/chapters/<chapterId>/exercises/<codeId>/attempt` | `{"code":"function solve(a) { return a; }","passed":true}` | yes         |
+| API-0779 | P1       | Unenrolled student can't send homework          | `POST /api/courses/<courseId>/chapters/<chapterId>/homework`                   | `{"content":"Друга відповідь"}`                            | yes         |
 
 ### 3. Resources of another course
 
@@ -276,12 +276,12 @@ The "outsider" (`<outsiderEmail>`) is the test's own new student (`studentApi`),
 
 | ID       | Priority | Scenario name                                    | Request                                                          | Body                            | Through B                                                        | Error                | Implemented |
 | -------- | -------- | ------------------------------------------------ | ---------------------------------------------------------------- | ------------------------------- | ---------------------------------------------------------------- | -------------------- | ----------- |
-| API-0780 | P1       | Another course's lesson isn't found              | `GET /api/courses/<A>/chapters/<chB>`                            | none                            | `GET /api/courses/<B>/chapters/<chB>`                            | `Розділ не знайдено` |             |
-| API-0781 | P1       | Another course's file can't be downloaded        | `GET /api/courses/<A>/attachments/<fileB>`                       | none                            | `GET /api/courses/<B>/attachments/<fileB>`                       | `Файл не знайдено`   |             |
-| API-0782 | P1       | Another course's chapter can't be marked as read | `POST /api/courses/<A>/chapters/<chB>/progress`                  | `{"done":true}`                 | `POST /api/courses/<B>/chapters/<chB>/progress`                  | `Розділ не знайдено` |             |
-| API-0783 | P1       | Another course's chapter takes no attempt        | `POST /api/courses/<A>/chapters/<chB>/exercises/<quizB>/attempt` | `{"answer":0}`                  | `POST /api/courses/<B>/chapters/<chB>/exercises/<quizB>/attempt` | `Розділ не знайдено` |             |
-| API-0784 | P1       | Another course's exercise takes no attempt       | `POST /api/courses/<A>/chapters/<chA>/exercises/<quizB>/attempt` | `{"answer":0}`                  | `POST /api/courses/<B>/chapters/<chB>/exercises/<quizB>/attempt` | `Вправу не знайдено` |             |
-| API-0785 | P1       | Another course's chapter takes no homework       | `POST /api/courses/<A>/chapters/<chB>/homework`                  | `{"content":"Друга відповідь"}` | `POST /api/courses/<B>/chapters/<chB>/homework`                  | `Розділ не знайдено` |             |
+| API-0780 | P1       | Another course's lesson isn't found              | `GET /api/courses/<A>/chapters/<chB>`                            | none                            | `GET /api/courses/<B>/chapters/<chB>`                            | `Розділ не знайдено` | yes         |
+| API-0781 | P1       | Another course's file can't be downloaded        | `GET /api/courses/<A>/attachments/<fileB>`                       | none                            | `GET /api/courses/<B>/attachments/<fileB>`                       | `Файл не знайдено`   | yes         |
+| API-0782 | P1       | Another course's chapter can't be marked as read | `POST /api/courses/<A>/chapters/<chB>/progress`                  | `{"done":true}`                 | `POST /api/courses/<B>/chapters/<chB>/progress`                  | `Розділ не знайдено` | yes         |
+| API-0783 | P1       | Another course's chapter takes no attempt        | `POST /api/courses/<A>/chapters/<chB>/exercises/<quizB>/attempt` | `{"answer":0}`                  | `POST /api/courses/<B>/chapters/<chB>/exercises/<quizB>/attempt` | `Розділ не знайдено` | yes         |
+| API-0784 | P1       | Another course's exercise takes no attempt       | `POST /api/courses/<A>/chapters/<chA>/exercises/<quizB>/attempt` | `{"answer":0}`                  | `POST /api/courses/<B>/chapters/<chB>/exercises/<quizB>/attempt` | `Вправу не знайдено` | yes         |
+| API-0785 | P1       | Another course's chapter takes no homework       | `POST /api/courses/<A>/chapters/<chB>/homework`                  | `{"content":"Друга відповідь"}` | `POST /api/courses/<B>/chapters/<chB>/homework`                  | `Розділ не знайдено` | yes         |
 
 #### 3.2. The admin can't change course B through course A's URL (data-driven)
 
@@ -299,19 +299,20 @@ The "outsider" (`<outsiderEmail>`) is the test's own new student (`studentApi`),
 
 | ID       | Priority | Scenario name                                 | Request                                                    | Body                                                                                                          | Through B                                                  | Error                | Implemented |
 | -------- | -------- | --------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------------------- | ----------- |
-| API-0786 | P1       | Admin read finds no chapter of another course | `GET /api/admin/courses/<A>/chapters/<chB>`                | none                                                                                                          | `GET /api/admin/courses/<B>/chapters/<chB>`                | `Розділ не знайдено` |             |
-| API-0787 | P1       | Another course's chapter can't be updated     | `PATCH /api/courses/<A>/chapters/<chB>`                    | `{"title":"Змінений розділ","notes":"Changed","video_url":"","homework":"Домашнє завдання","published":true}` | `PATCH /api/courses/<B>/chapters/<chB>`                    | `Розділ не знайдено` |             |
-| API-0788 | P1       | Another course's chapter can't be deleted     | `DELETE /api/courses/<A>/chapters/<chB>`                   | none                                                                                                          | `DELETE /api/courses/<B>/chapters/<chB>`                   | `Розділ не знайдено` |             |
-| API-0789 | P1       | Another course's chapter gets no exercise     | `POST /api/courses/<A>/chapters/<chB>/exercises`           | `{"title":"Нова вправа","kind":"QUIZ","prompt":"?","options":["1","2"],"answer":0}`                           | `POST /api/courses/<B>/chapters/<chB>/exercises`           | `Розділ не знайдено` |             |
-| API-0790 | P1       | Another course's exercise can't be updated    | `PATCH /api/courses/<A>/chapters/<chA>/exercises/<quizB>`  | `{"title":"Змінений квіз","kind":"QUIZ","prompt":"?","options":["1","2"],"answer":1}`                         | `PATCH /api/courses/<B>/chapters/<chB>/exercises/<quizB>`  | `Вправу не знайдено` |             |
-| API-0791 | P1       | Another course's exercise can't be deleted    | `DELETE /api/courses/<A>/chapters/<chA>/exercises/<quizB>` | none                                                                                                          | `DELETE /api/courses/<B>/chapters/<chB>/exercises/<quizB>` | `Вправу не знайдено` |             |
-| API-0792 | P1       | Another course's exercises can't be reordered | `POST /api/courses/<A>/chapters/<chB>/exercises/reorder`   | `{"ids":["<codeB>","<quizB>"]}`                                                                               | `POST /api/courses/<B>/chapters/<chB>/exercises/reorder`   | `Розділ не знайдено` |             |
-| API-0793 | P1       | Another course's file can't be deleted        | `DELETE /api/courses/<A>/attachments/<fileB>`              | none                                                                                                          | `DELETE /api/courses/<B>/attachments/<fileB>`              | `Файл не знайдено`   |             |
-| API-0794 | P1       | Another course's homework can't be reviewed   | `PATCH /api/courses/<A>/reviews/<submissionB>`             | `{"status":"ACCEPTED","feedback":""}`                                                                         | `PATCH /api/courses/<B>/reviews/<submissionB>`             | `Роботу не знайдено` |             |
+| API-0786 | P1       | Admin read finds no chapter of another course | `GET /api/admin/courses/<A>/chapters/<chB>`                | none                                                                                                          | `GET /api/admin/courses/<B>/chapters/<chB>`                | `Розділ не знайдено` | yes         |
+| API-0787 | P1       | Another course's chapter can't be updated     | `PATCH /api/courses/<A>/chapters/<chB>`                    | `{"title":"Змінений розділ","notes":"Changed","video_url":"","homework":"Домашнє завдання","published":true}` | `PATCH /api/courses/<B>/chapters/<chB>`                    | `Розділ не знайдено` | yes         |
+| API-0788 | P1       | Another course's chapter can't be deleted     | `DELETE /api/courses/<A>/chapters/<chB>`                   | none                                                                                                          | `DELETE /api/courses/<B>/chapters/<chB>`                   | `Розділ не знайдено` | yes         |
+| API-0789 | P1       | Another course's chapter gets no exercise     | `POST /api/courses/<A>/chapters/<chB>/exercises`           | `{"title":"Нова вправа","kind":"QUIZ","prompt":"?","options":["1","2"],"answer":0}`                           | `POST /api/courses/<B>/chapters/<chB>/exercises`           | `Розділ не знайдено` | yes         |
+| API-0790 | P1       | Another course's exercise can't be updated    | `PATCH /api/courses/<A>/chapters/<chA>/exercises/<quizB>`  | `{"title":"Змінений квіз","kind":"QUIZ","prompt":"?","options":["1","2"],"answer":1}`                         | `PATCH /api/courses/<B>/chapters/<chB>/exercises/<quizB>`  | `Вправу не знайдено` | yes         |
+| API-0791 | P1       | Another course's exercise can't be deleted    | `DELETE /api/courses/<A>/chapters/<chA>/exercises/<quizB>` | none                                                                                                          | `DELETE /api/courses/<B>/chapters/<chB>/exercises/<quizB>` | `Вправу не знайдено` | yes         |
+| API-0792 | P1       | Another course's exercises can't be reordered | `POST /api/courses/<A>/chapters/<chB>/exercises/reorder`   | `{"ids":["<codeB>","<quizB>"]}`                                                                               | `POST /api/courses/<B>/chapters/<chB>/exercises/reorder`   | `Розділ не знайдено` | yes         |
+| API-0793 | P1       | Another course's file can't be deleted        | `DELETE /api/courses/<A>/attachments/<fileB>`              | none                                                                                                          | `DELETE /api/courses/<B>/attachments/<fileB>`              | `Файл не знайдено`   | yes         |
+| API-0794 | P1       | Another course's homework can't be reviewed   | `PATCH /api/courses/<A>/reviews/<submissionB>`             | `{"status":"ACCEPTED","feedback":""}`                                                                         | `PATCH /api/courses/<B>/reviews/<submissionB>`             | `Роботу не знайдено` | yes         |
 
 #### 3.3. [API-0795] Reordering rejects a chapter or exercise of another course
 
 **Priority:** P3
+**Implemented:** yes
 **Setup:** courses A and B; in A's chapter `<chA>` a quiz `<quizA>` as well. All created by the admin through the API.
 
 **Steps:**
@@ -346,8 +347,8 @@ The "outsider" (`<outsiderEmail>`) is the test's own new student (`studentApi`),
 
 | ID       | Priority | Scenario name                                 | Sender      | Implemented |
 | -------- | -------- | --------------------------------------------- | ----------- | ----------- |
-| API-0796 | P1       | Guest gets no exercises or files of a course  | guest       |             |
-| API-0797 | P1       | Unenrolled student gets no exercises or files | new student |             |
+| API-0796 | P1       | Guest gets no exercises or files of a course  | guest       | yes         |
+| API-0797 | P1       | Unenrolled student gets no exercises or files | new student | yes         |
 
 ### 5. The admin uses a lesson without enrolling
 
@@ -359,6 +360,7 @@ The "outsider" (`<outsiderEmail>`) is the test's own new student (`studentApi`),
 #### 5.1. [API-0798] Admin reads and completes a draft lesson of a draft course
 
 **Priority:** P2
+**Implemented:** yes
 **Setup:** the admin creates through the API a draft course with a unique title and a draft chapter with the homework `Домашнє завдання`; in it a quiz (options `А`, `Б`, answer `0`); a file `material.txt` with the content `material`.
 
 **Steps:**
@@ -395,13 +397,13 @@ The "outsider" (`<outsiderEmail>`) is the test's own new student (`studentApi`),
 
 | ID       | Priority | Scenario name                                         | Route                                            | Implemented |
 | -------- | -------- | ----------------------------------------------------- | ------------------------------------------------ | ----------- |
-| E2E-0701 | P1       | Guest is sent from a lesson to sign in                | `/learn/<courseId>/<chapterId>`                  |             |
-| E2E-0702 | P1       | Guest is sent from course management to sign in       | `/admin/courses`                                 |             |
-| E2E-0703 | P1       | Guest is sent from an admin course page to sign in    | `/admin/courses/<courseId>`                      |             |
-| E2E-0704 | P1       | Guest is sent from an admin chapter page to sign in   | `/admin/courses/<courseId>/chapters/<chapterId>` |             |
-| E2E-0705 | P2       | Guest is sent from /admin to sign in                  | `/admin`                                         |             |
-| E2E-0706 | P2       | Guest is sent from a draft chapter to sign in         | `/learn/<courseId>/<draftChapterId>`             |             |
-| E2E-0707 | P2       | Guest is sent from a draft course's lesson to sign in | `/learn/<draftCourseId>/<draftCourseChapterId>`  |             |
+| E2E-0701 | P1       | Guest is sent from a lesson to sign in                | `/learn/<courseId>/<chapterId>`                  | yes         |
+| E2E-0702 | P1       | Guest is sent from course management to sign in       | `/admin/courses`                                 | yes         |
+| E2E-0703 | P1       | Guest is sent from an admin course page to sign in    | `/admin/courses/<courseId>`                      | yes         |
+| E2E-0704 | P1       | Guest is sent from an admin chapter page to sign in   | `/admin/courses/<courseId>/chapters/<chapterId>` | yes         |
+| E2E-0705 | P2       | Guest is sent from /admin to sign in                  | `/admin`                                         | yes         |
+| E2E-0706 | P2       | Guest is sent from a draft chapter to sign in         | `/learn/<courseId>/<draftChapterId>`             | yes         |
+| E2E-0707 | P2       | Guest is sent from a draft course's lesson to sign in | `/learn/<draftCourseId>/<draftCourseChapterId>`  | yes         |
 
 ### 7. Student is turned away from closed pages
 
@@ -422,10 +424,10 @@ The "outsider" (`<outsiderEmail>`) is the test's own new student (`studentApi`),
 
 | ID       | Priority | Scenario name                                           | Route                                            | Implemented |
 | -------- | -------- | ------------------------------------------------------- | ------------------------------------------------ | ----------- |
-| E2E-0708 | P1       | Student is sent from course management to dashboard     | `/admin/courses`                                 |             |
-| E2E-0709 | P1       | Student is sent from an admin course page to dashboard  | `/admin/courses/<courseId>`                      |             |
-| E2E-0710 | P1       | Student is sent from an admin chapter page to dashboard | `/admin/courses/<courseId>/chapters/<chapterId>` |             |
-| E2E-0711 | P2       | Student is sent from /admin to the dashboard            | `/admin`                                         |             |
+| E2E-0708 | P1       | Student is sent from course management to dashboard     | `/admin/courses`                                 | yes         |
+| E2E-0709 | P1       | Student is sent from an admin course page to dashboard  | `/admin/courses/<courseId>`                      | yes         |
+| E2E-0710 | P1       | Student is sent from an admin chapter page to dashboard | `/admin/courses/<courseId>/chapters/<chapterId>` | yes         |
+| E2E-0711 | P2       | Student is sent from /admin to the dashboard            | `/admin`                                         | yes         |
 
 #### 7.2. An unenrolled student who opens a lesson lands on the catalog (data-driven)
 
@@ -439,8 +441,8 @@ The "outsider" (`<outsiderEmail>`) is the test's own new student (`studentApi`),
 
 | ID       | Priority | Scenario name                                       | Route                                | Implemented |
 | -------- | -------- | --------------------------------------------------- | ------------------------------------ | ----------- |
-| E2E-0712 | P1       | Unenrolled student is sent from a lesson to catalog | `/learn/<courseId>/<chapterId>`      |             |
-| E2E-0713 | P2       | Unenrolled student is sent from a draft chapter     | `/learn/<courseId>/<draftChapterId>` |             |
+| E2E-0712 | P1       | Unenrolled student is sent from a lesson to catalog | `/learn/<courseId>/<chapterId>`      | yes         |
+| E2E-0713 | P2       | Unenrolled student is sent from a draft chapter     | `/learn/<courseId>/<draftChapterId>` | yes         |
 
 ### 8. Admin opens any lesson
 
@@ -461,9 +463,9 @@ The "outsider" (`<outsiderEmail>`) is the test's own new student (`studentApi`),
 
 | ID       | Priority | Scenario name                                    | Course    | Chapter   | Implemented |
 | -------- | -------- | ------------------------------------------------ | --------- | --------- | ----------- |
-| E2E-0714 | P2       | Admin opens a published lesson without enrolling | published | published |             |
-| E2E-0715 | P2       | Admin opens a draft chapter                      | published | draft     |             |
-| E2E-0716 | P2       | Admin opens a lesson of a draft course           | draft     | published |             |
+| E2E-0714 | P2       | Admin opens a published lesson without enrolling | published | published | yes         |
+| E2E-0715 | P2       | Admin opens a draft chapter                      | published | draft     | yes         |
+| E2E-0716 | P2       | Admin opens a lesson of a draft course           | draft     | published | yes         |
 
 ## Findings
 

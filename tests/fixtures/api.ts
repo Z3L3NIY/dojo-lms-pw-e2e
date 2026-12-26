@@ -1,8 +1,11 @@
 import { request, type APIRequestContext } from "@playwright/test";
 import {
+    AttachmentController,
     ChapterController,
     CourseController,
     EnrolmentController,
+    ExerciseController,
+    HomeworkController,
     UserController,
     type Credentials,
 } from "@api";
@@ -17,6 +20,9 @@ const createControllers = (context: APIRequestContext) => ({
     courses: new CourseController(context),
     enrolments: new EnrolmentController(context),
     chapters: new ChapterController(context),
+    exercises: new ExerciseController(context),
+    homework: new HomeworkController(context),
+    attachments: new AttachmentController(context),
 });
 
 /** All controllers, sharing one session. */
