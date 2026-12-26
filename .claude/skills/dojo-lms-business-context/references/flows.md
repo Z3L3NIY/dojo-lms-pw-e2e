@@ -145,20 +145,26 @@ Right: `✓ Правильно!` Wrong: `Відповідь неправильн
 
 **JavaScript**: textbox `JavaScript` with the starter code; button `Запустити тести`. For `Сума двох чисел`:
 
-| Code                      | Role     | Text                                                   |
-| ------------------------- | -------- | ------------------------------------------------------ |
-| `return a + b`            | `status` | `✓ Тест 1`, `✓ Тест 2`, `✓ Тест 3`, one per line       |
-| `return a - b`            | `status` | `✗ Тест 1: очікується 5, отримано -1` … `✓ Тест 3`     |
-| Starter code, unchanged   | `status` | `✗ Тест 1: очікується 5, отримано undefined` …         |
-| No `solve`                | `alert`  | `Оголосіть функцію solve`                              |
-| Syntax error              | `alert`  | the browser's own text, e.g. `Unexpected token ';'`    |
-| `throw new Error("boom")` | `alert`  | `boom`                                                 |
-| `while (true) {}`         | `alert`  | `Час виконання перевищено (5 секунд)`, after about 5 s |
+| Code                          | Role     | Text                                                   |
+| ----------------------------- | -------- | ------------------------------------------------------ |
+| `return a + b`                | `status` | `✓ Тест 1`, `✓ Тест 2`, `✓ Тест 3`, one per line       |
+| `return a - b`                | `status` | `✗ Тест 1: очікується 5, отримано -1` … `✓ Тест 3`     |
+| Starter code, unchanged       | `status` | `✗ Тест 1: очікується 5, отримано undefined` …         |
+| No `solve`                    | `alert`  | `Оголосіть функцію solve`                              |
+| Syntax error                  | `alert`  | the browser's own text, e.g. `Unexpected token ';'`    |
+| `throw new Error("boom")`     | `alert`  | `boom`                                                 |
+| `throw "plain"`               | `alert`  | `Помилка виконання`                                    |
+| `//` comment on the last line | `alert`  | `Оголосіть функцію solve` ([bug B3](known-issues.md))  |
+| `while (true) {}`             | `alert`  | `Час виконання перевищено (5 секунд)`, after about 5 s |
 
-- `const solve = (a, b) => …` works too. `solve` may be async (source).
-- Values are compared as JSON: types and array order matter, object key order doesn't.
+- `const solve = (a, b) => …` works too. `solve` may be async; the wait counts towards the 5 seconds.
+- Values are compared as JSON: types and array order matter, object key order doesn't. `NaN` and `Infinity` count as
+  `null`.
+- After a reload the last submitted code or quiz choice is back, right or wrong, without its result message.
+- The textbox holds 20 000 characters. Longer input is cut without a message (documented).
 - When the code ends in an `alert`, nothing is sent to the server, so that code isn't saved.
-- Student code has no network, page or storage access: `fetch` fails, `document` and `localStorage` are undefined.
+- Student code has no network, page or storage access: `fetch` fails, `document` and `localStorage` are undefined. A
+  blocked `fetch` logs no console error, but Playwright sees it as a failed request (`csp`).
 - Syntax error texts come from the browser engine: match them loosely.
 
 ## Homework

@@ -1,7 +1,8 @@
 # Known issues and quirks
 
-Observed 2026-12-23; B2, Q10 and Q12 on 2026-12-25. **B** = confirmed app bug: contradicts the docs, and the user has
-confirmed it. **Q** = quirk: works as built, or the docs don't say what is right, but it breaks naive tests.
+Observed 2026-12-23; B2, Q10 and Q12 on 2026-12-25; B3 on 2026-12-26. **B** = confirmed app bug:
+contradicts the docs, and the user has confirmed it. **Q** = quirk: works as built, or the docs don't say what is
+right, but it breaks naive tests.
 
 For a B item, write the test for the **documented** behaviour and mark it `test.fail()` with a comment naming the item.
 Never assert the buggy behaviour as correct. When the app fixes it, the test starts to pass and Playwright reports that:
@@ -27,6 +28,15 @@ in:
 - password: `Не більше 128 символів: password`
 
 While the bug exists, a sign-up test creates a user: register it for cleanup.
+
+## B3. A solution that ends with a line comment is reported as having no `solve`
+
+If the last line of the code has a `//` comment, on its own line or after the function, the exercise shows the alert
+`Оголосіть функцію solve`. Nothing is run or saved. The cause is in `public/code-runner.html`: it appends its own code to
+that line, so the comment swallows it (source).
+
+Expected (`exercises.md` §JavaScript-задача, `lms.md` §Результат перевірки вправ): `solve` is declared, so it is run and
+its results are shown. In all other tests, don't end the code with a `//` comment.
 
 ## Q1. Extra `alert` on every page
 
