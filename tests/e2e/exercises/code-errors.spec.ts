@@ -1,7 +1,6 @@
 // plan: specs/exercises.plan.md
-import { messages } from "@data";
+import { messages, quizExercise, sumExercise } from "@data";
 import { expect, test } from "@fixtures";
-import { quizExercise, sumExercise } from "./exercises.data";
 
 const zeroSum = "function solve(a, b) { return 0; }";
 const zeroSumStatus = "✗ Тест 1: очікується 5, отримано 0";

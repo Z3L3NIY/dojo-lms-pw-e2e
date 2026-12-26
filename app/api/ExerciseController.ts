@@ -1,6 +1,6 @@
 import type { APIResponse } from "@playwright/test";
 import { BaseController, type RequestOptions } from "./BaseController";
-import type { ExerciseData } from "./ExerciseController.types";
+import type { AttemptData, ExerciseData } from "./ExerciseController.types";
 
 export class ExerciseController extends BaseController {
     /** Adds the exercise as the chapter's last one and returns its ID. */
@@ -74,6 +74,24 @@ export class ExerciseController extends BaseController {
             { data },
             options,
         );
+    }
+
+    /** Sends the signed-in user's attempt and returns whether it passed. */
+    async attemptExercise(
+        courseId: string,
+        chapterId: string,
+        exerciseId: string,
+        data: AttemptData,
+    ): Promise<boolean> {
+        const response = await this.attemptExerciseRequest(
+            courseId,
+            chapterId,
+            exerciseId,
+            data,
+        );
+        await this.checkStatus(response, 200);
+        const { passed } = (await response.json()) as { passed: boolean };
+        return passed;
     }
 
     /** A quiz takes `{answer}`, a code exercise `{code, passed}`. */

@@ -16,6 +16,7 @@ The dashboard `/dashboard`, `Моє навчання` [My learning], is a studen
 #### 1.1. [E2E-1001] Dashboard shows each enrolled course with its own progress
 
 **Priority:** P1
+**Implemented:** yes
 **Setup:** three published courses whose chapters have only notes. Course A has one chapter, course B has three, course C has one. The student is enrolled in A and B, not in C. Through the API, the student marks the chapter of A and the first chapter of B as read.
 
 **Steps:**
@@ -28,6 +29,7 @@ The dashboard `/dashboard`, `Моє навчання` [My learning], is a studen
 #### 1.2. [E2E-1002] A course without published chapters stays at 0%
 
 **Priority:** P2
+**Implemented:** yes
 **Setup:** a published course whose only chapter is a draft; the student is enrolled.
 
 **Steps:**
@@ -41,6 +43,7 @@ The dashboard `/dashboard`, `Моє навчання` [My learning], is a studen
 #### 1.3. [E2E-1003] New student sees an empty dashboard with a link to the catalog
 
 **Priority:** P3
+**Implemented:** yes
 
 **Steps:**
 
@@ -73,13 +76,13 @@ The dashboard `/dashboard`, `Моє навчання` [My learning], is a studen
 
 | ID       | Priority | Scenario name                                                      | `Перший` | `Другий`    | `Третій`  | Counter                     | Target   | Implemented |
 | -------- | -------- | ------------------------------------------------------------------ | -------- | ----------- | --------- | --------------------------- | -------- | ----------- |
-| E2E-1004 | P1       | Continue opens the first unread chapter                            | done     | not read    | untouched | `Завершено розділів: 1 / 3` | `Другий` |             |
-| E2E-1005 | P2       | Continue opens a chapter with a quiz that isn't passed             | done     | quiz wrong  | untouched | `Завершено розділів: 1 / 3` | `Другий` |             |
-| E2E-1006 | P2       | Continue opens a chapter whose homework isn't sent                 | done     | no homework | untouched | `Завершено розділів: 1 / 3` | `Другий` |             |
-| E2E-1007 | P2       | Continue opens a chapter whose homework is returned                | done     | returned    | untouched | `Завершено розділів: 1 / 3` | `Другий` |             |
-| E2E-1008 | P2       | Continue skips a chapter that only waits for a review              | pending  | done        | untouched | `Завершено розділів: 1 / 3` | `Третій` |             |
-| E2E-1009 | P2       | Continue opens the chapter that waits for a review if nothing else | done     | pending     | done      | `Завершено розділів: 2 / 3` | `Другий` |             |
-| E2E-1010 | P2       | Continue opens the first chapter of a completed course             | done     | done        | done      | `Завершено розділів: 3 / 3` | `Перший` |             |
+| E2E-1004 | P1       | Continue opens the first unread chapter                            | done     | not read    | untouched | `Завершено розділів: 1 / 3` | `Другий` | yes         |
+| E2E-1005 | P2       | Continue opens a chapter with a quiz that isn't passed             | done     | quiz wrong  | untouched | `Завершено розділів: 1 / 3` | `Другий` | yes         |
+| E2E-1006 | P2       | Continue opens a chapter whose homework isn't sent                 | done     | no homework | untouched | `Завершено розділів: 1 / 3` | `Другий` | yes         |
+| E2E-1007 | P2       | Continue opens a chapter whose homework is returned                | done     | returned    | untouched | `Завершено розділів: 1 / 3` | `Другий` | yes         |
+| E2E-1008 | P2       | Continue skips a chapter that only waits for a review              | pending  | done        | untouched | `Завершено розділів: 1 / 3` | `Третій` | yes         |
+| E2E-1009 | P2       | Continue opens the chapter that waits for a review if nothing else | done     | pending     | done      | `Завершено розділів: 2 / 3` | `Другий` | yes         |
+| E2E-1010 | P2       | Continue opens the first chapter of a completed course             | done     | done        | done      | `Завершено розділів: 3 / 3` | `Перший` | yes         |
 
 ### 3. Completing a chapter
 
@@ -99,18 +102,19 @@ The dashboard `/dashboard`, `Моє навчання` [My learning], is a studen
 
 | ID       | Priority | Scenario name                                             | Read | Quiz  | JavaScript | Homework | Badge       | Counter                     | Percent | Implemented |
 | -------- | -------- | --------------------------------------------------------- | ---- | ----- | ---------- | -------- | ----------- | --------------------------- | ------- | ----------- |
-| E2E-1011 | P1       | Reading alone doesn't complete a chapter                  | yes  | —     | —          | not sent | `У процесі` | `Завершено розділів: 0 / 1` | `0%`    |             |
-| E2E-1012 | P1       | A read chapter with all work done is complete             | yes  | right | passed     | accepted | `Завершено` | `Завершено розділів: 1 / 1` | `100%`  |             |
-| E2E-1013 | P1       | An unread chapter isn't complete                          | no   | right | passed     | accepted | `У процесі` | `Завершено розділів: 0 / 1` | `0%`    |             |
-| E2E-1014 | P1       | A wrong quiz answer keeps the chapter incomplete          | yes  | wrong | passed     | accepted | `У процесі` | `Завершено розділів: 0 / 1` | `0%`    |             |
-| E2E-1015 | P1       | A failed JavaScript exercise keeps the chapter incomplete | yes  | right | failed     | accepted | `У процесі` | `Завершено розділів: 0 / 1` | `0%`    |             |
-| E2E-1016 | P1       | Homework that isn't sent keeps the chapter incomplete     | yes  | right | passed     | not sent | `У процесі` | `Завершено розділів: 0 / 1` | `0%`    |             |
-| E2E-1017 | P1       | Pending homework keeps the chapter incomplete             | yes  | right | passed     | pending  | `У процесі` | `Завершено розділів: 0 / 1` | `0%`    |             |
-| E2E-1018 | P1       | Returned homework keeps the chapter incomplete            | yes  | right | passed     | returned | `У процесі` | `Завершено розділів: 0 / 1` | `0%`    |             |
+| E2E-1011 | P1       | Reading alone doesn't complete a chapter                  | yes  | —     | —          | not sent | `У процесі` | `Завершено розділів: 0 / 1` | `0%`    | yes         |
+| E2E-1012 | P1       | A read chapter with all work done is complete             | yes  | right | passed     | accepted | `Завершено` | `Завершено розділів: 1 / 1` | `100%`  | yes         |
+| E2E-1013 | P1       | An unread chapter isn't complete                          | no   | right | passed     | accepted | `У процесі` | `Завершено розділів: 0 / 1` | `0%`    | yes         |
+| E2E-1014 | P1       | A wrong quiz answer keeps the chapter incomplete          | yes  | wrong | passed     | accepted | `У процесі` | `Завершено розділів: 0 / 1` | `0%`    | yes         |
+| E2E-1015 | P1       | A failed JavaScript exercise keeps the chapter incomplete | yes  | right | failed     | accepted | `У процесі` | `Завершено розділів: 0 / 1` | `0%`    | yes         |
+| E2E-1016 | P1       | Homework that isn't sent keeps the chapter incomplete     | yes  | right | passed     | not sent | `У процесі` | `Завершено розділів: 0 / 1` | `0%`    | yes         |
+| E2E-1017 | P1       | Pending homework keeps the chapter incomplete             | yes  | right | passed     | pending  | `У процесі` | `Завершено розділів: 0 / 1` | `0%`    | yes         |
+| E2E-1018 | P1       | Returned homework keeps the chapter incomplete            | yes  | right | passed     | returned | `У процесі` | `Завершено розділів: 0 / 1` | `0%`    | yes         |
 
 #### 3.2. [E2E-1019] Homework of only whitespace isn't needed for completion
 
 **Priority:** P2
+**Implemented:** yes
 **Setup:** the chapter has no exercises, and its `homework` is spaces, a tab and a line break (`blankHomework`), saved by the admin through the API.
 
 **Steps:**
@@ -130,6 +134,7 @@ The dashboard `/dashboard`, `Моє навчання` [My learning], is a studen
 #### 4.1. [E2E-1020] Percent follows completed chapters until the course is completed
 
 **Priority:** P1
+**Implemented:** yes
 **Setup:** three published chapters and one draft chapter.
 
 **Steps:**
@@ -147,6 +152,7 @@ The dashboard `/dashboard`, `Моє навчання` [My learning], is a studen
 #### 4.2. [E2E-1021] 199 of 200 chapters show 99%, not a completed course
 
 **Priority:** P2
+**Implemented:** yes
 **Setup:** 200 published chapters; the student has marked 199 of them as read. About 400 API requests: put the repetition in a fixture or helper.
 
 **Steps:**
@@ -167,6 +173,7 @@ The dashboard `/dashboard`, `Моє навчання` [My learning], is a studen
 #### 5.1. [E2E-1022] Publishing a new chapter lowers the progress
 
 **Priority:** P2
+**Implemented:** yes
 **Setup:** one published chapter with only notes, marked as read.
 
 **Steps:**
@@ -181,6 +188,7 @@ The dashboard `/dashboard`, `Моє навчання` [My learning], is a studen
 #### 5.2. [E2E-1023] Adding an exercise lowers the progress until it is passed
 
 **Priority:** P2
+**Implemented:** yes
 **Setup:** two published chapters with only notes, both marked as read.
 
 **Steps:**
@@ -195,6 +203,7 @@ The dashboard `/dashboard`, `Моє навчання` [My learning], is a studen
 #### 5.3. [E2E-1024] Returning accepted homework lowers the progress
 
 **Priority:** P3
+**Implemented:** yes
 **Setup:** one published chapter with homework, marked as read; the student's homework is sent and accepted.
 
 **Steps:**
@@ -207,6 +216,7 @@ The dashboard `/dashboard`, `Моє навчання` [My learning], is a studen
 #### 5.4. [E2E-1025] Undoing the read mark lowers the progress
 
 **Priority:** P3
+**Implemented:** yes
 **Setup:** two published chapters with only notes, both marked as read.
 
 **Steps:**
