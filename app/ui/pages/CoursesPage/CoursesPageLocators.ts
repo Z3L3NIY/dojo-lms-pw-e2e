@@ -7,4 +7,12 @@ export class CoursesPageLocators extends BasePageLocators {
         name: "Курси",
         level: 1,
     });
+    readonly categorySelect: Locator = this.page
+        .getByRole("main")
+        .getByRole("combobox", { name: "Категорія" });
+
+    // One card = one CatalogCourseCard, built by the page's catalogCard(title)
+    readonly courseCards: Locator = this.page
+        .getByRole("main")
+        .getByRole("article");
 }

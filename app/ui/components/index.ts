@@ -1,6 +1,10 @@
 export { BaseComponent } from "./BaseComponent";
 export { BaseComponentLocators } from "./BaseComponentLocators";
+export { AdminCourseItem } from "./AdminCourseItem";
+export { CatalogCourseCard } from "./CatalogCourseCard";
+export { ChapterForm } from "./ChapterForm";
 export { CourseCard } from "./CourseCard";
+export { CourseForm } from "./CourseForm";
 export { ExerciseCard } from "./ExerciseCard";
 export { Header } from "./Header";
 export { HomeworkReview } from "./HomeworkReview";

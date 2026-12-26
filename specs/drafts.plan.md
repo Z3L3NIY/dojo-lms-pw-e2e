@@ -18,6 +18,7 @@ Tests of other areas already cover parts of this. Draft chapters: the public cou
 #### 1.1. [E2E-1101] A draft course isn't in the catalog and has no public page
 
 **Priority:** P1
+**Implemented:** yes
 **Setup:** the admin creates through the API a published course `<title>` and a draft course `<title> чернетка` [draft] with one published chapter. Each course has its own unique category.
 
 **Steps:**
@@ -34,6 +35,7 @@ Tests of other areas already cover parts of this. Draft chapters: the public cou
 #### 1.2. [E2E-1102] The catalog counts only published chapters
 
 **Priority:** P2
+**Implemented:** yes
 **Setup:** a published course `<title>` with the chapters `Перший` (published), `Чернетка розділу` (draft) and `Третій` (published).
 
 **Steps:**
@@ -63,9 +65,9 @@ Tests of other areas already cover parts of this. Draft chapters: the public cou
 
 | ID       | Priority | Scenario name                          | Sender      | Implemented |
 | -------- | -------- | -------------------------------------- | ----------- | ----------- |
-| API-1101 | P1       | Guest can't read a draft course        | guest       |             |
-| API-1102 | P1       | Student can't read a draft course      | new student |             |
-| API-1103 | P1       | Admin gets no public draft course page | admin       |             |
+| API-1101 | P1       | Guest can't read a draft course        | guest       | yes         |
+| API-1102 | P1       | Student can't read a draft course      | new student | yes         |
+| API-1103 | P1       | Admin gets no public draft course page | admin       | yes         |
 
 #### 2.2. A draft course can't be enrolled in (data-driven)
 
@@ -76,12 +78,13 @@ Tests of other areas already cover parts of this. Draft chapters: the public cou
 
 | ID       | Priority | Scenario name                  | Sender      | Implemented |
 | -------- | -------- | ------------------------------ | ----------- | ----------- |
-| API-1104 | P1       | Student can't enrol in a draft | new student |             |
-| API-1105 | P2       | Admin can't enrol in a draft   | admin       |             |
+| API-1104 | P1       | Student can't enrol in a draft | new student | yes         |
+| API-1105 | P2       | Admin can't enrol in a draft   | admin       | yes         |
 
 #### 2.3. [API-1111] An unenrolled student gets 404 for a draft course's lesson
 
 **Priority:** P2
+**Implemented:** yes
 **Notes:** the sender is a new student without any enrolment. In a published course the same requests give `403` and a redirect to `/courses` (API-0774, E2E-0712): whether the course is published is checked before the enrolment.
 
 **Steps:**
@@ -101,6 +104,7 @@ Tests of other areas already cover parts of this. Draft chapters: the public cou
 #### 3.1. [E2E-1103] Unpublishing a course takes it away from an enrolled student
 
 **Priority:** P1
+**Implemented:** yes
 
 **Steps:**
 
@@ -115,6 +119,7 @@ Tests of other areas already cover parts of this. Draft chapters: the public cou
 #### 3.2. [E2E-1104] Publishing the course again brings it back with its progress
 
 **Priority:** P1
+**Implemented:** yes
 **Setup:** the admin has also unpublished the course.
 
 **Steps:**
@@ -131,11 +136,12 @@ Tests of other areas already cover parts of this. Draft chapters: the public cou
 **Start:** API · the course, lesson, file and learning endpoints of an own course
 **File:** `tests/api/drafts/unpublished-course.spec.ts`
 **Tags:** `@api`, `@drafts`
-**Notes:** each test has its own published course with one published chapter with homework and a quiz (options `А`, `Б`, answer `0`), and a file `material.txt` with the content `material`. The sender is the enrolled new student. The admin unpublishes and publishes through the API, sending all course fields.
+**Notes:** each test has its own published course with one published chapter with homework and a quiz (options `Варіант А`, `Варіант Б`, `Варіант В`, answer `1`), and a file `material.txt` with the content `material`. The sender is the enrolled new student. The admin unpublishes and publishes through the API, sending all course fields.
 
 #### 4.1. [API-1106] An enrolled student can't read an unpublished course
 
 **Priority:** P1
+**Implemented:** yes
 
 **Steps:**
 
@@ -152,7 +158,8 @@ Tests of other areas already cover parts of this. Draft chapters: the public cou
 #### 4.2. [API-1107] Publishing again returns the lesson, the file and the student's work
 
 **Priority:** P1
-**Setup:** the student has marked the chapter as read, answered the quiz with `0` and sent the homework `Моя відповідь`.
+**Implemented:** yes
+**Setup:** the student has marked the chapter as read, answered the quiz with `1` and sent the homework `Відповідь студента`.
 
 **Steps:**
 
@@ -161,22 +168,23 @@ Tests of other areas already cover parts of this. Draft chapters: the public cou
     - expect: status 404
 3. As the admin, publish the course
 4. Read the lesson
-    - expect: status 200, `read` is `true`, the quiz has `passed: 1`, `submission.status` is `PENDING` and `submission.content` is `Моя відповідь`
+    - expect: status 200, `read` is `true`, the quiz has `passed: 1`, `submission.status` is `PENDING` and `submission.content` is `Відповідь студента`
 5. Download the file
     - expect: status 200 with `material`
 
 #### 4.3. [API-1108] An unpublished course takes no progress, attempts or homework
 
 **Priority:** P2
+**Implemented:** yes
 **Setup:** the admin has also unpublished the course.
 
 **Steps:**
 
 1. Send `POST …/chapters/<chapterId>/progress` with `{"done":true}`
     - expect: status 404, error `Курс не знайдено`
-2. Send `POST …/chapters/<chapterId>/exercises/<quizId>/attempt` with `{"answer":0}`
+2. Send `POST …/chapters/<chapterId>/exercises/<quizId>/attempt` with `{"answer":1}`
     - expect: status 404, error `Курс не знайдено`
-3. Send `POST …/chapters/<chapterId>/homework` with `{"content":"Моя відповідь"}`
+3. Send `POST …/chapters/<chapterId>/homework` with `{"content":"Відповідь студента"}`
     - expect: status 404, error `Курс не знайдено`
 4. As the admin, publish the course, and read the lesson as the student
     - expect: `read` is `false`, the quiz has `passed: 0` and `submission` is `null`
@@ -190,6 +198,7 @@ Tests of other areas already cover parts of this. Draft chapters: the public cou
 #### 5.1. [E2E-1105] An enrolled student's lessons skip a draft chapter
 
 **Priority:** P1
+**Implemented:** yes
 **Setup:** a published course with the chapters `Перший` (published), `Чернетка розділу` (draft) and `Третій` (published); the student is enrolled.
 
 **Steps:**
@@ -212,11 +221,12 @@ Tests of other areas already cover parts of this. Draft chapters: the public cou
 **Start:** API · the lesson and learning endpoints of an own course
 **File:** `tests/api/drafts/draft-chapter.spec.ts`
 **Tags:** `@api`, `@drafts`
-**Notes:** each test has its own published course with a published chapter `Перший` and a draft chapter `Чернетка розділу` with the notes `SECRET-DRAFT-NOTES`, homework `SECRET-DRAFT-HOMEWORK` and a quiz (options `А`, `Б`, answer `0`). The sender is the enrolled new student.
+**Notes:** each test has its own published course with a published chapter `Перший` and a draft chapter `Чернетка розділу` with the notes `SECRET-DRAFT-NOTES`, homework `SECRET-DRAFT-HOMEWORK` and a quiz (options `Варіант А`, `Варіант Б`, `Варіант В`, answer `1`). The sender is the enrolled new student.
 
 #### 6.1. [API-1109] An enrolled student gets nothing of a draft chapter
 
 **Priority:** P1
+**Implemented:** yes
 
 **Steps:**
 
@@ -233,12 +243,13 @@ Tests of other areas already cover parts of this. Draft chapters: the public cou
 #### 6.2. [API-1110] A draft chapter takes no progress, attempts or homework
 
 **Priority:** P2
+**Implemented:** yes
 
 **Steps:**
 
 1. Send `POST …/chapters/<draftChapterId>/progress` with `{"done":true}`
     - expect: status 404, error `Розділ не знайдено`
-2. Send `POST …/chapters/<draftChapterId>/exercises/<quizId>/attempt` with `{"answer":0}`
+2. Send `POST …/chapters/<draftChapterId>/exercises/<quizId>/attempt` with `{"answer":1}`
     - expect: status 404, error `Розділ не знайдено`
 3. Send `POST …/chapters/<draftChapterId>/homework` with `{"content":"Відповідь студента"}`
     - expect: status 404, error `Розділ не знайдено`
@@ -268,8 +279,8 @@ Tests of other areas already cover parts of this. Draft chapters: the public cou
 
 | ID       | Priority | Scenario name                                | Set the checkbox | State in settings | Badge          | Public page heading    | Implemented |
 | -------- | -------- | -------------------------------------------- | ---------------- | ----------------- | -------------- | ---------------------- | ----------- |
-| E2E-1106 | P2       | A course created without the tick is a draft | left unticked    | unchecked         | `Чернетка`     | `Сторінку не знайдено` |             |
-| E2E-1107 | P3       | A course created with the tick is published  | ticked           | checked           | `Опубліковано` | the course's title     |             |
+| E2E-1106 | P2       | A course created without the tick is a draft | left unticked    | unchecked         | `Чернетка`     | `Сторінку не знайдено` | yes         |
+| E2E-1107 | P3       | A course created with the tick is published  | ticked           | checked           | `Опубліковано` | the course's title     | yes         |
 
 ### 8. A new chapter is a draft unless published
 
@@ -293,8 +304,8 @@ Tests of other areas already cover parts of this. Draft chapters: the public cou
 
 | ID       | Priority | Scenario name                                 | Set the checkbox | State on the chapter page | Programme items                | Implemented |
 | -------- | -------- | --------------------------------------------- | ---------------- | ------------------------- | ------------------------------ | ----------- |
-| E2E-1108 | P2       | A chapter created without the tick is a draft | left unticked    | unchecked                 | none                           |             |
-| E2E-1109 | P3       | A chapter created with the tick is published  | ticked           | checked                   | `01 / Новий чорновик або урок` |             |
+| E2E-1108 | P2       | A chapter created without the tick is a draft | left unticked    | unchecked                 | none                           | yes         |
+| E2E-1109 | P3       | A chapter created with the tick is published  | ticked           | checked                   | `01 / Новий чорновик або урок` | yes         |
 
 ## Findings
 

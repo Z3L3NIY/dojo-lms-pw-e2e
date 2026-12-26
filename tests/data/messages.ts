@@ -32,6 +32,8 @@ export const messages = {
     enrolledInCourse: "Ви записані на курс.",
 
     // Course content
+    pageNotFound: "Сторінку не знайдено",
+    courseNotFound: "Курс не знайдено",
     chapterNotFound: "Розділ не знайдено",
     exerciseNotFound: "Вправу не знайдено",
     fileNotFound: "Файл не знайдено",

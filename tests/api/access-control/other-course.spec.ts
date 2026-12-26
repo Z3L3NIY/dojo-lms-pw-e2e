@@ -1,16 +1,14 @@
 // plan: specs/access-control.plan.md
-import { createCourseData, messages } from "@data";
+import { createCourseData, fileContent, messages, textFile } from "@data";
 import { expect, test, type Api, type Cleanup } from "@fixtures";
 import {
     chapterTitle,
     codeExercise,
-    fileContent,
     firstAnswer,
     homeworkTask,
     quizExercise,
     revisionReview,
     secondAnswer,
-    textFile,
 } from "./access-control.data";
 
 /** The IDs of two courses: A has one chapter, B a chapter with homework, two exercises and a file. */

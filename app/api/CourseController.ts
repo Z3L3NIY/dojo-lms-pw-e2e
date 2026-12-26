@@ -18,6 +18,19 @@ export class CourseController extends BaseController {
         return this.send("POST", "/api/courses", { data }, options);
     }
 
+    /** The public list of published courses, filtered by the search text. */
+    async getCoursesRequest(
+        query: string,
+        options?: RequestOptions,
+    ): Promise<APIResponse> {
+        return this.send(
+            "GET",
+            "/api/courses",
+            { params: { q: query } },
+            options,
+        );
+    }
+
     async getCourse(courseId: string): Promise<CourseDetails> {
         const response = await this.getCourseRequest(courseId);
         await this.checkStatus(response, 200);
@@ -60,6 +73,15 @@ export class CourseController extends BaseController {
         options?: RequestOptions,
     ): Promise<APIResponse> {
         return this.send("GET", `/admin/courses/${courseId}`, {}, options);
+    }
+
+    /** Replaces all course fields: one that is left out is reset. */
+    async updateCourse(
+        courseId: string,
+        data: Required<CourseData>,
+    ): Promise<void> {
+        const response = await this.updateCourseRequest(courseId, data);
+        await this.checkStatus(response, 200);
     }
 
     async updateCourseRequest(

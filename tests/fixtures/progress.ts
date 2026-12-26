@@ -1,4 +1,5 @@
 import type { AttemptData, ReviewData } from "@api";
+import { workAnswer } from "@data";
 import { test as apiTest, type Api } from "./api";
 import type { CreatedChapter, Lesson } from "./lessons";
 
@@ -83,7 +84,7 @@ export const test = apiTest.extend<ProgressFixtures>({
             await studentApi.homework.submitHomework(
                 courseId,
                 chapterId,
-                "Відповідь студента",
+                workAnswer,
             );
             if (work.homework === "pending") return;
 

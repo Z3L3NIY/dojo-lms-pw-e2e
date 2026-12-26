@@ -7,6 +7,9 @@ export class AdminCoursePageLocators extends BasePageLocators {
     readonly heading: Locator = this.page
         .getByRole("main")
         .getByRole("heading", { level: 1 });
+    readonly newChapterSummary: Locator = this.page
+        .getByRole("main")
+        .getByText("Новий розділ", { exact: true });
     // CSS: the block is a section without an accessible name
     readonly homeworkSection: Locator = this.page
         .getByRole("main")
