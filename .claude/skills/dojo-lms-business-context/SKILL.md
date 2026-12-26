@@ -53,6 +53,9 @@ dashboard. Everything is stored in SQLite. There is no e-mail, payment, password
 
 - Sign-up always creates a `STUDENT`; a `role` sent in the body is ignored. No UI or API can create an admin.
 - Only the admin's header has the link `Керування курсами` [Course management].
+- An admin who isn't enrolled can also work through any lesson like a student, drafts included: reading, attempts and
+  homework are saved for the admin's own account. The homework appears in `Домашні роботи` with the students' work. This
+  doesn't enrol the admin: not in `Учасники`, not on their dashboard.
 
 ## Business rules you will test most often
 

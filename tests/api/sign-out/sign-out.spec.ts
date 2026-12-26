@@ -1,6 +1,7 @@
 // plan: specs/sign-out.plan.md
 import { messages } from "@data";
 import { expect, test } from "@fixtures";
+import { cookieAttributes, setCookieHeaders } from "@utils";
 
 // A student's session gets 403 for this request, an ended one 401. It changes nothing.
 const unknownUserId = "unknown-user";
@@ -28,16 +29,11 @@ test.describe("Signing out (API)", () => {
                 expect(response.status()).toBe(200);
                 expect(await response.json()).toEqual({ ok: true });
 
-                const cookies = response
-                    .headersArray()
-                    .filter(({ name }) => name.toLowerCase() === "set-cookie")
-                    .map(({ value }) => value);
+                const cookies = setCookieHeaders(response);
                 expect(cookies).toEqual([
                     expect.stringMatching(/^dojo_session=;/),
                 ]);
-                const expires = /;\s*Expires=([^;]+)/i.exec(
-                    cookies.join(),
-                )?.[1];
+                const { expires } = cookieAttributes(cookies.join());
                 expect(Date.parse(String(expires))).toBeLessThan(Date.now());
             });
 
@@ -64,14 +60,19 @@ test.describe("Signing out (API)", () => {
             });
 
             await test.step("Check both sessions", async () => {
-                for (const api of [studentApi, guestApi]) {
-                    const response =
-                        await api.users.deleteUserRequest(unknownUserId);
-                    expect(response.status()).toBe(403);
-                    expect(await response.json()).toEqual({
-                        error: messages.adminRightsRequired,
-                    });
-                }
+                const signUpSession =
+                    await studentApi.users.deleteUserRequest(unknownUserId);
+                expect(signUpSession.status()).toBe(403);
+                expect(await signUpSession.json()).toEqual({
+                    error: messages.adminRightsRequired,
+                });
+
+                const signInSession =
+                    await guestApi.users.deleteUserRequest(unknownUserId);
+                expect(signInSession.status()).toBe(403);
+                expect(await signInSession.json()).toEqual({
+                    error: messages.adminRightsRequired,
+                });
             });
 
             await test.step("Sign out with the session from the sign-up", async () => {

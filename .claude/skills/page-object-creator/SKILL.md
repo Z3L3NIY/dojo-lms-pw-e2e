@@ -33,7 +33,7 @@ app/ui/
       index.ts                  # exports Header only
     CourseCard/ ...
   pages/
-    BasePage.ts                 # owns the header
+    BasePage.ts                 # owns the header; open, reload, goBack
     BasePageLocators.ts
     index.ts
     DashboardPage/
@@ -84,7 +84,8 @@ If a page still holds a shared block's locators, report it. Moving them is a job
     ```
 
 - Actions are named after what the user does (`signIn`, `continueLearning`, `revokeAccess`) and return `Promise<void>`,
-  or the ID of what they created (see the `playwright-network` skill).
+  or the ID of what they created (see the `playwright-network` skill). A click on a link gets an action too
+  (`header.goToSignIn()`): specs use `locators` for checks, not for clicks.
 - A form that creates a user or course gets two methods: `signUp` must succeed and returns the ID; `attemptSignUp` only
   fills and submits, for input that the app rejects. `signUp` calls `attemptSignUp`.
 - No `expect*` methods and no getters that return text or booleans: specs check `locators` with web-first assertions.

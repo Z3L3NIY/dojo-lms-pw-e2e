@@ -1,3 +1,6 @@
+export { AdminChapterPage } from "./AdminChapterPage";
+export { AdminCoursePage } from "./AdminCoursePage";
+export { AdminCoursesPage } from "./AdminCoursesPage";
 export { BasePage } from "./BasePage";
 export { BasePageLocators } from "./BasePageLocators";
 export { CoursePage } from "./CoursePage";

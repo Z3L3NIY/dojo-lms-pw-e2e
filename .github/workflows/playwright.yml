@@ -8,7 +8,8 @@ on:
         description: Feature to test
         type: choice
         default: all
-        options: [all, sign-up, sign-in, sign-out, session]
+        options:
+          [all, sign-up, sign-in, sign-out, session, enrolment, access-control]
       grep:
         description: "Test ID, tag or title, such as E2E-0201 (replaces the feature)"
         type: string

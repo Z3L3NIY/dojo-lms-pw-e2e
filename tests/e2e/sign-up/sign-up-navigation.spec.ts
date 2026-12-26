@@ -11,7 +11,7 @@ test.describe("Opening the Sign Up page", () => {
             });
 
             await test.step("Click the sign-up link in the header", async () => {
-                await coursesPage.header.locators.signUpLink.click();
+                await coursesPage.header.goToSignUp();
 
                 await expect(page).toHaveURL("/sign-up");
                 await expect(signUpPage.locators.heading).toBeVisible();
@@ -29,7 +29,7 @@ test.describe("Opening the Sign Up page", () => {
             });
 
             await test.step("Click the sign-up link on the page", async () => {
-                await signInPage.locators.signUpLink.click();
+                await signInPage.goToSignUp();
 
                 await expect(page).toHaveURL("/sign-up");
                 await expect(signUpPage.locators.heading).toBeVisible();

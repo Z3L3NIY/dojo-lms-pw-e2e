@@ -90,6 +90,18 @@ export default [
                     message:
                         "Use the page object's fixture (tests/fixtures/pages.ts).",
                 },
+                {
+                    selector: "NewExpression[callee.name=/Controller$/]",
+                    message:
+                        "Use the controller's fixture (tests/fixtures/api.ts).",
+                },
+                {
+                    // page.reload(), tab.page.reload(); expect(page) is fine
+                    selector:
+                        ":matches(MemberExpression[object.name='page'], MemberExpression[object.property.name='page'])",
+                    message:
+                        "Use a page object's action or a fixture. Only expect(page) is allowed in specs.",
+                },
             ],
         },
     },

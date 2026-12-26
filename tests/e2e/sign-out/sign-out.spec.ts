@@ -1,30 +1,6 @@
 // plan: specs/sign-out.plan.md
-import type { Page } from "@playwright/test";
 import { demoCourse, messages } from "@data";
 import { expect, test } from "@fixtures";
-
-/** Holds the answers to matching requests until `release` is called. */
-async function holdResponses(
-    page: Page,
-    matches: (pathname: string) => boolean,
-) {
-    const heldPaths: string[] = [];
-    let release!: () => void;
-    const released = new Promise<void>((resolve) => {
-        release = resolve;
-    });
-
-    await page.route(
-        (url) => matches(url.pathname),
-        async (route) => {
-            heldPaths.push(new URL(route.request().url()).pathname);
-            await released;
-            await route.continue();
-        },
-    );
-
-    return { heldPaths, release };
-}
 
 test.describe("Signing out", () => {
     test(
@@ -132,7 +108,7 @@ test.describe("Signing out", () => {
                 });
 
                 await test.step("Reload the second tab", async () => {
-                    await secondTab.page.reload();
+                    await coursePage.reload();
                     await expect(secondTab.page).toHaveURL(
                         `/courses/${demoCourse.id}`,
                     );
@@ -148,7 +124,13 @@ test.describe("Signing out", () => {
     test(
         "[E2E-0306] Going back after sign-out doesn't reopen the dashboard",
         { tag: ["@e2e", "@sign-out"] },
-        async ({ page, signedInStudent, dashboardPage, signInPage }) => {
+        async ({
+            page,
+            signedInStudent,
+            dashboardPage,
+            signInPage,
+            holdResponses,
+        }) => {
             await test.step("Open `/dashboard`", async () => {
                 await dashboardPage.open();
                 await expect(dashboardPage.header.locators.username).toHaveText(
@@ -163,12 +145,8 @@ test.describe("Signing out", () => {
 
             const held =
                 await test.step("Hold back the answers to `/dashboard` requests and go back in the browser", async () => {
-                    const hold = await holdResponses(
-                        page,
-                        (pathname) => pathname === "/dashboard",
-                    );
-                    // Back is a navigation inside the app: no `load` event follows
-                    await page.goBack({ waitUntil: "commit" });
+                    const hold = await holdResponses("/dashboard");
+                    await signInPage.goBack();
                     // The checks below prove something only while the request is held
                     await expect
                         .poll(() => hold.heldPaths)
@@ -205,31 +183,33 @@ test.describe("Signing out", () => {
             dashboardPage,
             lessonPage,
             signInPage,
+            holdResponses,
         }) => {
             const chapterHeading = lessonPage.chapterHeading(
                 demoCourse.firstChapterTitle,
             );
 
-            await test.step("Enrol the student in the demo course", async () => {
-                await studentApi.enrolments.enrol(demoCourse.id);
-            });
-
-            const lessonUrl =
-                await test.step("Open `/dashboard` and click `Продовжити →` on the course card", async () => {
-                    await dashboardPage.open();
-                    await dashboardPage
-                        .courseCard(demoCourse.title)
-                        .continueLearning();
-
-                    await expect(page).toHaveURL(
-                        new RegExp(`/learn/${demoCourse.id}/[^/]+$`),
+            const lessonPath =
+                await test.step("Enrol the student in the demo course", async () => {
+                    await studentApi.enrolments.enrol(demoCourse.id);
+                    const { chapters } = await studentApi.courses.getCourse(
+                        demoCourse.id,
                     );
-                    await expect(chapterHeading).toBeVisible();
-                    await expect(
-                        lessonPage.header.locators.username,
-                    ).toHaveText(signedInStudent.name);
-                    return page.url();
+                    return `/learn/${demoCourse.id}/${chapters[0]?.id}`;
                 });
+
+            await test.step("Open `/dashboard` and click `Продовжити →` on the course card", async () => {
+                await dashboardPage.open();
+                await dashboardPage
+                    .courseCard(demoCourse.title)
+                    .continueLearning();
+
+                await expect(page).toHaveURL(lessonPath);
+                await expect(chapterHeading).toBeVisible();
+                await expect(lessonPage.header.locators.username).toHaveText(
+                    signedInStudent.name,
+                );
+            });
 
             await test.step("Click the header button `Вийти`", async () => {
                 await lessonPage.header.signOut();
@@ -238,17 +218,14 @@ test.describe("Signing out", () => {
 
             const held =
                 await test.step("Hold back the answers to `/learn/…` requests and go back in the browser", async () => {
-                    const hold = await holdResponses(page, (pathname) =>
-                        pathname.startsWith("/learn/"),
-                    );
-                    // Back is a navigation inside the app: no `load` event follows
-                    await page.goBack({ waitUntil: "commit" });
+                    const hold = await holdResponses(lessonPath);
+                    await signInPage.goBack();
                     // The checks below prove something only while the request is held
                     await expect
                         .poll(() => hold.heldPaths)
-                        .toContain(new URL(lessonUrl).pathname);
+                        .toContain(lessonPath);
 
-                    await expect(page).toHaveURL(lessonUrl);
+                    await expect(page).toHaveURL(lessonPath);
                     const header = lessonPage.header.locators;
                     await expect(header.username).toBeHidden();
                     await expect(header.signOutButton).toBeHidden();

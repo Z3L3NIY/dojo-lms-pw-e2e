@@ -15,3 +15,6 @@ export const test = mergeTests(
     apiTest,
 );
 export { expect } from "@playwright/test";
+export type { Api } from "./api";
+export type { Cleanup } from "./cleanup";
+export type { PageObjects } from "./pages";

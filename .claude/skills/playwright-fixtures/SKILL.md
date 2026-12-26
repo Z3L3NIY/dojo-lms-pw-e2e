@@ -13,18 +13,18 @@ https://playwright.dev/docs/test-fixtures; don't guess.
 
 ## Files
 
-| File         | Provides                                                                                                       |
-| ------------ | -------------------------------------------------------------------------------------------------------------- |
-| `pages.ts`   | one fixture per page object, `openNewTab`                                                                      |
-| `auth.ts`    | option `signedInAs`; `unregisteredStudent`, `registeredStudent`, `signedInStudent`; `openBrowserAs`            |
-| `api.ts`     | all API controllers per user: `adminApi`, `studentApi`, `guestApi`, `openApiAs(user)`                          |
-| `cleanup.ts` | `cleanup.addUser(id)`, `cleanup.addUserFrom(response)`, `cleanup.addCourse(id)`                                |
-| `console.ts` | `consoleErrors`; options `failOnConsoleErrors`, `ignoredConsoleErrors`                                         |
-| `network.ts` | `apiRequests`: the API requests the test's page has sent                                                       |
-| `index.ts`   | `mergeTests(...)` of the files above, and `expect`. Tests import `test` and `expect` from here, by `@fixtures` |
+| File         | Provides                                                                                                           |
+| ------------ | ------------------------------------------------------------------------------------------------------------------ |
+| `pages.ts`   | one fixture per page object, `openNewTab`                                                                          |
+| `auth.ts`    | option `signedInAs`; `unregisteredStudent`, `registeredStudent`, `signedInStudent`; `openBrowserAs`                |
+| `api.ts`     | all API controllers per user: `adminApi`, `studentApi`, `guestApi`, `openApiAs(user)`                              |
+| `cleanup.ts` | `cleanup.addUser(id)`, `cleanup.addUserFrom(response)`, `cleanup.addCourse(id)`, `cleanup.addCourseFrom(response)` |
+| `console.ts` | `consoleErrors`; options `failOnConsoleErrors`, `ignoredConsoleErrors`                                             |
+| `network.ts` | `apiRequests`: the API requests the test's page has sent; `holdResponses(pathname)`: holds answers back            |
+| `index.ts`   | `mergeTests(...)` of the files above, and `expect`. Tests import `test` and `expect` from here, by `@fixtures`     |
 
 Helpers without fixtures live in `app/utils/` (`@utils`): `getSession`, `knownConsoleErrors`, `matchesRule`,
-`collectStatuses`.
+`collectStatuses`, `setCookieHeaders`, `cookieAttributes`.
 
 ## Which user does the test need?
 

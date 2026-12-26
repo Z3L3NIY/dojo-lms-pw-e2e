@@ -7,4 +7,7 @@ export class LessonPageLocators extends BasePageLocators {
     readonly heading: Locator = this.page
         .getByRole("main")
         .getByRole("heading", { level: 1 });
+    readonly notesPanel: Locator = this.page
+        .getByRole("main")
+        .getByRole("tabpanel", { name: "Конспект" });
 }

@@ -28,13 +28,7 @@ test.describe("Invalid session cookie in the browser", () => {
 
             await test.step("Open `/dashboard`", async () => {
                 // Without the cookie the app answers the same way: check that it was sent
-                const requestPromise = page.waitForRequest(
-                    (request) =>
-                        new URL(request.url()).pathname === "/dashboard" &&
-                        request.isNavigationRequest(),
-                );
-                await dashboardPage.open();
-                const request = await requestPromise;
+                const request = await dashboardPage.openAndGetRequest();
 
                 expect(await request.headerValue("cookie")).toBe(
                     `dojo_session=${invalidToken}`,

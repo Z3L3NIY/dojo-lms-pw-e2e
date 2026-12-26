@@ -83,8 +83,8 @@ through their `index.ts`, and these aliases exist: `@pages`, `@components`, `@ap
 - **`app/ui/pages/`** (`@pages`): page objects. Each page is a folder `<Name>Page/` with `<Name>Page.ts` (extends
   `BasePage`, sets a path-only `url`, holds actions and a public `readonly locators`), `<Name>PageLocators.ts` (extends
   `BasePageLocators`; `readonly` `Locator` field initializers only) and `index.ts`. `BasePage.ts` (owns `header`,
-  `abstract url`, shared `open()`) and `BasePageLocators.ts` are single files at the layer root. Pages with IDs in the
-  route add methods such as `openById(id)`.
+  `abstract url`, shared `open()`, `reload()`, `goBack()`) and `BasePageLocators.ts` are single files at the
+  layer root. Pages with IDs in the route add methods such as `openById(id)`.
 - **`app/ui/components/`** (`@components`): reusable blocks, no suffix (`Header`, `CourseCard`), same folder layout. They
   are reached through pages (`signInPage.header.locators.signInLink`), never through fixtures. When and how to extract
   one: `page-object-creator` skill.
@@ -98,10 +98,11 @@ through their `index.ts`, and these aliases exist: `@pages`, `@components`, `@ap
   tests. Tests get controllers from the fixtures in `api.ts`, never with `new`. Details: `api-controller-creator` skill.
 - **`app/config/`** (`@config`): `env`, the validated environment variables (`BASE_URL`, `ADMIN_*`, `STUDENT_*`,
   `FAIL_ON_CONSOLE_ERRORS`), defined in `env.ts`. `.env.example` lists every variable.
-- **`app/utils/`** (`@utils`): generic helpers without test data (session caching, console filtering, repeated requests).
+- **`app/utils/`** (`@utils`): generic helpers without test data (session caching, console filtering, repeated requests,
+  `Set-Cookie` parsing).
 - **`tests/fixtures/`** (`@fixtures`): one file per concern, merged in `index.ts`: `pages.ts` (page objects), `auth.ts`
   (signed-in users, new students), `api.ts` (controllers per user), `cleanup.ts` (deletes a test's users and courses),
-  `console.ts` (console errors), `network.ts` (the page's API requests). **Register every new page object in `pages.ts` and every new controller in `api.ts`.**
+  `console.ts` (console errors), `network.ts` (the page's API requests, held answers). **Register every new page object in `pages.ts` and every new controller in `api.ts`.**
   Details: `playwright-fixtures` skill.
 - **`tests/data/`** (`@data`): only data used by several areas or by API specs. `users.ts` has
   `seededUsers.admin`/`.student` (from env) and `createStudentCredentials()`. `messages.ts` has the Ukrainian sentences
@@ -118,18 +119,21 @@ through their `index.ts`, and these aliases exist: `@pages`, `@components`, `@ap
   kebab case and name the group: `enrol.spec.ts`, `sign-in-errors.spec.ts`.
 - Titles look like `[E2E-0201] Scenario name` (API specs: `[API-0201] ...`). IDs are unique across the repo. The prefix
   counts: `E2E-0601` and `API-0601` are two different IDs in the same block. Blocks of 100 per area: sign-up 01xx,
-  sign-in 02xx, sign-out 03xx, session 04xx, courses 05xx, enrolment 06xx. A new area takes the next block that isn't in
-  this list, `tests/` or `specs/`; the generator adds it here, and adds the area's tag to the `area` options in
-  `.github/workflows/playwright.yml` once it has tests. IDs in the skills' and agents' examples are only illustrations.
-  Never renumber. In data-driven tests, each row carries its own `testId`.
+  sign-in 02xx, sign-out 03xx, session 04xx, courses 05xx, enrolment 06xx, access-control 07xx. A new area takes the next
+  block that isn't in this list, `tests/` or `specs/`; the generator adds it here, and adds the area's tag to the `area`
+  options in `.github/workflows/playwright.yml` once it has tests. IDs in the skills' and agents' examples are only
+  illustrations. Never renumber. In data-driven tests, each row carries its own `testId`.
 - Put tags in the details argument: `{ tag: ["@e2e", "@sign-in"] }` (`@api` instead of `@e2e` for API specs), in
   kebab case. Add `@smoke` or `@regression` only when the user asks.
 - Wrap each logical step in `test.step("...")`, using the plan's wording.
 - **Checks live in specs**: `await expect(signInPage.locators.errorMessage).toHaveText(messages.invalidCredentials)`.
   Page objects hold locators and actions only, with no `expect*` methods. One exception: an action may check what it
   needs to be reliable, such as waiting for a request and checking its status.
+- **In specs, `page` is only for `expect(page)`**, also `secondTab.page`; ESLint reports `page.…` as an error. Reloading,
+  going back and waiting for requests are page object actions, routing is a fixture in `network.ts`.
 - No `if` or other conditions inside tests (ESLint error): put them in a fixture, a page object or a helper. To send a
-  request many times, use `collectStatuses` (`@utils`), not a loop. Loops around tests, for data rows, are fine.
+  request many times, use `collectStatuses` (`@utils`), not a loop. Loops around tests, for data rows, are fine. Inside
+  a test, loop only over named steps, one `test.step` per item as in API-0202, so that a failure names its item.
 - Signed-in state: `test.use({ signedInAs: seededUsers.admin })` for seeded accounts, the `signedInStudent` fixture for
   a new student. Tests that change student state (enrolment, progress, homework) use a new student. Never change or
   delete seeded accounts or the seeded demo course; create your own.
@@ -167,10 +171,3 @@ contains typographic characters such as `’`.
 - There's no seed test: plans state each group's start route and sign-in state in a `**Start:**` line. In
   `playwright-cli`'s `references/test-generation.md`, ignore the seed flow, its plan format, "one test per file",
   `test.fixme`, and changing the plan to match the app's behaviour.
-
-## Current state (migration checklist; delete this section when it's empty)
-
-Where existing code differs from the rules above, follow the rules; don't copy the old pattern.
-
-- [ ] Data: `tests/data/courses.ts`, together with `createCourse` in `CourseController`, whose types it uses: with the
-      first course test.

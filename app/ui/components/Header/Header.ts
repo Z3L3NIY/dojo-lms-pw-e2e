@@ -9,6 +9,14 @@ export class Header extends BaseComponent {
         super(page.getByRole("banner"));
     }
 
+    async goToSignIn(): Promise<void> {
+        await this.locators.signInLink.click();
+    }
+
+    async goToSignUp(): Promise<void> {
+        await this.locators.signUpLink.click();
+    }
+
     async signOut(): Promise<void> {
         await this.locators.signOutButton.click();
     }

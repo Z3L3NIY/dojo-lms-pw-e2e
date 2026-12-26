@@ -13,7 +13,7 @@ test.describe("Session persistence", () => {
             });
 
             await test.step("Reload the page", async () => {
-                await page.reload();
+                await dashboardPage.reload();
 
                 await expect(page).toHaveURL("/dashboard");
                 await expect(dashboardPage.header.locators.username).toHaveText(

@@ -1,0 +1,115 @@
+import type { APIResponse } from "@playwright/test";
+import { BaseController, type RequestOptions } from "./BaseController";
+import type { ChapterData, Lesson } from "./ChapterController.types";
+
+export class ChapterController extends BaseController {
+    /** Adds the chapter as the course's last one and returns its ID. */
+    async createChapter(courseId: string, data: ChapterData): Promise<string> {
+        const response = await this.createChapterRequest(courseId, data);
+        await this.checkStatus(response, 201);
+        const { id } = (await response.json()) as { id: string };
+        return id;
+    }
+
+    async createChapterRequest(
+        courseId: string,
+        data: unknown,
+        options?: RequestOptions,
+    ): Promise<APIResponse> {
+        return this.send(
+            "POST",
+            `/api/courses/${courseId}/chapters`,
+            { data },
+            options,
+        );
+    }
+
+    /** The lesson as its reader sees it, with their own progress. */
+    async getChapter(courseId: string, chapterId: string): Promise<Lesson> {
+        const response = await this.getChapterRequest(courseId, chapterId);
+        await this.checkStatus(response, 200);
+        return (await response.json()) as Lesson;
+    }
+
+    async getChapterRequest(
+        courseId: string,
+        chapterId: string,
+        options?: RequestOptions,
+    ): Promise<APIResponse> {
+        return this.send(
+            "GET",
+            `/api/courses/${courseId}/chapters/${chapterId}`,
+            {},
+            options,
+        );
+    }
+
+    /** The chapter with its quiz answers, for the admin. */
+    async getAdminChapterRequest(
+        courseId: string,
+        chapterId: string,
+        options?: RequestOptions,
+    ): Promise<APIResponse> {
+        return this.send(
+            "GET",
+            `/api/admin/courses/${courseId}/chapters/${chapterId}`,
+            {},
+            options,
+        );
+    }
+
+    async updateChapterRequest(
+        courseId: string,
+        chapterId: string,
+        data: unknown,
+        options?: RequestOptions,
+    ): Promise<APIResponse> {
+        return this.send(
+            "PATCH",
+            `/api/courses/${courseId}/chapters/${chapterId}`,
+            { data },
+            options,
+        );
+    }
+
+    async deleteChapterRequest(
+        courseId: string,
+        chapterId: string,
+        options?: RequestOptions,
+    ): Promise<APIResponse> {
+        return this.send(
+            "DELETE",
+            `/api/courses/${courseId}/chapters/${chapterId}`,
+            {},
+            options,
+        );
+    }
+
+    async reorderChaptersRequest(
+        courseId: string,
+        data: unknown,
+        options?: RequestOptions,
+    ): Promise<APIResponse> {
+        return this.send(
+            "POST",
+            `/api/courses/${courseId}/chapters/reorder`,
+            { data },
+            options,
+        );
+    }
+
+    /** `{done: true}` marks the chapter as read for the signed-in user. */
+    async setProgressRequest(
+        courseId: string,
+        chapterId: string,
+        data: unknown,
+        options?: RequestOptions,
+    ): Promise<APIResponse> {
+        return this.send(
+            "POST",
+            `/api/courses/${courseId}/chapters/${chapterId}/progress`,
+            { data },
+            options,
+        );
+    }
+}
