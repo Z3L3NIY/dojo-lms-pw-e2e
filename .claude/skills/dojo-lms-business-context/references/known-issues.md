@@ -70,8 +70,9 @@ page load may log a 404 for `/favicon.ico`. Negative tests need `ignoredConsoleE
 
 ## Q7. The review form preselects revision
 
-`Рішення` starts at `На доопрацювання`. To accept homework, choose `Зараховано` first. After a resubmission the old
-comment is gone.
+`Рішення` starts at `На доопрацювання` for pending and returned work, and at `Зараховано` for accepted work. To accept
+homework, choose `Зараховано` first. After a resubmission the old comment is gone. A review from an outdated page applies
+to the answer stored at that moment (documented limitation): reload the admin page after a resubmission.
 
 ## Q8. `playwright-cli` and `window.confirm`
 

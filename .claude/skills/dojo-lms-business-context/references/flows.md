@@ -181,6 +181,9 @@ Too short after trimming: `Додайте відповідь або посила
 On an outdated page, such as a second tab, sending pending homework again shows `Робота вже очікує перевірки` and keeps
 the text. After a reload the page shows the pending view.
 
+The admin's comment is plain text and keeps its line breaks. `toHaveText` with a string ignores the difference between a
+line break and a space.
+
 ## Admin: courses
 
 `/admin/courses`, `h1` `Керування курсами`. `Усі курси`: links with a badge `Опубліковано`/`Чернетка`, newest first.
@@ -202,7 +205,8 @@ the text. After a reload the page shows the pending view.
 - `Домашні роботи`: `Робіт на перевірку поки немає.` or collapsed rows `<name> · <chapter> · <status label>`. Inside:
   e-mail, answer, combobox `Рішення` (`На доопрацювання`, preselected unless accepted, or `Зараховано`), textbox
   `Коментар`, button `Зберегти перевірку`. Revision without a comment: `Поясніть, що потрібно доопрацювати`. The row
-  stays open after saving.
+  stays open after saving. Latest change first (a submission or a review), reviewed work included. `Коментар` has the
+  last saved comment, and changing `Рішення` doesn't clear it. A save shows `Збережено`.
 - `complementary`: `Учасники (N)`, `Email студента`, button `Додати учасника`; each participant has a name, e-mail and
   `Відкликати доступ`. Not registered: `Користувача з таким email не знайдено`; `a@b`: `Вкажіть коректний email`.
 

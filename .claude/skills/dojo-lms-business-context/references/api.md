@@ -115,9 +115,10 @@ Homework is checked in this order: access, the chapter has homework, the answer 
 answer to pending homework gives 400. A 409 changes nothing. A resubmission after `REVISION` clears the comment.
 
 **Review**: `PATCH /api/courses/:courseId/reviews/:submissionId` (admin), `{status:"ACCEPTED"|"REVISION",feedback}`.
-Revision without feedback: 400 `Поясніть, що потрібно доопрацювати`. Missing, or another course's: 404
-`Роботу не знайдено`. No admin endpoint lists submissions: take the ID from the student's player response
-(`submission.id`).
+Revision without feedback: 400 `Поясніть, що потрібно доопрацювати`. A missing `feedback` counts as empty: `ACCEPTED`
+clears the saved comment, `REVISION` gives 400. Submission missing, or another course's: 404 `Роботу не знайдено`. Fields
+are checked before the submission is looked up. No admin endpoint lists submissions: take the ID from the student's
+player response (`submission.id`).
 
 ## Files
 

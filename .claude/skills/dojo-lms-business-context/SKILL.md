@@ -9,8 +9,8 @@ This skill says **what the app is and how it behaves**, so tests check real rule
 is in `AGENTS.md` and the other skills.
 
 Observed on **2026-12-23** in the running app, through the browser and the HTTP API. What the app's fixes changed up to
-commit `2b14479` was observed again on **2026-12-25**. Facts marked _(source)_ were only read in the source. Before
-relying on any fact here, run `git -C ../dojo.lms.lite diff --stat 2b14479 -- src scripts/seed.ts`. No output means that the facts still hold;
+commit `4ec85ca` was observed again by **2026-12-26**. Facts marked _(source)_ were only read in the source. Before
+relying on any fact here, run `git -C ../dojo.lms.lite diff --stat 4ec85ca -- src scripts/seed.ts`. No output means that the facts still hold;
 otherwise re-check the values your test depends on.
 
 ## The application in one paragraph
@@ -68,10 +68,11 @@ dashboard. Everything is stored in SQLite. There is no e-mail, payment, password
 - **A pass is permanent**: a wrong attempt after a right one keeps `✓ Виконано` [Done], but the wrong answer is what
   shows after a reload.
 - **Homework**: `PENDING` → `REVISION` (comment required) → resubmitted → `PENDING` (old comment cleared) → `ACCEPTED`.
-  The student can't change a pending or an accepted submission (409). The admin can return an accepted one for
-  revision.
+  The student can't change a pending or an accepted submission (409). The admin can review work in any status and
+  change the decision or the comment later, for example return accepted work or accept returned work.
 - **Blank homework is no homework**: homework of only whitespace is stored as `""`. The chapter has no `ДЗ` tab and
-  doesn't need homework to be complete.
+  doesn't need homework to be complete. Clearing the homework of a chapter keeps its submissions: the admin still sees
+  and reviews them, and the student sees them again once the chapter has homework.
 - **Enrolment**: students enrol themselves in published courses. The admin adds or removes registered users by e-mail,
   also in draft courses (the student sees the course only once it is published). Enrolling twice is not an error. Admins
   can be participants too: they are listed and counted in `Учасники (N)` and see the course on their dashboard. Revoking
