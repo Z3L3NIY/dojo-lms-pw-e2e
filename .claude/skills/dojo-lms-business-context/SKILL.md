@@ -75,13 +75,15 @@ dashboard. Everything is stored in SQLite. There is no e-mail, payment, password
   doesn't need homework to be complete. Clearing the homework of a chapter keeps its submissions: the admin still sees
   and reviews them, and the student sees them again once the chapter has homework.
 - **Enrolment**: students enrol themselves in published courses. The admin adds or removes registered users by e-mail,
-  also in draft courses (the student sees the course only once it is published). Enrolling twice is not an error. Admins
+  also in draft courses (the student sees the course only once it is published). Nobody can enrol themselves in a draft
+  course, not even an admin (404). Enrolling twice is not an error. Admins
   can be participants too: they are listed and counted in `Учасники (N)` and see the course on their dashboard. Revoking
   removes both, but not their access.
 - **Revoking access** closes lessons and files at once, but is not a ban: the student can enrol again and finds the old
   progress, attempts and homework kept. Until then, the homework stays in the admin's list and can be reviewed.
 - **Drafts**: new courses and chapters are drafts unless `Опубліковано` [Published] is ticked. Unpublishing hides a
-  course from enrolled students, including on their dashboard. A PATCH without `published` unpublishes.
+  course from enrolled students, including on their dashboard, but keeps enrolments, files and all student work:
+  publishing again brings the course back with the same progress. A PATCH without `published` unpublishes.
 - **JavaScript exercises** run in the browser, not on the server. The server trusts the `passed` flag it receives. The
   docs call this intentional: it is not a bug.
 - **Deleting** a course removes its chapters, files and results. Deleting a user removes their sessions, enrolments,

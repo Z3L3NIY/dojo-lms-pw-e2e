@@ -76,6 +76,7 @@ Success opens `/dashboard`, whatever page the user came from.
 
 `/courses`, `h1` `Курси`. A GET form: searchbox `Пошук`, combobox `Категорія` (`Усі категорії` + categories of
 published courses), button `Знайти`, link `Скинути` (→ `/courses`). Filters are in the URL: `?q=…&category=…`.
+A category that only draft courses have isn't offered to anyone, admins included.
 
 - Each course is an `article`: category badge (`Навчання` when empty), `h2` with a link, the first 160 characters of the
   description as plain text, `Розділів: N` (published chapters only), link `Відкрити →`.
