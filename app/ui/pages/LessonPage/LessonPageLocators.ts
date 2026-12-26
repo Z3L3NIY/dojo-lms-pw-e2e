@@ -17,4 +17,34 @@ export class LessonPageLocators extends BasePageLocators {
     readonly exercisesPanel: Locator = this.page
         .getByRole("main")
         .getByRole("tabpanel", { name: "Вправи" });
+    readonly notesTab: Locator = this.page
+        .getByRole("main")
+        .getByRole("tablist", { name: "Матеріали розділу" })
+        .getByRole("tab", { name: "Конспект", exact: true });
+    readonly homeworkTab: Locator = this.page
+        .getByRole("main")
+        .getByRole("tablist", { name: "Матеріали розділу" })
+        .getByRole("tab", { name: "ДЗ", exact: true });
+    readonly homeworkPanel: Locator = this.page
+        .getByRole("main")
+        .getByRole("tabpanel", { name: "ДЗ" });
+    readonly homeworkLinks: Locator = this.homeworkPanel.getByRole("link");
+    readonly homeworkButtons: Locator = this.homeworkPanel.getByRole("button");
+    // Not scoped to the panel: a lesson without the tab mustn't have them anywhere
+    readonly answerInput: Locator = this.page
+        .getByRole("main")
+        .getByRole("textbox", { name: "Відповідь або посилання" });
+    readonly submitHomeworkButton: Locator = this.page
+        .getByRole("main")
+        .getByRole("button", { name: "Надіслати роботу", exact: true });
+    readonly resubmitHomeworkButton: Locator = this.page
+        .getByRole("main")
+        .getByRole("button", { name: "Надіслати повторно", exact: true });
+    readonly homeworkError: Locator = this.page
+        .getByRole("main")
+        .getByRole("alert");
+    readonly homeworkAcceptedMark: Locator = this.homeworkPanel.getByText(
+        "✓ Домашнє завдання зараховано",
+        { exact: true },
+    );
 }

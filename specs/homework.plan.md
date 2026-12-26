@@ -16,6 +16,7 @@ A chapter can have a homework task. An enrolled student answers it on the lesson
 #### 1.1. [E2E-0901] Student submits homework and it awaits review
 
 **Priority:** P1
+**Implemented:** yes
 
 **Steps:**
 
@@ -35,6 +36,7 @@ A chapter can have a homework task. An enrolled student answers it on the lesson
 #### 1.2. [E2E-0902] An outdated page can't replace a pending submission
 
 **Priority:** P2
+**Implemented:** yes
 
 **Steps:**
 
@@ -52,6 +54,7 @@ A chapter can have a homework task. An enrolled student answers it on the lesson
 #### 1.3. [E2E-0903] A chapter with whitespace-only homework has no homework tab
 
 **Priority:** P2
+**Implemented:** yes
 **Setup:** instead of the homework from the notes, the chapter's `homework` is spaces, a tab and a line break (`" \n\t "`), saved by the admin through the API.
 
 **Steps:**
@@ -71,6 +74,7 @@ A chapter can have a homework task. An enrolled student answers it on the lesson
 #### 2.1. [E2E-0904] Student revises returned homework and submits it again
 
 **Priority:** P1
+**Implemented:** yes
 **Setup:** the student has sent `Перша відповідь` through the API.
 
 **Steps:**
@@ -99,6 +103,7 @@ A chapter can have a homework task. An enrolled student answers it on the lesson
 #### 2.2. [E2E-0905] Admin accepts homework and the student can't change it
 
 **Priority:** P1
+**Implemented:** yes
 **Setup:** the student has sent `Готова відповідь` through the API.
 
 **Steps:**
@@ -117,6 +122,7 @@ A chapter can have a homework task. An enrolled student answers it on the lesson
 #### 2.3. [E2E-0909] Student sees the line breaks of the admin's comment
 
 **Priority:** P3
+**Implemented:** yes
 **Setup:** the student has sent `Перша відповідь`, and the admin has returned it with the comment `Рядок А`, a line break, `Рядок Б`. Both through the API.
 
 **Steps:**
@@ -135,6 +141,7 @@ A chapter can have a homework task. An enrolled student answers it on the lesson
 #### 3.1. [E2E-0906] Admin sees every submission with student, chapter, status and answer
 
 **Priority:** P1
+**Implemented:** yes
 **Setup:** published chapters `Розділ А` and `Розділ Б`, both with homework. Two new students, both enrolled (`studentApi` and a second one through `openApiAs`, registered for cleanup). The first sends `Відповідь **першого** <b>студента</b>` in `Розділ А`; the second sends `Відповідь другого студента` in `Розділ Б`. The admin accepts the second one with the comment `Чудова робота`. All through the API.
 
 **Steps:**
@@ -155,6 +162,7 @@ A chapter can have a homework task. An enrolled student answers it on the lesson
 #### 3.2. [E2E-0907] Admin's own homework appears in the list without enrolling the admin
 
 **Priority:** P3
+**Implemented:** yes
 **Setup:** a published chapter `Перший розділ` with homework. The admin, not enrolled, sends `Відповідь адміністратора` for it through the API.
 
 **Steps:**
@@ -168,6 +176,7 @@ A chapter can have a homework task. An enrolled student answers it on the lesson
 #### 3.3. [E2E-0908] A course without submissions says that there is no work to review
 
 **Priority:** P3
+**Implemented:** yes
 **Setup:** none beyond the course.
 
 **Steps:**
@@ -193,15 +202,16 @@ A chapter can have a homework task. An enrolled student answers it on the lesson
 
 | ID       | Priority | Scenario name                         | Body                                 | Error                                                               | Implemented |
 | -------- | -------- | ------------------------------------- | ------------------------------------ | ------------------------------------------------------------------- | ----------- |
-| API-0901 | P2       | Answer of 2 characters after trimming | `{"content":"  \n ab \t "}`          | `Додайте відповідь або посилання` [Add an answer or a link]         |             |
-| API-0902 | P2       | Answer of only whitespace             | `{"content":"     "}`                | `Додайте відповідь або посилання`                                   |             |
-| API-0903 | P3       | Answer of 10 001 characters           | `content`: `a` repeated 10 001 times | `Не більше 10000 символів: content` [No more than 10000 characters] |             |
-| API-0904 | P3       | Body without `content`                | `{}`                                 | `Обов’язкове поле: content` [Required field]                        |             |
-| API-0905 | P3       | `content` that isn't text             | `{"content":123}`                    | `Потрібен текст: content` [Text is required]                        |             |
+| API-0901 | P2       | Answer of 2 characters after trimming | `{"content":"  \n ab \t "}`          | `Додайте відповідь або посилання` [Add an answer or a link]         | yes         |
+| API-0902 | P2       | Answer of only whitespace             | `{"content":"     "}`                | `Додайте відповідь або посилання`                                   | yes         |
+| API-0903 | P3       | Answer of 10 001 characters           | `content`: `a` repeated 10 001 times | `Не більше 10000 символів: content` [No more than 10000 characters] | yes         |
+| API-0904 | P3       | Body without `content`                | `{}`                                 | `Обов’язкове поле: content` [Required field]                        | yes         |
+| API-0905 | P3       | `content` that isn't text             | `{"content":123}`                    | `Потрібен текст: content` [Text is required]                        | yes         |
 
 #### 4.2. [API-0906] A chapter with whitespace-only homework takes no submission
 
 **Priority:** P2
+**Implemented:** yes
 **Setup:** instead of the homework from the notes, the chapter's `homework` is `" \n\t "`, saved by the admin through the API.
 
 **Steps:**
@@ -216,6 +226,7 @@ A chapter can have a homework task. An enrolled student answers it on the lesson
 #### 4.3. [API-0907] A pending submission can't be replaced
 
 **Priority:** P2
+**Implemented:** yes
 **Setup:** the student has sent `Перша відповідь`.
 
 **Steps:**
@@ -240,8 +251,8 @@ A chapter can have a homework task. An enrolled student answers it on the lesson
 
 | ID       | Priority | Scenario name                    | Sent `content`                                    | Stored `content`          | Implemented |
 | -------- | -------- | -------------------------------- | ------------------------------------------------- | ------------------------- | ----------- |
-| API-0908 | P3       | 3 characters between spaces      | `"  abc  "`                                       | `abc`                     |             |
-| API-0909 | P3       | 10 000 characters between spaces | two spaces, `a` repeated 10 000 times, two spaces | `a` repeated 10 000 times |             |
+| API-0908 | P3       | 3 characters between spaces      | `"  abc  "`                                       | `abc`                     | yes         |
+| API-0909 | P3       | 10 000 characters between spaces | two spaces, `a` repeated 10 000 times, two spaces | `a` repeated 10 000 times | yes         |
 
 ### 5. Review through the API
 
@@ -253,6 +264,7 @@ A chapter can have a homework task. An enrolled student answers it on the lesson
 #### 5.1. [API-0910] Student can't replace accepted homework
 
 **Priority:** P1
+**Implemented:** yes
 **Setup:** the admin has accepted the submission with `{"status":"ACCEPTED","feedback":"Добре"}`.
 
 **Steps:**
@@ -267,6 +279,7 @@ A chapter can have a homework task. An enrolled student answers it on the lesson
 #### 5.2. [API-0911] Admin returns accepted homework for revision and the student resubmits
 
 **Priority:** P2
+**Implemented:** yes
 **Setup:** the admin has accepted the submission.
 
 **Steps:**
@@ -295,17 +308,18 @@ A chapter can have a homework task. An enrolled student answers it on the lesson
 
 | ID       | Priority | Scenario name                  | Body                                        | Error                                                                                         | Implemented |
 | -------- | -------- | ------------------------------ | ------------------------------------------- | --------------------------------------------------------------------------------------------- | ----------- |
-| API-0912 | P2       | Revision without a comment     | `{"status":"REVISION"}`                     | `Поясніть, що потрібно доопрацювати` [Explain what needs revision]                            |             |
-| API-0913 | P2       | Revision with an empty comment | `{"status":"REVISION","feedback":""}`       | `Поясніть, що потрібно доопрацювати`                                                          |             |
-| API-0914 | P2       | Revision with a blank comment  | `{"status":"REVISION","feedback":"  \n "}`  | `Поясніть, що потрібно доопрацювати`                                                          |             |
-| API-0915 | P2       | Unknown status                 | `{"status":"PENDING","feedback":"x"}`       | `Потрібне одне зі значень ACCEPTED, REVISION: status` [One of ACCEPTED, REVISION is required] |             |
-| API-0916 | P3       | Review without a status        | `{"feedback":"x"}`                          | `Обов’язкове поле: status`                                                                    |             |
-| API-0917 | P3       | Comment that isn't text        | `{"status":"ACCEPTED","feedback":5}`        | `Потрібен текст: feedback`                                                                    |             |
-| API-0918 | P3       | Comment of 5001 characters     | `status` `REVISION`, `feedback`: `b` × 5001 | `Не більше 5000 символів: feedback`                                                           |             |
+| API-0912 | P2       | Revision without a comment     | `{"status":"REVISION"}`                     | `Поясніть, що потрібно доопрацювати` [Explain what needs revision]                            | yes         |
+| API-0913 | P2       | Revision with an empty comment | `{"status":"REVISION","feedback":""}`       | `Поясніть, що потрібно доопрацювати`                                                          | yes         |
+| API-0914 | P2       | Revision with a blank comment  | `{"status":"REVISION","feedback":"  \n "}`  | `Поясніть, що потрібно доопрацювати`                                                          | yes         |
+| API-0915 | P2       | Unknown status                 | `{"status":"PENDING","feedback":"x"}`       | `Потрібне одне зі значень ACCEPTED, REVISION: status` [One of ACCEPTED, REVISION is required] | yes         |
+| API-0916 | P3       | Review without a status        | `{"feedback":"x"}`                          | `Обов’язкове поле: status`                                                                    | yes         |
+| API-0917 | P3       | Comment that isn't text        | `{"status":"ACCEPTED","feedback":5}`        | `Потрібен текст: feedback`                                                                    | yes         |
+| API-0918 | P3       | Comment of 5001 characters     | `status` `REVISION`, `feedback`: `b` × 5001 | `Не більше 5000 символів: feedback`                                                           | yes         |
 
 #### 5.4. [API-0919] A comment of 5000 characters is accepted and trimmed
 
 **Priority:** P3
+**Implemented:** yes
 
 **Steps:**
 
@@ -317,6 +331,7 @@ A chapter can have a homework task. An enrolled student answers it on the lesson
 #### 5.5. [API-0920] Reviewing an unknown submission is rejected
 
 **Priority:** P3
+**Implemented:** yes
 
 **Steps:**
 
@@ -328,6 +343,7 @@ A chapter can have a homework task. An enrolled student answers it on the lesson
 #### 5.6. [API-0921] Admin accepts returned work without a resubmission
 
 **Priority:** P3
+**Implemented:** yes
 **Setup:** the admin has returned the submission with `{"status":"REVISION","feedback":"Додайте тести"}`.
 
 **Steps:**
@@ -342,6 +358,7 @@ A chapter can have a homework task. An enrolled student answers it on the lesson
 #### 5.7. [API-0922] A submission survives clearing the chapter's homework
 
 **Priority:** P3
+**Implemented:** yes
 **Setup:** the admin has accepted the submission with `{"status":"ACCEPTED","feedback":"Добре"}`.
 
 **Steps:**

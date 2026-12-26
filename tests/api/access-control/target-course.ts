@@ -72,8 +72,10 @@ export async function createTargetCourse(
     cleanup.addUser(learnerId);
     await learnerApi.enrolments.enrol(courseId);
     await learnerApi.homework.submitHomework(courseId, chapterId, firstAnswer);
-    const lesson = await learnerApi.chapters.getChapter(courseId, chapterId);
-    const submissionId = String(lesson.submission?.id);
+    const submissionId = await learnerApi.chapters.getSubmissionId(
+        courseId,
+        chapterId,
+    );
     await adminApi.homework.reviewHomework(
         courseId,
         submissionId,

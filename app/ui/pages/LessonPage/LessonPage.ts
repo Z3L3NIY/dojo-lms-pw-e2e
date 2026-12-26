@@ -1,7 +1,13 @@
-import type { Locator } from "@playwright/test";
+import { expect, type Locator, type Response } from "@playwright/test";
 import { ExerciseCard } from "@components";
 import { BasePage } from "../BasePage";
 import { LessonPageLocators } from "./LessonPageLocators";
+
+const homeworkPath = /^\/api\/courses\/[^/]+\/chapters\/[^/]+\/homework$/;
+
+const isHomeworkSubmission = (response: Response): boolean =>
+    response.request().method() === "POST" &&
+    homeworkPath.test(new URL(response.url()).pathname);
 
 export class LessonPage extends BasePage {
     readonly url = "/learn";
@@ -15,6 +21,35 @@ export class LessonPage extends BasePage {
     /** The tab isn't kept after a reload. */
     async openExercisesTab(): Promise<void> {
         await this.locators.exercisesTab.click();
+    }
+
+    /** The tab isn't kept after a reload. */
+    async openHomeworkTab(): Promise<void> {
+        await this.locators.homeworkTab.click();
+    }
+
+    /** Sends the first answer and waits until the server has saved it. */
+    async submitHomework(answer: string): Promise<void> {
+        await this.saveHomework(() => this.attemptSubmitHomework(answer));
+    }
+
+    /** Only fills and submits, for an answer that the app rejects. */
+    async attemptSubmitHomework(answer: string): Promise<void> {
+        await this.locators.answerInput.fill(answer);
+        await this.locators.submitHomeworkButton.click();
+    }
+
+    /** Replaces returned homework and waits until the server has saved it. */
+    async resubmitHomework(answer: string): Promise<void> {
+        await this.saveHomework(async () => {
+            await this.locators.answerInput.fill(answer);
+            await this.locators.resubmitHomeworkButton.click();
+        });
+    }
+
+    /** The task, status, answer or comment in the homework tab, by its whole text. */
+    homeworkText(text: string): Locator {
+        return this.locators.homeworkPanel.getByText(text, { exact: true });
     }
 
     exerciseCard(title: string): ExerciseCard {
@@ -37,5 +72,12 @@ export class LessonPage extends BasePage {
         return this.locators.heading.and(
             this.page.getByRole("heading", { name: title, exact: true }),
         );
+    }
+
+    private async saveHomework(submit: () => Promise<void>): Promise<void> {
+        const responsePromise = this.page.waitForResponse(isHomeworkSubmission);
+        await submit();
+        const response = await responsePromise;
+        expect(response.status(), await response.text()).toBe(200);
     }
 }

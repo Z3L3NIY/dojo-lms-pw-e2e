@@ -18,6 +18,7 @@ on:
             enrolment,
             access-control,
             exercises,
+            homework,
           ]
       grep:
         description: "Test ID, tag or title, such as E2E-0201 (replaces the feature)"

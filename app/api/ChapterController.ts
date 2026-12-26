@@ -31,6 +31,18 @@ export class ChapterController extends BaseController {
         return (await response.json()) as Lesson;
     }
 
+    /** The ID of the user's homework, for its review. No endpoint lists submissions. */
+    async getSubmissionId(
+        courseId: string,
+        chapterId: string,
+    ): Promise<string> {
+        const { submission } = await this.getChapter(courseId, chapterId);
+        if (!submission) {
+            throw new Error(`No homework was sent for chapter ${chapterId}`);
+        }
+        return submission.id;
+    }
+
     async getChapterRequest(
         courseId: string,
         chapterId: string,
