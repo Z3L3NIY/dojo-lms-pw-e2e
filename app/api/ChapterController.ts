@@ -44,6 +44,15 @@ export class ChapterController extends BaseController {
         );
     }
 
+    /** Not the JSON API: the lesson page, as HTML or, with `RSC: 1`, as its data. */
+    async getLessonPageRequest(
+        courseId: string,
+        chapterId: string,
+        options?: RequestOptions,
+    ): Promise<APIResponse> {
+        return this.send("GET", `/learn/${courseId}/${chapterId}`, {}, options);
+    }
+
     /** The chapter with its quiz answers, for the admin. */
     async getAdminChapterRequest(
         courseId: string,

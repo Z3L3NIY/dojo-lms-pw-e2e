@@ -16,6 +16,7 @@ A student solves two kinds of exercise on the lesson page, tab `Вправи` [E
 #### 1.1. [API-0801] Student's lesson and attempt responses don't reveal the quiz answer
 
 **Priority:** P1
+**Implemented:** yes
 **Setup:** the course and the student from the notes.
 
 **Steps:**
@@ -34,6 +35,7 @@ A student solves two kinds of exercise on the lesson page, tab `Вправи` [E
 #### 1.2. [API-0802] Lesson page sends no quiz answer to the student
 
 **Priority:** P1
+**Implemented:** yes
 **Setup:** the course and the student from the notes. The student has sent `{"answer":0}`. A method that requests `GET /learn/<courseId>/<chapterId>` with optional headers has to be added to a controller.
 
 **Steps:**
@@ -72,10 +74,10 @@ A student solves two kinds of exercise on the lesson page, tab `Вправи` [E
 
 | ID       | Priority | Scenario name                            | Body             | Implemented |
 | -------- | -------- | ---------------------------------------- | ---------------- | ----------- |
-| API-0803 | P3       | Attempt without an answer is rejected    | `{}`             |             |
-| API-0804 | P3       | Negative answer is rejected              | `{"answer":-1}`  |             |
-| API-0805 | P3       | Answer after the last option is rejected | `{"answer":3}`   |             |
-| API-0806 | P3       | Answer sent as text is rejected          | `{"answer":"1"}` |             |
+| API-0803 | P3       | Attempt without an answer is rejected    | `{}`             | yes         |
+| API-0804 | P3       | Negative answer is rejected              | `{"answer":-1}`  | yes         |
+| API-0805 | P3       | Answer after the last option is rejected | `{"answer":3}`   | yes         |
+| API-0806 | P3       | Answer sent as text is rejected          | `{"answer":"1"}` | yes         |
 
 #### 2.2. A malformed code result is rejected (data-driven)
 
@@ -94,9 +96,9 @@ A student solves two kinds of exercise on the lesson page, tab `Вправи` [E
 
 | ID       | Priority | Scenario name                           | Body                                             | Implemented |
 | -------- | -------- | --------------------------------------- | ------------------------------------------------ | ----------- |
-| API-0807 | P3       | Code result without passed is rejected  | `{"code":"function solve(a) { return a; }"}`     |             |
-| API-0808 | P3       | Code that isn't text is rejected        | `{"code":1,"passed":true}`                       |             |
-| API-0809 | P3       | Code over 20 000 characters is rejected | `{"code":<20 001 characters "x">,"passed":true}` |             |
+| API-0807 | P3       | Code result without passed is rejected  | `{"code":"function solve(a) { return a; }"}`     | yes         |
+| API-0808 | P3       | Code that isn't text is rejected        | `{"code":1,"passed":true}`                       | yes         |
+| API-0809 | P3       | Code over 20 000 characters is rejected | `{"code":<20 001 characters "x">,"passed":true}` | yes         |
 
 ### 3. Solving a quiz
 
@@ -109,6 +111,7 @@ Every test creates through the API a published course, a published chapter and t
 #### 3.1. [E2E-0801] Student answers a quiz wrong, tries again and passes
 
 **Priority:** P1
+**Implemented:** yes
 **Setup:** as in the notes.
 
 **Steps:**
@@ -129,6 +132,7 @@ Every test creates through the API a published course, a published chapter and t
 #### 3.2. [E2E-0802] Passed quiz stays passed after a wrong answer and a reload
 
 **Priority:** P1
+**Implemented:** yes
 **Setup:** as in the notes.
 
 **Steps:**
@@ -154,6 +158,7 @@ Every test creates through the API a published course, a published chapter and o
 #### 4.1. [E2E-0803] Correct solution passes all tests and is kept after a reload
 
 **Priority:** P1
+**Implemented:** yes
 **Setup:** the exercise `Сума`.
 
 **Steps:**
@@ -171,6 +176,7 @@ Every test creates through the API a published course, a published chapter and o
 #### 4.2. [E2E-0804] Wrong solution shows the failed tests and isn't a pass
 
 **Priority:** P1
+**Implemented:** yes
 **Setup:** the exercise `Сума`.
 
 **Steps:**
@@ -187,6 +193,7 @@ Every test creates through the API a published course, a published chapter and o
 #### 4.3. [E2E-0805] Correct solution that ends with a line comment passes
 
 **Priority:** P2
+**Implemented:** yes
 **Possible bug:** B3, code whose last line has a `//` comment is reported as having no `solve`
 **Setup:** the exercise `Сума`.
 
@@ -199,6 +206,7 @@ Every test creates through the API a published course, a published chapter and o
 #### 4.4. [E2E-0806] Object key order doesn't matter
 
 **Priority:** P2
+**Implemented:** yes
 **Setup:** the exercise `Порівняння`.
 
 **Steps:**
@@ -219,12 +227,13 @@ Every test creates through the API a published course, a published chapter and o
 
 | ID       | Priority | Scenario name                 | Code                                                 | Status line                                                            | Implemented |
 | -------- | -------- | ----------------------------- | ---------------------------------------------------- | ---------------------------------------------------------------------- | ----------- |
-| E2E-0807 | P2       | Different array order fails   | `function solve() { return { a: 1, b: [2, 1] }; }`   | `✗ Тест 1: очікується {"a":1,"b":[1,2]}, отримано {"a":1,"b":[2,1]}`   |             |
-| E2E-0808 | P2       | Number returned as text fails | `function solve() { return { a: "1", b: [1, 2] }; }` | `✗ Тест 1: очікується {"a":1,"b":[1,2]}, отримано {"a":"1","b":[1,2]}` |             |
+| E2E-0807 | P2       | Different array order fails   | `function solve() { return { a: 1, b: [2, 1] }; }`   | `✗ Тест 1: очікується {"a":1,"b":[1,2]}, отримано {"a":1,"b":[2,1]}`   | yes         |
+| E2E-0808 | P2       | Number returned as text fails | `function solve() { return { a: "1", b: [1, 2] }; }` | `✗ Тест 1: очікується {"a":1,"b":[1,2]}, отримано {"a":"1","b":[1,2]}` | yes         |
 
 #### 4.6. [E2E-0814] Async solution passes
 
 **Priority:** P2
+**Implemented:** yes
 **Setup:** the exercise `Сума`.
 
 **Steps:**
@@ -244,6 +253,7 @@ A run that times out takes over 5 s: give the expects that wait for it `{ timeou
 #### 5.1. [E2E-0809] Infinite loop is stopped and the page keeps working
 
 **Priority:** P1
+**Implemented:** yes
 **Setup:** as in the notes, plus a quiz `Квіз` (prompt `Оберіть Б`, options `Варіант А`, `Варіант Б`, `answer: 1`) in the same chapter.
 
 **Steps:**
@@ -281,9 +291,9 @@ A run that times out takes over 5 s: give the expects that wait for it `{ timeou
 
 | ID       | Priority | Scenario name                   | Code                                            | Alert contains                                         | Implemented |
 | -------- | -------- | ------------------------------- | ----------------------------------------------- | ------------------------------------------------------ | ----------- |
-| E2E-0810 | P2       | Syntax error is shown           | `function solve( {`                             | `Unexpected token` (the browser's own text)            |             |
-| E2E-0811 | P2       | Code without solve is reported  | `const x = 1;`                                  | `Оголосіть функцію solve` [Declare the function solve] |             |
-| E2E-0812 | P2       | Thrown error's message is shown | `function solve() { throw new Error("boom"); }` | `boom`                                                 |             |
+| E2E-0810 | P2       | Syntax error is shown           | `function solve( {`                             | `Unexpected token` (the browser's own text)            | yes         |
+| E2E-0811 | P2       | Code without solve is reported  | `const x = 1;`                                  | `Оголосіть функцію solve` [Declare the function solve] | yes         |
+| E2E-0812 | P2       | Thrown error's message is shown | `function solve() { throw new Error("boom"); }` | `boom`                                                 | yes         |
 
 ### 6. Code sandbox
 
@@ -296,6 +306,7 @@ Don't assert on the page's requests: Chromium reports the blocked `fetch` of `/a
 #### 6.1. [E2E-0813] Student code can't reach the network, the page or the session
 
 **Priority:** P1
+**Implemented:** yes
 **Setup:** the admin creates through the API a published course, a published chapter and a code exercise `Пісочниця` (prompt `Перевірте доступ`, tests `[{"input":[],"expected":null}]`); the student is enrolled. The code below is the student's answer; `<BASE_URL>` is `env.BASE_URL`, an absolute URL, because a relative one fails in the sandbox for another reason.
 
 ```js

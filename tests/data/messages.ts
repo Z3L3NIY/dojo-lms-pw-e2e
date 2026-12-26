@@ -21,6 +21,13 @@ export const messages = {
     invalidOrigin: "Неприпустиме джерело запиту",
     enrolFirst: "Спочатку запишіться на курс",
 
+    // Exercises
+    chooseAnswer: "Оберіть відповідь",
+    wrongAnswer: "Відповідь неправильна. Спробуйте ще раз.",
+    invalidRunResult: "Некоректний результат виконання",
+    runTimeLimit: "Час виконання перевищено (5 секунд)",
+    declareSolve: "Оголосіть функцію solve",
+
     // Enrolment
     enrolledInCourse: "Ви записані на курс.",
 

@@ -102,6 +102,7 @@ through their `index.ts`, and these aliases exist: `@pages`, `@components`, `@ap
   `Set-Cookie` parsing).
 - **`tests/fixtures/`** (`@fixtures`): one file per concern, merged in `index.ts`: `pages.ts` (page objects), `auth.ts`
   (signed-in users, new students), `api.ts` (controllers per user), `cleanup.ts` (deletes a test's users and courses),
+  `lessons.ts` (a course with one chapter, exercises and the enrolled student),
   `console.ts` (console errors), `network.ts` (the page's API requests, held answers). **Register every new page object in `pages.ts` and every new controller in `api.ts`.**
   Details: `playwright-fixtures` skill.
 - **`tests/data/`** (`@data`): only data used by several areas or by API specs. `users.ts` has
@@ -119,10 +120,10 @@ through their `index.ts`, and these aliases exist: `@pages`, `@components`, `@ap
   kebab case and name the group: `enrol.spec.ts`, `sign-in-errors.spec.ts`.
 - Titles look like `[E2E-0201] Scenario name` (API specs: `[API-0201] ...`). IDs are unique across the repo. The prefix
   counts: `E2E-0601` and `API-0601` are two different IDs in the same block. Blocks of 100 per area: sign-up 01xx,
-  sign-in 02xx, sign-out 03xx, session 04xx, courses 05xx, enrolment 06xx, access-control 07xx. A new area takes the next
-  block that isn't in this list, `tests/` or `specs/`; the generator adds it here, and adds the area's tag to the `area`
-  options in `.github/workflows/playwright.yml` once it has tests. IDs in the skills' and agents' examples are only
-  illustrations. Never renumber. In data-driven tests, each row carries its own `testId`.
+  sign-in 02xx, sign-out 03xx, session 04xx, courses 05xx, enrolment 06xx, access-control 07xx, exercises
+  08xx. A new area takes the next block that isn't in this list, `tests/` or `specs/`; the generator adds it here, and
+  adds the area's tag to the `area` options in `.github/workflows/playwright.yml` once it has tests. IDs in the skills'
+  and agents' examples are only illustrations. Never renumber. In data-driven tests, each row carries its own `testId`.
 - Put tags in the details argument: `{ tag: ["@e2e", "@sign-in"] }` (`@api` instead of `@e2e` for API specs), in
   kebab case. Add `@smoke` or `@regression` only when the user asks.
 - Wrap each logical step in `test.step("...")`, using the plan's wording.
