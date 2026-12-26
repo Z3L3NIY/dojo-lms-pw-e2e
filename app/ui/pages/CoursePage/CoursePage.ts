@@ -15,6 +15,10 @@ export class CoursePage extends BasePage {
         await this.page.reload();
     }
 
+    async goToSignIn(): Promise<void> {
+        await this.locators.signInToLearnLink.click();
+    }
+
     async enrol(): Promise<void> {
         await this.locators.enrolButton.click();
     }
@@ -33,6 +37,11 @@ export class CoursePage extends BasePage {
         );
         await this.enrol();
         return responsePromise;
+    }
+
+    /** Any element with this text, to check that it isn't on the page. */
+    pageText(text: string): Locator {
+        return this.page.getByText(text);
     }
 
     /** The chapter's line in the programme, whether or not its title is a link. */

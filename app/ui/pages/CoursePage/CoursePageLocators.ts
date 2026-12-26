@@ -3,6 +3,25 @@ import { BasePageLocators } from "../BasePageLocators";
 
 // The app has no data-test attributes: locators use roles and Ukrainian accessible names.
 export class CoursePageLocators extends BasePageLocators {
+    readonly courseTitle: Locator = this.page
+        .getByRole("main")
+        .getByRole("heading", { level: 1 });
+    // The rendered Markdown has no role or name: its class is the only way to tell it from the rest of the page
+    readonly description: Locator = this.page
+        .getByRole("main")
+        .locator(".prose");
+    readonly descriptionHeading: Locator = this.description.getByRole(
+        "heading",
+        { level: 2 },
+    );
+    readonly descriptionListItems: Locator =
+        this.description.getByRole("listitem");
+    readonly descriptionBoldText: Locator =
+        this.description.getByRole("strong");
+    readonly descriptionLink: Locator = this.description.getByRole("link");
+    readonly signInToLearnLink: Locator = this.page
+        .getByRole("main")
+        .getByRole("link", { name: "Увійти для навчання" });
     readonly enrolButton: Locator = this.page
         .getByRole("main")
         .getByRole("button", { name: "Записатися на курс" });
@@ -19,6 +38,8 @@ export class CoursePageLocators extends BasePageLocators {
         .getByRole("main")
         .getByRole("heading", { name: "Програма курсу", exact: true })
         .locator("xpath=following-sibling::ol[1]");
+    // Every line, so that an unexpected one fails a check of the whole programme
+    readonly programmeItems: Locator = this.programme.getByRole("listitem");
     readonly errorMessage: Locator = this.page
         .getByRole("main")
         .getByRole("alert");

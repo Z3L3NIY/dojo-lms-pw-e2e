@@ -18,6 +18,22 @@ export class CourseController extends BaseController {
         return this.send("POST", "/api/courses", { data }, options);
     }
 
+    /** The public details of a published course. */
+    async getCourseRequest(
+        courseId: string,
+        options?: RequestOptions,
+    ): Promise<APIResponse> {
+        return this.send("GET", `/api/courses/${courseId}`, {}, options);
+    }
+
+    /** Not the JSON API: the HTML document of the public course page. */
+    async getCoursePageHtmlRequest(
+        courseId: string,
+        options?: RequestOptions,
+    ): Promise<APIResponse> {
+        return this.send("GET", `/courses/${courseId}`, {}, options);
+    }
+
     async getAdminCoursesRequest(
         options?: RequestOptions,
     ): Promise<APIResponse> {

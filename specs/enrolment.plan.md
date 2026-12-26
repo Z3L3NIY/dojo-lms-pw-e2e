@@ -15,6 +15,7 @@ Every published course has a public page, `/courses/:courseId`, with its Markdow
 #### 1.1. [E2E-0601] Guest reads the description and the numbered programme of a published course
 
 **Priority:** P2
+**Implemented:** yes
 **Setup:** the admin creates through the API a published course with a unique title, no category and the Markdown description `## Що ви вивчите\n\n- перший пункт\n\n**Важливо:** тест.\n\n[Документація](https://playwright.dev)` (`\n` is a line break). Then the chapters, in this order: `Чернетка розділу` (draft), `Перший розділ` (published), `Другий розділ` (published).
 
 **Steps:**
@@ -29,6 +30,7 @@ Every published course has a public page, `/courses/:courseId`, with its Markdow
 #### 1.2. [E2E-0602] Guest is offered to sign in to start learning
 
 **Priority:** P2
+**Implemented:** yes
 **Setup:** the admin creates through the API a published course with a unique title and one published chapter, `Перший розділ`.
 
 **Steps:**
@@ -115,6 +117,7 @@ Every published course has a public page, `/courses/:courseId`, with its Markdow
 #### 3.1. [E2E-0606] Admin is offered to go to learning without enrolling
 
 **Priority:** P3
+**Implemented:** yes
 **Setup:** the admin creates through the API a published course with a unique title, then the chapters in this order: `Чернетка розділу` (draft), `Перший розділ` (published), `Другий розділ` (published).
 
 **Steps:**
@@ -148,8 +151,8 @@ Every published course has a public page, `/courses/:courseId`, with its Markdow
 
 | ID       | Priority | Scenario name                                        | Sender      | Implemented |
 | -------- | -------- | ---------------------------------------------------- | ----------- | ----------- |
-| API-0601 | P1       | Guest gets no lesson content from the course API     | guest       |             |
-| API-0602 | P1       | Unenrolled student gets no lesson content in the API | new student |             |
+| API-0601 | P1       | Guest gets no lesson content from the course API     | guest       | yes         |
+| API-0602 | P1       | Unenrolled student gets no lesson content in the API | new student | yes         |
 
 #### 4.2. The public course page doesn't carry lesson content (data-driven)
 
@@ -164,8 +167,8 @@ Every published course has a public page, `/courses/:courseId`, with its Markdow
 
 | ID       | Priority | Scenario name                                     | Sender      | Implemented |
 | -------- | -------- | ------------------------------------------------- | ----------- | ----------- |
-| API-0603 | P1       | Guest's course page holds no lesson content       | guest       |             |
-| API-0604 | P1       | Unenrolled student's page holds no lesson content | new student |             |
+| API-0603 | P1       | Guest's course page holds no lesson content       | guest       | yes         |
+| API-0604 | P1       | Unenrolled student's page holds no lesson content | new student | yes         |
 
 ## Findings
 
