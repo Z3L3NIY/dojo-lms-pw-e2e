@@ -95,7 +95,8 @@ Use your own session: `playwright-cli -s=generator open http://127.0.0.1:3106/<r
 
 - **Checks are in the spec**, on `locators`, with web-first assertions. Page objects have no `expect*` methods.
 - **No raw locators in specs**, and never send requests from them directly: that belongs in page objects and controllers.
-  Waiting for a request is fine when it's what the test checks (`playwright-network` skill).
+  `page` is only for `expect(page)`. If the test checks a request, a page object action returns it (`playwright-network`
+  skill).
 - **Rejected input:** Chromium logs 4xx responses as console errors. Declare the expected ones with
   `ignoredConsoleErrors` in a nested `describe` around the tests that cause them.
 - **Data:** messages go to `messages` in `@data`. Rows of a table stay in the spec, or in `<area>.data.ts` if several

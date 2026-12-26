@@ -2,27 +2,7 @@
 import type { APIResponse } from "@playwright/test";
 import { demoCourse, messages } from "@data";
 import { expect, test } from "@fixtures";
-
-/** The values of the response's `Set-Cookie` headers, as the server sent them. */
-function setCookieHeaders(response: APIResponse): string[] {
-    return response
-        .headersArray()
-        .filter(({ name }) => name.toLowerCase() === "set-cookie")
-        .map(({ value }) => value);
-}
-
-/** The attributes of a `Set-Cookie` header by lower-case name. A flag's value is empty. */
-function cookieAttributes(header: string): Record<string, string> {
-    return Object.fromEntries(
-        header
-            .split(";")
-            .slice(1)
-            .map((attribute) => {
-                const [name = "", value = ""] = attribute.trim().split("=");
-                return [name.toLowerCase(), value];
-            }),
-    );
-}
+import { cookieAttributes, setCookieHeaders } from "@utils";
 
 /** The documented attributes of a new session cookie. `Secure` depends on the app's URL. */
 function checkSessionCookieAttributes(response: APIResponse): void {

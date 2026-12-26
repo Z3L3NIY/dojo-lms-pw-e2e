@@ -1,6 +1,6 @@
 import type { APIResponse } from "@playwright/test";
 import { BaseController, type RequestOptions } from "./BaseController";
-import type { CourseData } from "./CourseController.types";
+import type { CourseData, CourseDetails } from "./CourseController.types";
 
 export class CourseController extends BaseController {
     /** Returns the new course's ID. */
@@ -16,6 +16,12 @@ export class CourseController extends BaseController {
         options?: RequestOptions,
     ): Promise<APIResponse> {
         return this.send("POST", "/api/courses", { data }, options);
+    }
+
+    async getCourse(courseId: string): Promise<CourseDetails> {
+        const response = await this.getCourseRequest(courseId);
+        await this.checkStatus(response, 200);
+        return (await response.json()) as CourseDetails;
     }
 
     /** The public details of a published course. */

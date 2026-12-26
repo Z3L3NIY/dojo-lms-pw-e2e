@@ -1,8 +1,17 @@
 import { test as base } from "@playwright/test";
 
+type HeldResponses = {
+    /** The path of every request held so far. */
+    heldPaths: string[];
+    /** Lets the held requests and all later ones continue. */
+    release: () => void;
+};
+
 type NetworkFixtures = {
     /** API requests sent by the test's page so far, such as `POST /api/auth/sign-up`. */
     apiRequests: string[];
+    /** Holds the answers to the test page's requests for this path until `release` is called. */
+    holdResponses: (pathname: string) => Promise<HeldResponses>;
 };
 
 export const test = base.extend<NetworkFixtures>({
@@ -16,5 +25,26 @@ export const test = base.extend<NetworkFixtures>({
         });
 
         await use(requests);
+    },
+
+    holdResponses: async ({ page }, use) => {
+        await use(async (pathname) => {
+            const heldPaths: string[] = [];
+            let release!: () => void;
+            const released = new Promise<void>((resolve) => {
+                release = resolve;
+            });
+
+            await page.route(
+                (url) => url.pathname === pathname,
+                async (route) => {
+                    heldPaths.push(new URL(route.request().url()).pathname);
+                    await released;
+                    await route.continue();
+                },
+            );
+
+            return { heldPaths, release };
+        });
     },
 });

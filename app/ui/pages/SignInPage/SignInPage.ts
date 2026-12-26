@@ -12,4 +12,8 @@ export class SignInPage extends BasePage {
         await this.locators.passwordInput.fill(password);
         await this.locators.signInButton.click();
     }
+
+    async goToSignUp(): Promise<void> {
+        await this.locators.signUpLink.click();
+    }
 }

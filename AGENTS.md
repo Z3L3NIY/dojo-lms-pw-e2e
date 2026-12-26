@@ -83,8 +83,8 @@ through their `index.ts`, and these aliases exist: `@pages`, `@components`, `@ap
 - **`app/ui/pages/`** (`@pages`): page objects. Each page is a folder `<Name>Page/` with `<Name>Page.ts` (extends
   `BasePage`, sets a path-only `url`, holds actions and a public `readonly locators`), `<Name>PageLocators.ts` (extends
   `BasePageLocators`; `readonly` `Locator` field initializers only) and `index.ts`. `BasePage.ts` (owns `header`,
-  `abstract url`, shared `open()`) and `BasePageLocators.ts` are single files at the layer root. Pages with IDs in the
-  route add methods such as `openById(id)`.
+  `abstract url`, shared `open()`, `reload()`, `goBack()`) and `BasePageLocators.ts` are single files at the
+  layer root. Pages with IDs in the route add methods such as `openById(id)`.
 - **`app/ui/components/`** (`@components`): reusable blocks, no suffix (`Header`, `CourseCard`), same folder layout. They
   are reached through pages (`signInPage.header.locators.signInLink`), never through fixtures. When and how to extract
   one: `page-object-creator` skill.
@@ -98,10 +98,11 @@ through their `index.ts`, and these aliases exist: `@pages`, `@components`, `@ap
   tests. Tests get controllers from the fixtures in `api.ts`, never with `new`. Details: `api-controller-creator` skill.
 - **`app/config/`** (`@config`): `env`, the validated environment variables (`BASE_URL`, `ADMIN_*`, `STUDENT_*`,
   `FAIL_ON_CONSOLE_ERRORS`), defined in `env.ts`. `.env.example` lists every variable.
-- **`app/utils/`** (`@utils`): generic helpers without test data (session caching, console filtering, repeated requests).
+- **`app/utils/`** (`@utils`): generic helpers without test data (session caching, console filtering, repeated requests,
+  `Set-Cookie` parsing).
 - **`tests/fixtures/`** (`@fixtures`): one file per concern, merged in `index.ts`: `pages.ts` (page objects), `auth.ts`
   (signed-in users, new students), `api.ts` (controllers per user), `cleanup.ts` (deletes a test's users and courses),
-  `console.ts` (console errors), `network.ts` (the page's API requests). **Register every new page object in `pages.ts` and every new controller in `api.ts`.**
+  `console.ts` (console errors), `network.ts` (the page's API requests, held answers). **Register every new page object in `pages.ts` and every new controller in `api.ts`.**
   Details: `playwright-fixtures` skill.
 - **`tests/data/`** (`@data`): only data used by several areas or by API specs. `users.ts` has
   `seededUsers.admin`/`.student` (from env) and `createStudentCredentials()`. `messages.ts` has the Ukrainian sentences
@@ -128,8 +129,11 @@ through their `index.ts`, and these aliases exist: `@pages`, `@components`, `@ap
 - **Checks live in specs**: `await expect(signInPage.locators.errorMessage).toHaveText(messages.invalidCredentials)`.
   Page objects hold locators and actions only, with no `expect*` methods. One exception: an action may check what it
   needs to be reliable, such as waiting for a request and checking its status.
+- **In specs, `page` is only for `expect(page)`**, also `secondTab.page`; ESLint reports `page.…` as an error. Reloading,
+  going back and waiting for requests are page object actions, routing is a fixture in `network.ts`.
 - No `if` or other conditions inside tests (ESLint error): put them in a fixture, a page object or a helper. To send a
-  request many times, use `collectStatuses` (`@utils`), not a loop. Loops around tests, for data rows, are fine.
+  request many times, use `collectStatuses` (`@utils`), not a loop. Loops around tests, for data rows, are fine. Inside
+  a test, loop only over named steps, one `test.step` per item as in API-0202, so that a failure names its item.
 - Signed-in state: `test.use({ signedInAs: seededUsers.admin })` for seeded accounts, the `signedInStudent` fixture for
   a new student. Tests that change student state (enrolment, progress, homework) use a new student. Never change or
   delete seeded accounts or the seeded demo course; create your own.

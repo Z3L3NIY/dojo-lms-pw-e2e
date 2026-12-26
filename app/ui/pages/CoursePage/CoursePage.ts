@@ -11,10 +11,6 @@ export class CoursePage extends BasePage {
         await this.page.goto(`${this.url}/${courseId}`);
     }
 
-    async reload(): Promise<void> {
-        await this.page.reload();
-    }
-
     async goToSignIn(): Promise<void> {
         await this.locators.signInToLearnLink.click();
     }

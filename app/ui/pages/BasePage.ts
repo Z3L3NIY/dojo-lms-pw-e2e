@@ -17,4 +17,14 @@ export abstract class BasePage {
     async open(): Promise<void> {
         await this.page.goto(this.url);
     }
+
+    async reload(): Promise<void> {
+        await this.page.reload();
+    }
+
+    /** The browser's Back button. */
+    async goBack(): Promise<void> {
+        // Inside the app it's a client-side navigation: no `load` event follows
+        await this.page.goBack({ waitUntil: "commit" });
+    }
 }

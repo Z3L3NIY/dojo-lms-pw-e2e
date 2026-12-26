@@ -92,7 +92,7 @@ test.describe("Rejected sign-up", () => {
                     });
 
                     await test.step("The user is still a guest after a reload", async () => {
-                        await page.reload();
+                        await signUpPage.reload();
 
                         await expect(
                             signUpPage.header.locators.signInLink,
@@ -125,7 +125,7 @@ test.describe("Rejected sign-up", () => {
                     });
 
                     await test.step("The user is still a guest after a reload", async () => {
-                        await page.reload();
+                        await signUpPage.reload();
 
                         await expect(
                             signUpPage.header.locators.signInLink,
@@ -170,7 +170,7 @@ test.describe("Rejected sign-up", () => {
                 });
 
                 await test.step("The user is still a guest after a reload", async () => {
-                    await page.reload();
+                    await signUpPage.reload();
 
                     await expect(page).toHaveURL("/sign-up");
                     await expect(

@@ -28,9 +28,9 @@ Usually not: every action has a visible result, and a web-first assertion on it 
 | -------------------------------------------------- | -------------------------------------------------------------- |
 | to know that an action has worked                  | no network wait: check the visible result                      |
 | the ID of a user or course created through the UI  | `waitForResponse` inside the page object action                |
-| to check what the browser sent                     | `waitForRequest` in the spec                                   |
+| to check what the browser sent                     | `waitForRequest` in an action that returns the request         |
 | to check that nothing was sent                     | the `apiRequests` fixture                                      |
-| to see how the UI handles a failed or slow request | `page.route`                                                   |
+| to see how the UI handles a failed or slow request | a fixture in `network.ts`, such as `holdResponses`             |
 | to check a status or an error body                 | an API test with a controller (`api-controller-creator` skill) |
 
 **Check the visible result before you leave the page or read the data elsewhere** (`goto`, `reload`, a second tab or
@@ -56,8 +56,8 @@ lost the change.
    students and files.
 3. **Don't filter by status.** A 400 would then end in a timeout instead of showing the server's message. Check the
    status after the wait, with the body as the message.
-4. **The action owns the wait** if it needs the response to do its job. Specs wait themselves only when the request is
-   what the test checks.
+4. **The page object owns the wait**, never the spec. If the test checks the request or the response, add an action that
+   returns it: `enrolAndGetResponse()`, `openAndGetRequest()`.
 5. **If the wait times out**, the request was probably never sent: look for a field blocked by the browser or a
    dismissed confirm before you change the predicate. Don't raise the timeout.
 6. **Don't mock the app's API** to replace real behaviour. `page.route` is only for failures and delays that the app
@@ -65,14 +65,25 @@ lost the change.
 
 ## Check what was sent
 
+The action in the page object:
+
 ```typescript
-const requestPromise = page.waitForRequest(
-    (request) =>
-        new URL(request.url()).pathname === `/api/courses/${courseId}` &&
-        request.method() === "PATCH",
-);
-await adminCoursePage.courseForm.locators.saveButton.click();
-const request = await requestPromise;
+/** Also returns the browser's request, for tests that check it. */
+async saveAndGetRequest(courseId: string): Promise<Request> {
+    const requestPromise = this.page.waitForRequest(
+        (request) =>
+            new URL(request.url()).pathname === `/api/courses/${courseId}` &&
+            request.method() === "PATCH",
+    );
+    await this.courseForm.save();
+    return requestPromise;
+}
+```
+
+The check in the spec:
+
+```typescript
+const request = await adminCoursePage.saveAndGetRequest(courseId);
 expect(request.postDataJSON()).toMatchObject({ published: false });
 ```
 
@@ -94,21 +105,26 @@ The action that accepts the confirm is in the `page-object-creator` skill ("Dial
 - **Cancelling** is a second action, such as `cancelDeleteCourse()`: the same code with `dialog.dismiss()`. The spec
   then reloads the page and checks that the item is still there and that `apiRequests` is empty. The list matters: the
   reload could cancel a request sent by mistake.
-- **The text** is checked in the spec, around the normal action. Without an action that accepts or dismisses, the click
-  would hang.
+- **The text** is returned by a second action around the normal one, and checked in the spec. The normal action must
+  accept or dismiss the confirm, or the click would hang.
 
     ```typescript
-    const dialogPromise = page.waitForEvent("dialog");
-    await adminCoursePage.deleteCourse();
-    const dialog = await dialogPromise;
-    expect(dialog.message()).toBe(messages.confirmDeleteCourse);
+    /** Also returns the confirm's text, for tests that check it. */
+    async deleteCourseAndGetConfirmText(): Promise<string> {
+        const dialogPromise = this.page.waitForEvent("dialog");
+        await this.deleteCourse();
+        const dialog = await dialogPromise;
+        return dialog.message();
+    }
     ```
 
 ## Failed and slow requests
 
-Set the route up after opening the page and before the action: `await page.route("**/api/courses", handler)`.
+Routes are set up by fixtures in `tests/fixtures/network.ts`. Call them after opening the page and before the action.
 
-- **Network failure:** `(route) => route.abort()`. Check that the alert says `Помилка мережі`, the input is still there and
-  the button is enabled again. Known issue Q10 has the exceptions. Chromium logs `net::ERR_FAILED`: declare it in `ignoredConsoleErrors`.
-- **Slow server:** wait in the handler, then `await route.continue()`. Use it to check the disabled button `Зачекайте…`.
+- **Network failure:** no fixture yet; the first test that needs it adds one with
+  `route.abort()`. Check that the alert says `Помилка мережі`, the input is still there and the button is enabled again. Known issue Q10 has the exceptions. Chromium logs `net::ERR_FAILED`: declare it in `ignoredConsoleErrors`.
+- **Slow server:** `const held = await holdResponses("/api/courses")`, then the action, the checks and `held.release()`.
+  First check with `expect.poll(() => held.heldPaths)` that a request is held (example: E2E-0306). Use it to check the
+  disabled button `Зачекайте…`.
   What the request creates still needs cleanup.
