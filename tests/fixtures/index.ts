@@ -6,6 +6,7 @@ import { test as consoleTest } from "./console";
 import { test as lessonsTest } from "./lessons";
 import { test as networkTest } from "./network";
 import { test as pagesTest } from "./pages";
+import { test as progressTest } from "./progress";
 
 export const test = mergeTests(
     pagesTest,
@@ -15,8 +16,10 @@ export const test = mergeTests(
     networkTest,
     apiTest,
     lessonsTest,
+    progressTest,
 );
 export { expect } from "@playwright/test";
 export type { Api } from "./api";
 export type { Cleanup } from "./cleanup";
 export type { PageObjects } from "./pages";
+export type { ChapterWork } from "./progress";

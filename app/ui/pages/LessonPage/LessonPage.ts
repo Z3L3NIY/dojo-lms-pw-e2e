@@ -9,6 +9,12 @@ const isHomeworkSubmission = (response: Response): boolean =>
     response.request().method() === "POST" &&
     homeworkPath.test(new URL(response.url()).pathname);
 
+const progressPath = /^\/api\/courses\/[^/]+\/chapters\/[^/]+\/progress$/;
+
+const isProgressChange = (response: Response): boolean =>
+    response.request().method() === "POST" &&
+    progressPath.test(new URL(response.url()).pathname);
+
 export class LessonPage extends BasePage {
     readonly url = "/learn";
 
@@ -16,6 +22,18 @@ export class LessonPage extends BasePage {
 
     async openById(courseId: string, chapterId: string): Promise<void> {
         await this.page.goto(`${this.url}/${courseId}/${chapterId}`);
+    }
+
+    /** Undoes the read mark and waits until the server has saved it. */
+    async undoReadMark(): Promise<void> {
+        const responsePromise = this.page.waitForResponse(isProgressChange);
+        await this.locators.undoReadButton.click();
+        const response = await responsePromise;
+        expect(response.status(), await response.text()).toBe(200);
+    }
+
+    async goToDashboard(): Promise<void> {
+        await this.locators.dashboardLink.click();
     }
 
     /** The tab isn't kept after a reload. */

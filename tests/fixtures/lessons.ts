@@ -9,6 +9,24 @@ export type Lesson = {
     chapterId: string;
 };
 
+/** A chapter to create: published and titled `Перший розділ` unless said otherwise. */
+export type ChapterSetup = Partial<ChapterData> & {
+    exercises?: ExerciseData[];
+};
+
+export type CreatedChapter = Lesson & {
+    title: string;
+    /** In the order they were passed in. */
+    exercises: (ExerciseData & { id: string })[];
+};
+
+export type CreatedCourse<Chapters extends ChapterSetup[]> = {
+    courseId: string;
+    title: string;
+    /** One per chapter, in the course's order. */
+    chapters: { [Index in keyof Chapters]: CreatedChapter };
+};
+
 export type EnrolledLesson<Exercises extends ExerciseData[]> = Lesson & {
     /** One per exercise, in the order they were passed in. */
     exerciseIds: { [Index in keyof Exercises]: string };
@@ -19,6 +37,14 @@ export type SubmittedLesson = Lesson & {
 };
 
 type LessonFixtures = {
+    /** Creates a published course with the chapters, in this order. Nobody is enrolled. It's deleted after the test. */
+    createCourse: <Chapters extends ChapterSetup[]>(
+        ...chapters: Chapters
+    ) => Promise<CreatedCourse<Chapters>>;
+    /** Like `createCourse`, and the test's new student is enrolled. */
+    createEnrolledCourse: <Chapters extends ChapterSetup[]>(
+        ...chapters: Chapters
+    ) => Promise<CreatedCourse<Chapters>>;
     /**
      * Creates a published course with one published chapter and the exercises, and enrols the test's new student,
      * the same one as `studentApi` and `signedInStudent`. The course is deleted after the test.
@@ -32,53 +58,104 @@ type LessonFixtures = {
     createSubmittedLesson: (answer: string) => Promise<SubmittedLesson>;
 };
 
+async function buildCourse<Chapters extends ChapterSetup[]>(
+    adminApi: Api,
+    cleanup: Cleanup,
+    chapters: Chapters,
+): Promise<CreatedCourse<Chapters>> {
+    const course = createCourseData();
+    const courseId = await adminApi.courses.createCourse(course);
+    cleanup.addCourse(courseId);
+
+    const created: CreatedChapter[] = [];
+    // One by one: the course and the lesson keep the order of creation
+    for (const { exercises = [], ...chapter } of chapters) {
+        const data = { title: "Перший розділ", published: true, ...chapter };
+        const chapterId = await adminApi.chapters.createChapter(courseId, data);
+        const createdExercises: CreatedChapter["exercises"] = [];
+        for (const exercise of exercises) {
+            const id = await adminApi.exercises.createExercise(
+                courseId,
+                chapterId,
+                exercise,
+            );
+            createdExercises.push({ ...exercise, id });
+        }
+        created.push({
+            courseId,
+            chapterId,
+            title: data.title,
+            exercises: createdExercises,
+        });
+    }
+
+    return {
+        courseId,
+        title: course.title,
+        chapters: created as CreatedCourse<Chapters>["chapters"],
+    };
+}
+
+/** `buildCourse`, with the student enrolled. */
+async function buildEnrolledCourse<Chapters extends ChapterSetup[]>(
+    adminApi: Api,
+    studentApi: Api,
+    cleanup: Cleanup,
+    chapters: Chapters,
+): Promise<CreatedCourse<Chapters>> {
+    const course = await buildCourse(adminApi, cleanup, chapters);
+    await studentApi.enrolments.enrol(course.courseId);
+    return course;
+}
+
 /** A published course with one published chapter, and the student enrolled. */
 async function createLesson(
     adminApi: Api,
     studentApi: Api,
     cleanup: Cleanup,
-    chapter: Partial<ChapterData> = {},
-): Promise<Lesson> {
-    const courseId = await adminApi.courses.createCourse(createCourseData());
-    cleanup.addCourse(courseId);
-    const chapterId = await adminApi.chapters.createChapter(courseId, {
-        title: "Перший розділ",
-        published: true,
-        ...chapter,
-    });
-    await studentApi.enrolments.enrol(courseId);
-    return { courseId, chapterId };
+    chapter: ChapterSetup,
+): Promise<CreatedChapter> {
+    const {
+        chapters: [created],
+    } = await buildEnrolledCourse<[ChapterSetup]>(
+        adminApi,
+        studentApi,
+        cleanup,
+        [chapter],
+    );
+    return created;
 }
 
 export const test = mergeTests(apiTest, cleanupTest).extend<LessonFixtures>({
+    createCourse: async ({ adminApi, cleanup }, use) => {
+        await use((...chapters) => buildCourse(adminApi, cleanup, chapters));
+    },
+
+    createEnrolledCourse: async ({ adminApi, studentApi, cleanup }, use) => {
+        await use((...chapters) =>
+            buildEnrolledCourse(adminApi, studentApi, cleanup, chapters),
+        );
+    },
+
     createEnrolledLesson: async ({ adminApi, studentApi, cleanup }, use) => {
         await use(
             async <Exercises extends ExerciseData[]>(
                 ...exercises: Exercises
             ) => {
-                const { courseId, chapterId } = await createLesson(
-                    adminApi,
-                    studentApi,
-                    cleanup,
-                );
-
-                const exerciseIds: string[] = [];
-                // One by one: the lesson lists the exercises in the order of creation
-                for (const exercise of exercises) {
-                    exerciseIds.push(
-                        await adminApi.exercises.createExercise(
-                            courseId,
-                            chapterId,
-                            exercise,
-                        ),
-                    );
-                }
+                const {
+                    courseId,
+                    chapterId,
+                    exercises: created,
+                } = await createLesson(adminApi, studentApi, cleanup, {
+                    exercises,
+                });
 
                 return {
                     courseId,
                     chapterId,
-                    exerciseIds:
-                        exerciseIds as EnrolledLesson<Exercises>["exerciseIds"],
+                    exerciseIds: created.map(
+                        ({ id }) => id,
+                    ) as EnrolledLesson<Exercises>["exerciseIds"],
                 };
             },
         );

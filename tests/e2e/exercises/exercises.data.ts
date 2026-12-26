@@ -1,21 +1,5 @@
 import type { ExerciseData } from "@api";
-
-export const quizExercise: ExerciseData = {
-    title: "Квіз",
-    kind: "QUIZ",
-    prompt: "Оберіть Б",
-    options: ["Варіант А", "Варіант Б", "Варіант В"],
-    answer: 1,
-};
-
-/** `Сума` with one test: a single status line. */
-export const sumExercise: ExerciseData = {
-    title: "Сума",
-    kind: "CODE",
-    prompt: "Поверніть суму a і b",
-    starter: "function solve(a, b) {}",
-    tests: [{ input: [2, 3], expected: 5 }],
-};
+import { sumExercise } from "@data";
 
 /** `Сума` with three tests. */
 export const fullSumExercise: ExerciseData = {

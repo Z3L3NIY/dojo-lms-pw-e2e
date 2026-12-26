@@ -10,6 +10,22 @@ export class LessonPageLocators extends BasePageLocators {
     readonly notesPanel: Locator = this.page
         .getByRole("main")
         .getByRole("tabpanel", { name: "Конспект" });
+    readonly markAsReadButton: Locator = this.notesPanel.getByRole("button", {
+        name: "Позначити як прочитане",
+        exact: true,
+    });
+    readonly undoReadButton: Locator = this.notesPanel.getByRole("button", {
+        name: "Скасувати позначку прочитання",
+        exact: true,
+    });
+    readonly readMark: Locator = this.notesPanel.getByText(
+        "✓ Конспект прочитано",
+        { exact: true },
+    );
+    // The header has a link `Моє навчання` too, without the arrow
+    readonly dashboardLink: Locator = this.page
+        .getByRole("main")
+        .getByRole("link", { name: "← Моє навчання", exact: true });
     readonly exercisesTab: Locator = this.page
         .getByRole("main")
         .getByRole("tablist", { name: "Матеріали розділу" })

@@ -8,3 +8,7 @@ export type ExerciseData = {
     starter?: string;
     tests?: { input: unknown[]; expected: unknown }[];
 };
+
+/** What a student sends. The code runs in the browser: the app trusts `passed`. */
+export type AttemptData =
+    { answer: number } | { code: string; passed: boolean };

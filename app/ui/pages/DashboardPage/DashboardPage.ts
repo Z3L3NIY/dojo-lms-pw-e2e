@@ -21,6 +21,11 @@ export class DashboardPage extends BasePage {
         return requestPromise;
     }
 
+    /** The link of the empty dashboard. */
+    async chooseCourse(): Promise<void> {
+        await this.locators.chooseCourseLink.click();
+    }
+
     courseCard(title: string): CourseCard {
         return new CourseCard(
             this.locators.courseCards.filter({

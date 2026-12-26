@@ -1,7 +1,6 @@
 // plan: specs/exercises.plan.md
-import { messages } from "@data";
+import { messages, quizExercise } from "@data";
 import { expect, test } from "@fixtures";
-import { quizExercise } from "./exercises.data";
 
 test.describe("Solving a quiz", () => {
     test(

@@ -63,8 +63,9 @@ dashboard. Everything is stored in SQLite. There is no e-mail, payment, password
   homework (if it has any) is `ACCEPTED`. Percent = complete published chapters / published chapters, rounded, but at
   most 99% until all are complete (199 of 200 is 99%). A course without published chapters is at 0%. Only at 100% does
   the badge change from `У процесі` [In progress] to `Завершено` [Completed].
-- **Progress can drop**: publishing another chapter or adding an exercise raises the bar. Saving an exercise resets every
-  student's result for it, even when nothing was changed.
+- **Progress can drop**: publishing another chapter or adding an exercise raises the bar, and undoing the read mark or
+  returning accepted homework makes a complete chapter incomplete again. Saving an exercise resets every student's
+  result for it, even when nothing was changed.
 - **A pass is permanent**: a wrong attempt after a right one keeps `✓ Виконано` [Done], but the wrong answer is what
   shows after a reload.
 - **Homework**: `PENDING` → `REVISION` (comment required) → resubmitted → `PENDING` (old comment cleared) → `ACCEPTED`.

@@ -79,6 +79,20 @@ export class ChapterController extends BaseController {
         );
     }
 
+    /** Replaces the whole chapter: fields that are left out are reset. */
+    async updateChapter(
+        courseId: string,
+        chapterId: string,
+        data: Required<ChapterData>,
+    ): Promise<void> {
+        const response = await this.updateChapterRequest(
+            courseId,
+            chapterId,
+            data,
+        );
+        await this.checkStatus(response, 200);
+    }
+
     async updateChapterRequest(
         courseId: string,
         chapterId: string,
@@ -117,6 +131,18 @@ export class ChapterController extends BaseController {
             { data },
             options,
         );
+    }
+
+    /** Marks the chapter as read for the signed-in user, or undoes it. */
+    async setProgress(
+        courseId: string,
+        chapterId: string,
+        done: boolean,
+    ): Promise<void> {
+        const response = await this.setProgressRequest(courseId, chapterId, {
+            done,
+        });
+        await this.checkStatus(response, 200);
     }
 
     /** `{done: true}` marks the chapter as read for the signed-in user. */
