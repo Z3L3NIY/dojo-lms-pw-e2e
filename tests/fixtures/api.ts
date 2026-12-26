@@ -1,5 +1,6 @@
 import { request, type APIRequestContext } from "@playwright/test";
 import {
+    ChapterController,
     CourseController,
     EnrolmentController,
     UserController,
@@ -15,6 +16,7 @@ const createControllers = (context: APIRequestContext) => ({
     users: new UserController(context),
     courses: new CourseController(context),
     enrolments: new EnrolmentController(context),
+    chapters: new ChapterController(context),
 });
 
 /** All controllers, sharing one session. */

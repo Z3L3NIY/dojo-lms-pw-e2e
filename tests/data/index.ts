@@ -1,4 +1,4 @@
-export { demoCourse } from "./courses";
+export { createCourseData, demoCourse } from "./courses";
 export { messages } from "./messages";
 export {
     createEmailOfLength,

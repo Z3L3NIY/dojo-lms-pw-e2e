@@ -93,12 +93,12 @@ published courses), button `Знайти`, link `Скинути` (→ `/courses`
 
 The `complementary` block depends on the visitor:
 
-| Visitor                         | Shows                                      | Chapter titles |
-| ------------------------------- | ------------------------------------------ | -------------- |
-| Guest                           | link `Увійти для навчання` → `/sign-in`    | plain text     |
-| Student, not enrolled           | button `Записатися на курс`                | plain text     |
-| Student, enrolled; admin always | link `Перейти до навчання` → first chapter | links          |
-| Enrolled, no published chapters | text `Ви записані на курс.`                | —              |
+| Visitor                                       | Shows                                      | Chapter titles |
+| --------------------------------------------- | ------------------------------------------ | -------------- |
+| Guest                                         | link `Увійти для навчання` → `/sign-in`    | plain text     |
+| Student, not enrolled                         | button `Записатися на курс`                | plain text     |
+| Student, enrolled; admin always               | link `Перейти до навчання` → first chapter | links          |
+| Enrolled, or any admin; no published chapters | text `Ви записані на курс.`                | —              |
 
 After `Записатися на курс` the page stays and the button is replaced by the link. There is no `Збережено`. Students
 can't leave a course themselves.

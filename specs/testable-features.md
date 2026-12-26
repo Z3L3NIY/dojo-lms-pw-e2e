@@ -1,6 +1,6 @@
 # Testable features of Dojo LMS Lite
 
-Written 2026-12-24 against app commit `24c7785`. Updated 2026-12-25 for commit `2b14479`, which fixes or documents the findings of 2026-12-24; features F-123–F-130 are new. What is still open is in [section 5](#5-open-differences-between-docs-skill-and-app). The sign-up rows F-02–F-05 are updated for commit `fa848eb`, which adds `lms` §Реєстрація. F-17 is updated and F-131 is new for commit `c8b5c05`, which adds to `lms` §Сесія і cookie what other tabs and Back do after a sign-out.
+Written 2026-12-24 against app commit `24c7785`. Updated 2026-12-25 for commit `2b14479`, which fixes or documents the findings of 2026-12-24; features F-123–F-130 are new. What is still open is in [section 5](#5-open-differences-between-docs-skill-and-app). The sign-up rows F-02–F-05 are updated for commit `fa848eb`, which adds `lms` §Реєстрація. F-17 is updated and F-131 is new for commit `c8b5c05`, which adds to `lms` §Сесія і cookie what other tabs and Back do after a sign-out. F-37, F-39 and F-41 are updated on 2026-12-26 for commit `337e523`, which adds `lms` §Сторінка курсу.
 
 **Checked in the running app** on 2026-12-25 (rebuilt, Chromium and HTTP API): all fixes in commit `2b14479` and earlier. On 2026-12-24, before the fixes: the findings themselves, plus undocumented behaviour behind F-15, F-16, F-29, F-46, F-69, F-109, F-115, F-116 and F-120. It works as the tables say, as far as I checked: for F-29 only a lesson, not the dashboard and files; for F-120 only horizontal overflow. For the other features, the sources were clear enough.
 
@@ -18,7 +18,7 @@ Written 2026-12-24 against app commit `24c7785`. Updated 2026-12-25 for commit `
 | Roles and access                    | 8        | 1       | 1      | 6           |
 | Drafts and visibility               | 4        | 0       | 0      | 4           |
 | Course catalog                      | 6        | 0       | 0      | 6           |
-| Course page and enrolment           | 5        | 0       | 0      | 5           |
+| Course page and enrolment           | 5        | 2       | 1      | 2           |
 | Participants (admin)                | 6        | 0       | 0      | 6           |
 | Dashboard and completion            | 7        | 0       | 0      | 7           |
 | Lesson                              | 7        | 0       | 0      | 7           |
@@ -33,9 +33,9 @@ Written 2026-12-24 against app commit `24c7785`. Updated 2026-12-25 for commit `
 | API protection                      | 9        | 0       | 0      | 9           |
 | Empty states                        | 4        | 0       | 0      | 4           |
 | Interface: errors, keyboard, mobile | 8        | 0       | 2      | 6           |
-| **Total**                           | **131**  | **21**  | **3**  | **107**     |
+| **Total**                           | **131**  | **23**  | **4**  | **104**     |
 
-The 82 existing tests (36 UI, 46 API) cover only accounts: sign-up, sign-in, sign-out and session, plus the guest's redirect from the dashboard. Of the features that aren't covered at all, 46 are high risk.
+The 85 existing tests (39 UI, 46 API) cover accounts (sign-up, sign-in, sign-out and session), the guest's redirect from the dashboard and a student's enrolment. Of the features that aren't covered at all, 45 are high risk.
 
 ## 2. Features
 
@@ -109,13 +109,13 @@ The 82 existing tests (36 UI, 46 API) cover only accounts: sign-up, sign-in, sig
 
 ### Course page and enrolment
 
-| #    | Feature                                                                             | Roles          | Source                                                      | Covered by | Risk                                  | Best level | Hard to test                                                    |
-| ---- | ----------------------------------------------------------------------------------- | -------------- | ----------------------------------------------------------- | ---------- | ------------------------------------- | ---------- | --------------------------------------------------------------- |
-| F-37 | Anyone reads a published course's description (Markdown) and its numbered programme | all            | lms §HTTP API; flows §Course page. Layout: **undocumented** | none       | medium: nothing to choose a course by | UI         | —                                                               |
-| F-38 | The public course page and API don't reveal lesson content, only chapter titles     | guest, student | lms §Основні правила                                        | none       | high: closed content exposed          | API        | Also check the page's own response, not only what is visible    |
-| F-39 | The course page offers what fits the visitor: sign in, enrol, or go to learning     | all            | flows §Course page. **undocumented**                        | none       | medium: a dead end for some visitors  | UI         | —                                                               |
-| F-40 | Student enrols in a published course and gets access to its lessons                 | student        | lms §Основні правила; capstone 6; flows §Course page        | none       | high: no learning without it          | UI         | No `Збережено` message: wait for the link `Перейти до навчання` |
-| F-41 | Enrolling twice isn't an error and doesn't add a second entry                       | student        | skill §Business rules (Enrolment). **undocumented**         | none       | low: harmless                         | API        | —                                                               |
+| #    | Feature                                                                             | Roles          | Source                                                 | Covered by                                                      | Risk                                  | Best level | Hard to test                                                    |
+| ---- | ----------------------------------------------------------------------------------- | -------------- | ------------------------------------------------------ | --------------------------------------------------------------- | ------------------------------------- | ---------- | --------------------------------------------------------------- |
+| F-37 | Anyone reads a published course's description (Markdown) and its numbered programme | all            | lms §Сторінка курсу, §HTTP API; flows §Course page     | none                                                            | medium: nothing to choose a course by | UI         | —                                                               |
+| F-38 | The public course page and API don't reveal lesson content, only chapter titles     | guest, student | lms §Основні правила                                   | none                                                            | high: closed content exposed          | API        | Also check the page's own response, not only what is visible    |
+| F-39 | The course page offers what fits the visitor: sign in, enrol, or go to learning     | all            | lms §Сторінка курсу; flows §Course page                | **partly**: E2E-0603, E2E-0605 (student). Missing: guest, admin | medium: a dead end for some visitors  | UI         | —                                                               |
+| F-40 | Student enrols in a published course and gets access to its lessons                 | student        | lms §Основні правила; capstone 6; flows §Course page   | **fully**: E2E-0603                                             | high: no learning without it          | UI         | No `Збережено` message: wait for the link `Перейти до навчання` |
+| F-41 | Enrolling twice isn't an error and doesn't add a second entry                       | student        | lms §Сторінка курсу; skill §Business rules (Enrolment) | **fully**: E2E-0604                                             | low: harmless                         | UI         | —                                                               |
 
 ### Participants (admin)
 

@@ -167,10 +167,3 @@ contains typographic characters such as `’`.
 - There's no seed test: plans state each group's start route and sign-in state in a `**Start:**` line. In
   `playwright-cli`'s `references/test-generation.md`, ignore the seed flow, its plan format, "one test per file",
   `test.fixme`, and changing the plan to match the app's behaviour.
-
-## Current state (migration checklist; delete this section when it's empty)
-
-Where existing code differs from the rules above, follow the rules; don't copy the old pattern.
-
-- [ ] Data: `tests/data/courses.ts`, together with `createCourse` in `CourseController`, whose types it uses: with the
-      first course test.

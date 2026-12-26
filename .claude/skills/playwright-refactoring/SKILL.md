@@ -1,6 +1,6 @@
 ---
 name: playwright-refactoring
-description: Move, rename, split or migrate existing code in this Playwright repo without changing what the tests check. Use when working on the "Current state" checklist in AGENTS.md, when a file, folder, class, method or fixture is moved or renamed, when a spec file is split into plan groups, when test data moves to tests/data/, when locators move from a page into a component, or when the user asks to refactor, reorganize or clean up existing tests. Not for writing new tests.
+description: Move, rename, split or migrate existing code in this Playwright repo without changing what the tests check. Use when a file, folder, class, method or fixture is moved or renamed, when a spec file is split into plan groups, when test data moves to tests/data/, when locators move from a page into a component, or when the user asks to refactor, reorganize or clean up existing tests. Not for writing new tests.
 ---
 
 # Refactoring
@@ -35,7 +35,7 @@ code there without losing tests or checks.
     It holds titles only, without paths, groups and IDs, so it stays comparable after a split.
 
 2. **Map.** Search for every use of what you're moving. Write down old path or name → new path or name. Show the map to
-   the user first if it differs from `AGENTS.md` or the checklist.
+   the user first if it differs from `AGENTS.md`.
 3. **Move**, and update all callers.
 4. **Check:**
     - `npm run check`.
@@ -44,8 +44,7 @@ code there without losing tests or checks.
     - Search for the old names and paths. Nothing may be left.
     - Go through the removed `expect` lines in `git diff`: each needs its counterpart.
     - Run the affected specs; after changes to base classes, fixtures, config or env, run all tests.
-5. **Report** the moves, the intended differences, and the real results of the checks. Delete the finished item
-   from the checklist in `AGENTS.md`.
+5. **Report** the moves, the intended differences, and the real results of the checks.
 
 ## What the type check doesn't catch
 

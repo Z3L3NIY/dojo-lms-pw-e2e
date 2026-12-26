@@ -17,4 +17,7 @@ export const messages = {
     // Access
     signInRequired: "Увійдіть до облікового запису",
     adminRightsRequired: "Потрібні права адміністратора",
+
+    // Enrolment
+    enrolledInCourse: "Ви записані на курс.",
 };
