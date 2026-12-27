@@ -24,6 +24,15 @@ export const messages = {
     enrolFirst: "Спочатку запишіться на курс",
     jsonRequired: "Потрібен application/json",
 
+    // API contract
+    invalidJson: "Некоректний JSON",
+    routeNotFound: "Маршрут не знайдено",
+    invalidAddress: "Некоректна адреса",
+    doneRequired: "Обов’язкове поле: done",
+    doneNotBoolean: "Потрібне значення true або false: done",
+    idsNotList: "Потрібен масив: ids",
+    firstIdNotText: "Потрібен текст: ids.0",
+
     // Exercises
     chooseAnswer: "Оберіть відповідь",
     wrongAnswer: "Відповідь неправильна. Спробуйте ще раз.",

@@ -20,6 +20,20 @@ export class EnrolmentController extends BaseController {
         );
     }
 
+    /** The enrolment with a body of your own: the app doesn't read one. */
+    async enrolBodyRequest(
+        courseId: string,
+        body: unknown,
+        options?: RequestOptions,
+    ): Promise<APIResponse> {
+        return this.send(
+            "POST",
+            `/api/courses/${courseId}/enroll`,
+            { data: body },
+            options,
+        );
+    }
+
     /** The admin adds a registered user to the course. */
     async addStudent(courseId: string, email: string): Promise<void> {
         const response = await this.addStudentRequest(courseId, { email });

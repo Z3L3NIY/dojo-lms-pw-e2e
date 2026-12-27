@@ -14,7 +14,7 @@ The JSON API of Dojo LMS Lite has one contract for every client: how it rejects 
 **Notes:** the routes R01 to R16 below, with their valid bodies, are used by scenarios 1.1, 3.1 and 6. A course body padded to a size is JSON with an extra field `pad`, which the app ignores.
 `BaseController.send` allows only GET, POST, PATCH and DELETE and adds `Origin` to all but GET. Playwright adds `Content-Type: application/octet-stream` to a string or Buffer sent without one, so "no `Content-Type`" is possible only without a body; `BaseController` sets `application/json` whenever `data` is given.
 
-**Own course**, created through the API: a published course with one published chapter (notes, homework) and one quiz (`options`: `["a","b"]`, `answer`: `0`); a new student enrolled in it who has sent homework (`<submissionId>` from their lesson). `C` = `/api/courses/<courseId>`, `H` = `C/chapters/<chapterId>`, `E` = `H/exercises`.
+**Own course**, created through the API: a published course with one published chapter (homework) and one quiz (`options`: `["a","b"]`, `answer`: `0`); a new student enrolled in it who has sent homework (`<submissionId>` from their lesson). `C` = `/api/courses/<courseId>`, `H` = `C/chapters/<chapterId>`, `E` = `H/exercises`.
 
 | #   | Request                          | Valid body                                                                      |
 | --- | -------------------------------- | ------------------------------------------------------------------------------- |
@@ -50,11 +50,11 @@ The JSON API of Dojo LMS Lite has one contract for every client: how it rejects 
 
 | ID       | Priority | Scenario name                                     | Change to each request                         | Status | Error                                                      | Implemented |
 | -------- | -------- | ------------------------------------------------- | ---------------------------------------------- | ------ | ---------------------------------------------------------- | ----------- |
-| API-1801 | P2       | Broken JSON is rejected                           | the valid body without its last character      | 400    | `Некоректний JSON` [Invalid JSON]                          |             |
-| API-1802 | P2       | A body that isn't sent as JSON is rejected        | `Content-Type: text/plain`                     | 415    | `Потрібен application/json` [application/json is required] |             |
-| API-1803 | P2       | A body of 128 KiB and one byte is rejected        | the valid body with `pad`, 131073 bytes in all | 413    | `Завеликий запит` [Request too large]                      |             |
-| API-1804 | P2       | A JSON array instead of an object is rejected     | the body is the valid body inside a JSON array | 400    | `Потрібен JSON-об’єкт` [A JSON object is required]         |             |
-| API-1805 | P3       | A request without a body and `Content-Type` fails | no body and no `Content-Type` header           | 415    | `Потрібен application/json`                                |             |
+| API-1801 | P2       | Broken JSON is rejected                           | the valid body without its last character      | 400    | `Некоректний JSON` [Invalid JSON]                          | yes         |
+| API-1802 | P2       | A body that isn't sent as JSON is rejected        | `Content-Type: text/plain`                     | 415    | `Потрібен application/json` [application/json is required] | yes         |
+| API-1803 | P2       | A body of 128 KiB and one byte is rejected        | the valid body with `pad`, 131073 bytes in all | 413    | `Завеликий запит` [Request too large]                      | yes         |
+| API-1804 | P2       | A JSON array instead of an object is rejected     | the body is the valid body inside a JSON array | 400    | `Потрібен JSON-об’єкт` [A JSON object is required]         | yes         |
+| API-1805 | P3       | A request without a body and `Content-Type` fails | no body and no `Content-Type` header           | 415    | `Потрібен application/json`                                | yes         |
 
 #### 1.2. The `Content-Type` must be exactly `application/json` in lower case (data-driven)
 
@@ -67,12 +67,13 @@ The JSON API of Dojo LMS Lite has one contract for every client: how it rejects 
 
 | ID       | Priority | Scenario name                              | `Content-Type`                    | Status | Body                                    | Implemented |
 | -------- | -------- | ------------------------------------------ | --------------------------------- | ------ | --------------------------------------- | ----------- |
-| API-1806 | P2       | A charset after `application/json` is fine | `application/json; charset=utf-8` | 201    | has a string `id`                       |             |
-| API-1807 | P3       | `APPLICATION/JSON` is rejected             | `APPLICATION/JSON`                | 415    | `{"error":"Потрібен application/json"}` |             |
+| API-1806 | P2       | A charset after `application/json` is fine | `application/json; charset=utf-8` | 201    | has a string `id`                       | yes         |
+| API-1807 | P3       | `APPLICATION/JSON` is rejected             | `APPLICATION/JSON`                | 415    | `{"error":"Потрібен application/json"}` | yes         |
 
 #### 1.3. [API-1808] A body of exactly 128 KiB is accepted
 
 **Priority:** P3
+**Implemented:** yes
 
 **Steps:**
 
@@ -82,6 +83,7 @@ The JSON API of Dojo LMS Lite has one contract for every client: how it rejects 
 #### 1.4. [API-1809] Sign-out and enrolment don't read a body
 
 **Priority:** P3
+**Implemented:** yes
 **Setup:** a published course, created through the API
 
 **Steps:**
@@ -102,8 +104,8 @@ The JSON API of Dojo LMS Lite has one contract for every client: how it rejects 
 
 | ID       | Priority | Scenario name                                          | `Content-Type`                   | Implemented |
 | -------- | -------- | ------------------------------------------------------ | -------------------------------- | ----------- |
-| API-1843 | P3       | `application/json` as a parameter is rejected          | `text/plain; x=application/json` |             |
-| API-1844 | P3       | A type that starts with `application/json` is rejected | `application/jsonx`              |             |
+| API-1843 | P3       | `application/json` as a parameter is rejected          | `text/plain; x=application/json` | yes         |
+| API-1844 | P3       | A type that starts with `application/json` is rejected | `application/jsonx`              | yes         |
 
 ### 2. Unknown routes, methods and IDs
 
@@ -115,6 +117,7 @@ The JSON API of Dojo LMS Lite has one contract for every client: how it rejects 
 #### 2.1. [API-1810] A method that a route doesn't support answers 404
 
 **Priority:** P2
+**Implemented:** yes
 **Setup:** a published course, created through the API
 
 **Steps:**
@@ -125,6 +128,7 @@ The JSON API of Dojo LMS Lite has one contract for every client: how it rejects 
 #### 2.2. [API-1811] An unknown route answers 404
 
 **Priority:** P2
+**Implemented:** yes
 
 **Steps:**
 
@@ -142,13 +146,14 @@ The JSON API of Dojo LMS Lite has one contract for every client: how it rejects 
 
 | ID       | Priority | Scenario name                       | Request                                                                    | Body   | Error                                     | Implemented |
 | -------- | -------- | ----------------------------------- | -------------------------------------------------------------------------- | ------ | ----------------------------------------- | ----------- |
-| API-1812 | P3       | Unknown course can't be enrolled in | `POST /api/courses/<unknownId>/enroll`                                     | none   | `Курс не знайдено` [Course not found]     |             |
-| API-1813 | P3       | Unknown chapter can't be read       | `GET /api/admin/courses/<courseId>/chapters/<unknownId>`                   | none   | `Розділ не знайдено` [Chapter not found]  |             |
-| API-1814 | P3       | Unknown exercise can't be replaced  | `PATCH /api/courses/<courseId>/chapters/<chapterId>/exercises/<unknownId>` | as R10 | `Вправу не знайдено` [Exercise not found] |             |
+| API-1812 | P3       | Unknown course can't be enrolled in | `POST /api/courses/<unknownId>/enroll`                                     | none   | `Курс не знайдено` [Course not found]     | yes         |
+| API-1813 | P3       | Unknown chapter can't be read       | `GET /api/admin/courses/<courseId>/chapters/<unknownId>`                   | none   | `Розділ не знайдено` [Chapter not found]  | yes         |
+| API-1814 | P3       | Unknown exercise can't be replaced  | `PATCH /api/courses/<courseId>/chapters/<chapterId>/exercises/<unknownId>` | as R10 | `Вправу не знайдено` [Exercise not found] | yes         |
 
 #### 2.4. [API-1815] PUT answers 405 with an empty body
 
 **Priority:** P3
+**Implemented:** yes
 
 **Steps:**
 
@@ -177,14 +182,15 @@ The JSON API of Dojo LMS Lite has one contract for every client: how it rejects 
 
 | ID       | Priority | Scenario name                                 | `Content-Type`     | Body                                 | Implemented |
 | -------- | -------- | --------------------------------------------- | ------------------ | ------------------------------------ | ----------- |
-| API-1816 | P2       | Invalid fields don't show to the wrong sender | `application/json` | `{}`                                 |             |
-| API-1817 | P2       | Broken JSON doesn't show to the wrong sender  | `application/json` | `{bad`                               |             |
-| API-1818 | P2       | A wrong content type comes after access       | `text/plain`       | `{}`                                 |             |
-| API-1819 | P2       | An oversized body comes after access          | `application/json` | `{"pad":"…"}` of 131073 bytes in all |             |
+| API-1816 | P2       | Invalid fields don't show to the wrong sender | `application/json` | `{}`                                 | yes         |
+| API-1817 | P2       | Broken JSON doesn't show to the wrong sender  | `application/json` | `{bad`                               | yes         |
+| API-1818 | P2       | A wrong content type comes after access       | `text/plain`       | `{}`                                 | yes         |
+| API-1819 | P2       | An oversized body comes after access          | `application/json` | `{"pad":"…"}` of 131073 bytes in all | yes         |
 
 #### 3.2. [API-1820] Progress, homework and attempts check the content type before the session
 
 **Priority:** P2
+**Implemented:** yes
 
 **Steps:**
 
@@ -194,6 +200,7 @@ The JSON API of Dojo LMS Lite has one contract for every client: how it rejects 
 #### 3.3. [API-1821] An unenrolled student gets 403 for invalid homework and answers
 
 **Priority:** P2
+**Implemented:** yes
 **Setup:** the own course; a second new student who isn't enrolled
 
 **Steps:**
@@ -206,6 +213,7 @@ The JSON API of Dojo LMS Lite has one contract for every client: how it rejects 
 #### 3.4. [API-1822] An upload is refused before its body is read
 
 **Priority:** P3
+**Implemented:** yes
 **Setup:** a published course, created through the API
 
 **Steps:**
@@ -227,12 +235,13 @@ The JSON API of Dojo LMS Lite has one contract for every client: how it rejects 
 
 | ID       | Priority | Scenario name                                        | Sender                 | Status | Error                           | Implemented |
 | -------- | -------- | ---------------------------------------------------- | ---------------------- | ------ | ------------------------------- | ----------- |
-| API-1840 | P3       | Guest gets 401 for an invalid read mark              | guest                  | 401    | `Увійдіть до облікового запису` |             |
-| API-1841 | P3       | Unenrolled student gets 403 for an invalid read mark | the unenrolled student | 403    | `Спочатку запишіться на курс`   |             |
+| API-1840 | P3       | Guest gets 401 for an invalid read mark              | guest                  | 401    | `Увійдіть до облікового запису` | yes         |
+| API-1841 | P3       | Unenrolled student gets 403 for an invalid read mark | the unenrolled student | 403    | `Спочатку запишіться на курс`   | yes         |
 
 #### 3.6. [API-1842] Progress, homework and attempts check size and JSON before the session
 
 **Priority:** P3
+**Implemented:** yes
 
 **Steps:**
 
@@ -252,6 +261,7 @@ Playwright follows redirects unless the request sets `maxRedirects: 0`; the cont
 #### 4.1. [API-1823] Successful reads are not cached and carry the security headers
 
 **Priority:** P2
+**Implemented:** yes
 **Setup:** a published course with a chapter and an uploaded file, and a new student enrolled in it, all through the API
 
 **Steps:**
@@ -262,6 +272,7 @@ Playwright follows redirects unless the request sets `maxRedirects: 0`; the cont
 #### 4.2. [API-1824] Responses to changes are not cached and carry the security headers
 
 **Priority:** P2
+**Implemented:** yes
 
 **Steps:**
 
@@ -273,6 +284,7 @@ Playwright follows redirects unless the request sets `maxRedirects: 0`; the cont
 #### 4.3. [API-1825] Error responses are not cached and carry the security headers
 
 **Priority:** P2
+**Implemented:** yes
 **Setup:** a published course with one chapter, and a new student who isn't enrolled, through the API
 
 **Steps:**
@@ -283,6 +295,7 @@ Playwright follows redirects unless the request sets `maxRedirects: 0`; the cont
 #### 4.4. [API-1826] Pages, redirects, static files and the 404 page carry the security headers
 
 **Priority:** P2
+**Implemented:** yes
 
 **Steps:**
 
@@ -296,6 +309,7 @@ Playwright follows redirects unless the request sets `maxRedirects: 0`; the cont
 #### 4.5. [API-1827] 405 and OPTIONS responses carry the security headers
 
 **Priority:** P3
+**Implemented:** yes
 
 **Steps:**
 
@@ -307,6 +321,7 @@ Playwright follows redirects unless the request sets `maxRedirects: 0`; the cont
 #### 4.6. [API-1830] An API address with a broken escape is rejected
 
 **Priority:** P3
+**Implemented:** yes
 **Possible bug:** B15: the app answers 500 `Internal Server Error` without the three headers.
 
 **Steps:**
@@ -318,6 +333,7 @@ Playwright follows redirects unless the request sets `maxRedirects: 0`; the cont
 #### 4.7. [API-1831] A page address with a broken escape is rejected
 
 **Priority:** P3
+**Implemented:** yes
 **Possible bug:** B15: the app answers 500 `Internal Server Error` without the three headers.
 
 **Steps:**
@@ -336,6 +352,7 @@ Playwright follows redirects unless the request sets `maxRedirects: 0`; the cont
 #### 5.1. [API-1832] The health check answers without a session
 
 **Priority:** P2
+**Implemented:** yes
 
 **Steps:**
 
@@ -347,6 +364,7 @@ Playwright follows redirects unless the request sets `maxRedirects: 0`; the cont
 #### 5.2. [API-1833] HEAD answers like GET on every read route, without a body
 
 **Priority:** P2
+**Implemented:** yes
 **Setup:** a published course with a chapter and an uploaded file, and a new student enrolled in it, all through the API
 
 **Steps:**
@@ -358,6 +376,7 @@ Playwright follows redirects unless the request sets `maxRedirects: 0`; the cont
 #### 5.3. [API-1834] HEAD returns the same error code as GET, without a body
 
 **Priority:** P2
+**Implemented:** yes
 **Setup:** a published course with one chapter, and a new student who isn't enrolled, through the API
 
 **Steps:**
@@ -388,8 +407,8 @@ Playwright follows redirects unless the request sets `maxRedirects: 0`; the cont
 
 | ID       | Priority | Scenario name                  | Body              | Error                                                                                 | Implemented |
 | -------- | -------- | ------------------------------ | ----------------- | ------------------------------------------------------------------------------------- | ----------- |
-| API-1835 | P2       | A read mark needs `done`       | `{}`              | `Обов’язкове поле: done` [Required field: done]                                       |             |
-| API-1836 | P2       | `done` as a string is rejected | `{"done":"true"}` | `Потрібне значення true або false: done` [A value of true or false is required: done] |             |
+| API-1835 | P2       | A read mark needs `done`       | `{}`              | `Обов’язкове поле: done` [Required field: done]                                       | yes         |
+| API-1836 | P2       | `done` as a string is rejected | `{"done":"true"}` | `Потрібне значення true або false: done` [A value of true or false is required: done] | yes         |
 
 #### 6.2. An order with a wrong type of `ids` is rejected and nothing is saved (data-driven)
 
@@ -406,12 +425,13 @@ Playwright follows redirects unless the request sets `maxRedirects: 0`; the cont
 
 | ID       | Priority | Scenario name                   | Request                   | Body          | Error                                      | Implemented |
 | -------- | -------- | ------------------------------- | ------------------------- | ------------- | ------------------------------------------ | ----------- |
-| API-1837 | P3       | Chapter `ids` must be a list    | `POST C/chapters/reorder` | `{"ids":"a"}` | `Потрібен масив: ids` [A list is required] |             |
-| API-1838 | P3       | An exercise ID must be a string | `POST E/reorder`          | `{"ids":[1]}` | `Потрібен текст: ids.0` [Text is required] |             |
+| API-1837 | P3       | Chapter `ids` must be a list    | `POST C/chapters/reorder` | `{"ids":"a"}` | `Потрібен масив: ids` [A list is required] | yes         |
+| API-1838 | P3       | An exercise ID must be a string | `POST E/reorder`          | `{"ids":[1]}` | `Потрібен текст: ids.0` [Text is required] | yes         |
 
 #### 6.3. [API-1839] Two invalid fields give one error and nothing is saved
 
 **Priority:** P3
+**Implemented:** yes
 
 **Steps:**
 

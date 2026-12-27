@@ -29,18 +29,19 @@ app/api/
 
 ## Which controller
 
-| Controller             | Name in tests | Endpoints                                                               |
-| ---------------------- | ------------- | ----------------------------------------------------------------------- |
-| `UserController`       | `users`       | sign-up, sign-in, sign-out, delete user                                 |
-| `CourseController`     | `courses`     | public list and details, admin list and details, create, update, delete |
-| `EnrolmentController`  | `enrolments`  | enrol, add student, remove student                                      |
-| `ChapterController`    | `chapters`    | player read, admin read, create, update, delete, reorder, mark as read  |
-| `ExerciseController`   | `exercises`   | create, update, delete, reorder, attempt                                |
-| `HomeworkController`   | `homework`    | submit, review                                                          |
-| `AttachmentController` | `attachments` | upload, download, delete                                                |
+| Controller             | Name in tests | Endpoints                                                                                                 |
+| ---------------------- | ------------- | --------------------------------------------------------------------------------------------------------- |
+| `UserController`       | `users`       | sign-up, sign-in, sign-out, delete user                                                                   |
+| `CourseController`     | `courses`     | public list and details, admin list and details, create, update, delete                                   |
+| `EnrolmentController`  | `enrolments`  | enrol, add student, remove student                                                                        |
+| `ChapterController`    | `chapters`    | player read, admin read, create, update, delete, reorder, mark as read                                    |
+| `ExerciseController`   | `exercises`   | create, update, delete, reorder, attempt                                                                  |
+| `HomeworkController`   | `homework`    | submit, review                                                                                            |
+| `AttachmentController` | `attachments` | upload, download, delete                                                                                  |
+| `RouteController`      | `routes`      | health check; `sendRequest(method, path)` for pages, static files, unknown routes and unsupported methods |
 
 Create a controller, and each of its methods, when a test or fixture needs it. Don't add others: a new endpoint goes to
-the controller of its resource. `GET /api/health` has none, because Playwright's `webServer` already checks it.
+the controller of its resource. Use `routes.sendRequest` only for an address that no other controller has.
 
 ## Two methods for each endpoint
 
@@ -82,16 +83,19 @@ defaults and changes types.
 
 ## Bodies and headers
 
-`send` adds `Origin` to everything except GET, and `Content-Type: application/json` when there is `data`. Tests change
+`send` adds `Origin` to POST, PATCH and DELETE, and `Content-Type: application/json` when there is `data`. Tests change
 that through the arguments:
 
-| To send            | Write                                                             |
-| ------------------ | ----------------------------------------------------------------- |
-| an invalid body    | `createCourseRequest({ title: "" })`                              |
-| broken JSON        | `createCourseRequest("{bad")`: strings are sent unchanged         |
-| an empty JSON body | `createCourseRequest("")`                                         |
-| no `Origin`        | `createCourseRequest(course, { headers: { Origin: undefined } })` |
-| an invalid session | `{ headers: { Cookie: "dojo_session=invalid" } }`                 |
+| To send                         | Write                                                             |
+| ------------------------------- | ----------------------------------------------------------------- |
+| an invalid body                 | `createCourseRequest({ title: "" })`                              |
+| broken JSON                     | `createCourseRequest("{bad")`: strings are sent unchanged         |
+| an empty JSON body              | `createCourseRequest("")`                                         |
+| no `Origin`                     | `createCourseRequest(course, { headers: { Origin: undefined } })` |
+| an invalid session              | `{ headers: { Cookie: "dojo_session=invalid" } }`                 |
+| HEAD, not GET                   | `getCourseRequest(id, { asHead: true })`                          |
+| no redirects followed           | `{ maxRedirects: 0 }`                                             |
+| a body where the app reads none | `enrolBodyRequest(id, "{bad")`, `signOutBodyRequest("{bad")`      |
 
 - **Don't pass a string to Playwright's `data` yourself**: with a JSON content type it turns `{bad` into the valid JSON
   `"{bad"`, and the test checks something else. `send` avoids that by sending a `Buffer`.
