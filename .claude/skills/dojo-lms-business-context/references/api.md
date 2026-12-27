@@ -72,16 +72,16 @@ There is no endpoint that lists users. Take a user's `id` from the sign-up or si
 
 ## Courses and enrolment
 
-| Request                                       | Who    | Body                                     | Notes                                                                                                                               |
-| --------------------------------------------- | ------ | ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `GET /api/courses?q=…`                        | anyone | —                                        | Array of published courses with `chapter_count`, `[]` without matches. No category parameter. If `q` is repeated, the first counts  |
-| `GET /api/courses/:id`                        | anyone | —                                        | `{course,enrolled,chapters:[{id,title}]}`; published chapters only. `enrolled` is always `true` for admins. Drafts: 404, admins too |
-| `GET /api/admin/courses[/:id]`                | admin  | —                                        | Array, newest first, or `{course,chapters}` with drafts and full fields                                                             |
-| `POST /api/courses`, `PATCH /api/courses/:id` | admin  | `{title,description,category,published}` | Only `title` is required                                                                                                            |
-| `DELETE /api/courses/:id`                     | admin  | none                                     | Also removes its chapters, exercises, files, enrolments, progress, attempts and homework. Repeating it: 404                         |
-| `POST /api/courses/:id/enroll`                | user   | none                                     | Repeating it: 200. Draft: 404                                                                                                       |
-| `POST /api/courses/:id/students`              | admin  | `{email}`                                | Works for drafts and admins, in any letter case; repeating it: 200. Unknown e-mail: 404 `Користувача з таким email не знайдено`     |
-| `DELETE /api/courses/:id/students`            | admin  | `{email}` (JSON body required)           | Any letter case; 200 even if the user wasn't enrolled. Unknown e-mail: the same 404                                                 |
+| Request                                       | Who    | Body                                     | Notes                                                                                                                                                                                                                              |
+| --------------------------------------------- | ------ | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /api/courses?q=…`                        | anyone | —                                        | Array of published courses with `chapter_count` (published chapters only), `[]` without matches. No category parameter. If `q` is repeated, the first counts. Spaces around `q` are ignored, except for [bug B14](known-issues.md) |
+| `GET /api/courses/:id`                        | anyone | —                                        | `{course,enrolled,chapters:[{id,title}]}`; published chapters only. `enrolled` means access to the lessons, not enrolment: always `true` for admins. Drafts: 404, admins too                                                       |
+| `GET /api/admin/courses[/:id]`                | admin  | —                                        | Array, newest first, or `{course,chapters}` with drafts and full fields                                                                                                                                                            |
+| `POST /api/courses`, `PATCH /api/courses/:id` | admin  | `{title,description,category,published}` | Only `title` is required                                                                                                                                                                                                           |
+| `DELETE /api/courses/:id`                     | admin  | none                                     | Also removes its chapters, exercises, files, enrolments, progress, attempts and homework. Repeating it: 404                                                                                                                        |
+| `POST /api/courses/:id/enroll`                | user   | none                                     | Repeating it: 200. Draft: 404                                                                                                                                                                                                      |
+| `POST /api/courses/:id/students`              | admin  | `{email}`                                | Works for drafts and admins, in any letter case; repeating it: 200. Unknown e-mail: 404 `Користувача з таким email не знайдено`                                                                                                    |
+| `DELETE /api/courses/:id/students`            | admin  | `{email}` (JSON body required)           | Any letter case; 200 even if the user wasn't enrolled. Unknown e-mail: the same 404                                                                                                                                                |
 
 ## Chapters and exercises
 
@@ -175,4 +175,4 @@ Everything else has a shared message. `<field>` is a path with indexes from 0, s
 | anything else (source)                  | `Перевірте поле: <field>`                                                                          |
 
 Maximum lengths not listed above: `description`, `homework`, `prompt` and `content` 10 000; `notes` 60 000; `starter`
-20 000; `feedback` 5000; an option 1000; `category` 80. `q` is cut to 100 characters without an error (source).
+20 000; `feedback` 5000; an option 1000; `category` 80. `q` is cut to 100 characters without an error.

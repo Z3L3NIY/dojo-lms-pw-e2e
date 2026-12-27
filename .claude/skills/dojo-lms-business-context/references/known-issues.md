@@ -1,6 +1,6 @@
 # Known issues and quirks
 
-Observed 2026-12-23; B2, Q10 and Q12 on 2026-12-25; B3 on 2026-12-26; B4 to B10 on 2026-12-27. **B** = confirmed app bug:
+Observed 2026-12-23; B2 and Q10 on 2026-12-25; B3 on 2026-12-26; B4 to B14 on 2026-12-27. **B** = confirmed app bug:
 contradicts the docs, and the user has confirmed it. **Q** = quirk: works as built, or the docs don't say what is
 right, but it breaks naive tests.
 
@@ -8,7 +8,7 @@ For a B item, write the test for the **documented** behaviour and mark it `test.
 Never assert the buggy behaviour as correct. When the app fixes it, the test starts to pass and Playwright reports that:
 change `test.fail` to `test` and report it. For a Q item, write a normal test that follows its notes. Items are added,
 changed and removed only with the user's approval. Numbers are never reused: B1, Q3, Q9 and Q11 are fixed in the app
-(commit `2b14479` or earlier).
+(commit `2b14479` or earlier), and Q12 became B11.
 
 ## B2. The sign-up and sign-in forms cut long input without a message
 
@@ -101,6 +101,32 @@ The app cuts the end of the whole name: 177 × `n` and `.txt` is stored ending i
 
 Expected (`lms.md` §Довжина полів): the part before the extension is shortened, so the name is 176 × `n` and `.txt`.
 
+## B11. A category that is no longer offered isn't shown in the filter
+
+`/courses?category=<name>` with a name that no published course has shows `Курсів не знайдено. Спробуйте інший запит.`,
+but `Категорія` shows `Усі категорії`, and `Знайти` then drops the filter. Also after Back, if the page is loaded again:
+filter, `Знайти` with other filters, unpublish the category's last course, Back. After `Скинути`, Back shows the cached
+page without the bug.
+
+Expected (`lms.md` §Фільтри каталогу): `Категорія` shows the URL's category as selected, and `Знайти` keeps it.
+
+## B12. The catalog card shows Markdown marks
+
+The card prints the first 160 characters of the description as entered, with `##`, `**` and link addresses.
+
+Expected (`lms.md` §Картка курсу в каталозі): the first 160 characters of the plain text; only a link's text is left. In
+other tests, use a short plain description when checking the card.
+
+## B13. The card of a course without a category shows `Навчання`
+
+Expected (`lms.md` §Картка курсу в каталозі): `курс`. The course page correctly shows `// курс`.
+
+## B14. Spaces around the search text count
+
+`q=Playwright%20` doesn't find a course whose title and description have no space after that word.
+
+Expected (`lms.md` §Фільтри каталогу): spaces at the start and end are ignored, and only spaces work like an empty `q`.
+
 ## Q1. Extra `alert` on every page
 
 Next.js adds a route announcer with `role="alert"` outside `main`. It is empty after a full load and holds the page's
@@ -150,9 +176,3 @@ handles `dialog`. Use `dialog-accept`/`dialog-dismiss` between commands, or let 
   `Unexpected token '<', "<h1>Bad gateway</h1>" is not valid JSON`. Check only that an alert appears.
 - **JavaScript exercise, fully offline:** it shows `Час виконання перевищено (5 секунд)`, because the page that runs the
   code can't load. To get `Помилка мережі`, block only the `/attempt` request.
-
-## Q12. An unknown category in the URL isn't shown in the filter
-
-`/courses?category=nope` shows `Курсів не знайдено. Спробуйте інший запит.`, but `Категорія` shows `Усі категорії`: the box
-has no option for it. The docs promise matching fields after `Знайти`, Back and Forward, but don't mention such an
-URL. Ask before testing this case.
