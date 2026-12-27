@@ -13,6 +13,8 @@ export const messages = {
     passwordRequired: "Обов’язкове поле: password",
     nameNotText: "Потрібен текст: name",
     passwordNotText: "Потрібен текст: password",
+    accountNotFound: "Користувача не знайдено",
+    ownAccountDeletion: "Ви не можете видалити власний обліковий запис",
 
     // Access
     signInRequired: "Увійдіть до облікового запису",
@@ -20,6 +22,7 @@ export const messages = {
 
     invalidOrigin: "Неприпустиме джерело запиту",
     enrolFirst: "Спочатку запишіться на курс",
+    jsonRequired: "Потрібен application/json",
 
     // Exercises
     chooseAnswer: "Оберіть відповідь",

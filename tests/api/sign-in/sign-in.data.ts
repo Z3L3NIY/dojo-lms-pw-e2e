@@ -1,4 +1,4 @@
-import type { Credentials } from "@api";
+import type { Credentials, RequestOptions } from "@api";
 import { createEmailOfLength, createStudentCredentials, messages } from "@data";
 
 export const serverValidationCases: {
@@ -79,5 +79,42 @@ export const serverValidationCases: {
         title: "Email that isn't a string is rejected",
         overrides: { email: 12345 },
         error: messages.invalidEmail,
+    },
+];
+
+/** Requests that are rejected before the password check: they don't count towards the limit. */
+export const uncountedCases: {
+    testId: string;
+    title: string;
+    /** Added to the credentials. */
+    body: Record<string, unknown>;
+    options: RequestOptions;
+    status: number;
+    error: string;
+}[] = [
+    {
+        testId: "API-0230",
+        title: "Requests with a foreign Origin don't count",
+        body: {},
+        options: { headers: { Origin: "http://evil.test" } },
+        status: 403,
+        error: messages.invalidOrigin,
+    },
+    {
+        testId: "API-0231",
+        title: "Requests that aren't sent as JSON don't count",
+        body: {},
+        options: { headers: { "Content-Type": "text/plain" } },
+        status: 415,
+        error: messages.jsonRequired,
+    },
+    {
+        testId: "API-0232",
+        title: "Requests with a body over the size limit don't count",
+        // Over 128 KiB
+        body: { padding: "x".repeat(131072) },
+        options: {},
+        status: 413,
+        error: messages.requestTooLarge,
     },
 ];

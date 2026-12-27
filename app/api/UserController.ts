@@ -37,6 +37,12 @@ export class UserController extends BaseController {
         return this.send("POST", "/api/auth/sign-out", {}, options);
     }
 
+    /** The admin deletes another user. */
+    async deleteUser(userId: string): Promise<void> {
+        const response = await this.deleteUserRequest(userId);
+        await this.checkStatus(response, 200);
+    }
+
     async deleteUserRequest(
         userId: string,
         options?: RequestOptions,

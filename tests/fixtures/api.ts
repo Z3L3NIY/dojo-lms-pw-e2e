@@ -8,9 +8,10 @@ import {
     HomeworkController,
     UserController,
     type Credentials,
+    type User,
 } from "@api";
 import { env } from "@config";
-import { seededUsers } from "@data";
+import { createStudentCredentials, seededUsers } from "@data";
 import { getSession } from "@utils";
 import { test as base, type RegisteredStudent } from "./auth";
 
@@ -28,6 +29,9 @@ const createControllers = (context: APIRequestContext) => ({
 /** All controllers, sharing one session. */
 export type Api = ReturnType<typeof createControllers>;
 
+/** A student besides the test's own one. */
+export type AnotherStudent = User & { password: string; api: Api };
+
 type ApiFixtures = {
     /** The seeded admin. Never sign out: parallel tests share the session. */
     adminApi: Api;
@@ -37,6 +41,8 @@ type ApiFixtures = {
     guestApi: Api;
     /** Any other user, with a request context of its own. Without a user: another guest. */
     openApiAs: (user?: Credentials | RegisteredStudent) => Promise<Api>;
+    /** Signs up one more student, with a session of their own. They're deleted after the test. */
+    signUpAnotherStudent: () => Promise<AnotherStudent>;
 };
 
 export const test = base.extend<ApiFixtures>({
@@ -63,6 +69,16 @@ export const test = base.extend<ApiFixtures>({
     },
     guestApi: async ({ openApiAs }, use) => {
         await use(await openApiAs());
+    },
+
+    signUpAnotherStudent: async ({ openApiAs, cleanup }, use) => {
+        await use(async () => {
+            const api = await openApiAs();
+            const data = createStudentCredentials();
+            const user = await api.users.signUp(data);
+            cleanup.addUser(user.id);
+            return { ...user, password: data.password, api };
+        });
     },
 });
 

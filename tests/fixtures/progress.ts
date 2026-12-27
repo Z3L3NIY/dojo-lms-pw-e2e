@@ -17,10 +17,14 @@ export type ChapterWork = {
 type ProgressFixtures = {
     /** Marks the chapters as read for the test's new student, one after another. */
     markAsRead: (...chapters: Lesson[]) => Promise<void>;
-    /** Brings a chapter into a state: the test's new student does the work, the admin reviews the homework. */
+    /**
+     * Brings a chapter into a state: the test's new student does the work, or the student of `otherStudentApi`,
+     * and the admin reviews the homework.
+     */
     doChapterWork: (
         chapter: CreatedChapter,
         work: ChapterWork,
+        otherStudentApi?: Api,
     ) => Promise<void>;
 };
 
@@ -28,6 +32,15 @@ const reviews: Record<"accepted" | "returned", ReviewData> = {
     accepted: { status: "ACCEPTED", feedback: "" },
     returned: { status: "REVISION", feedback: "Доопрацюйте відповідь" },
 };
+
+async function markChaptersAsRead(
+    studentApi: Api,
+    chapters: Lesson[],
+): Promise<void> {
+    for (const { courseId, chapterId } of chapters) {
+        await studentApi.chapters.setProgress(courseId, chapterId, true);
+    }
+}
 
 /** One attempt at each exercise that the work names. */
 async function attemptExercises(
@@ -63,34 +76,23 @@ async function attemptExercises(
 
 export const test = apiTest.extend<ProgressFixtures>({
     markAsRead: async ({ studentApi }, use) => {
-        await use(async (...chapters) => {
-            for (const { courseId, chapterId } of chapters) {
-                await studentApi.chapters.setProgress(
-                    courseId,
-                    chapterId,
-                    true,
-                );
-            }
-        });
+        await use((...chapters) => markChaptersAsRead(studentApi, chapters));
     },
 
-    doChapterWork: async ({ adminApi, studentApi, markAsRead }, use) => {
-        await use(async (chapter, work) => {
+    doChapterWork: async ({ adminApi, studentApi }, use) => {
+        await use(async (chapter, work, otherStudentApi) => {
+            const api = otherStudentApi ?? studentApi;
             const { courseId, chapterId } = chapter;
-            if (work.read) await markAsRead(chapter);
-            await attemptExercises(studentApi, chapter, work);
+            if (work.read) await markChaptersAsRead(api, [chapter]);
+            await attemptExercises(api, chapter, work);
             if (!work.homework) return;
 
-            await studentApi.homework.submitHomework(
-                courseId,
-                chapterId,
-                workAnswer,
-            );
+            await api.homework.submitHomework(courseId, chapterId, workAnswer);
             if (work.homework === "pending") return;
 
             await adminApi.homework.reviewHomework(
                 courseId,
-                await studentApi.chapters.getSubmissionId(courseId, chapterId),
+                await api.chapters.getSubmissionId(courseId, chapterId),
                 reviews[work.homework],
             );
         });

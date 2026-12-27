@@ -1,10 +1,5 @@
 // plan: specs/participants.plan.md
-import {
-    answerBeforeRevoke,
-    createStudentCredentials,
-    messages,
-    seededUsers,
-} from "@data";
+import { answerBeforeRevoke, messages, seededUsers } from "@data";
 import { expect, test } from "@fixtures";
 import { chapterTitle, notes } from "./participants.data";
 
@@ -31,8 +26,7 @@ test.describe("Revoking access on the admin course page", () => {
             async ({
                 createCourse,
                 adminApi,
-                openApiAs,
-                cleanup,
+                signUpAnotherStudent,
                 registeredStudent,
                 adminCoursePage,
                 openBrowserAs,
@@ -43,11 +37,7 @@ test.describe("Revoking access on the admin course page", () => {
                     await test.step("Create a course and add two new students", async () => {
                         const course = await createCourse({ notes });
                         const [{ chapterId }] = course.chapters;
-                        const secondApi = await openApiAs();
-                        const second = await secondApi.users.signUp(
-                            createStudentCredentials(),
-                        );
-                        cleanup.addUser(second.id);
+                        const second = await signUpAnotherStudent();
                         await adminApi.enrolments.addStudent(
                             course.courseId,
                             email,

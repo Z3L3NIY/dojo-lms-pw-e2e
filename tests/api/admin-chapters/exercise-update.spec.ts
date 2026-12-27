@@ -1,11 +1,6 @@
 // plan: specs/admin-chapters.plan.md
 import type { ExerciseData } from "@api";
-import {
-    createStudentCredentials,
-    messages,
-    quizExercise,
-    sumExercise,
-} from "@data";
+import { messages, quizExercise, sumExercise } from "@data";
 import { expect, test, type Api } from "@fixtures";
 
 /** The lesson as the user of `api` gets it; any status but 200 fails. */
@@ -23,10 +18,9 @@ test.describe("Editing an exercise through the API", () => {
             doChapterWork,
             adminApi,
             studentApi,
-            guestApi,
-            cleanup,
+            signUpAnotherStudent,
         }) => {
-            const { chapter, quizId, codeId } =
+            const { chapter, quizId, codeId, second } =
                 await test.step("Create a lesson in which two students and the admin have solved the exercises", async () => {
                     const {
                         courseId,
@@ -38,11 +32,8 @@ test.describe("Editing an exercise through the API", () => {
                         ({ id }) => id,
                     ) as [string, string];
 
-                    const second = await guestApi.users.signUp(
-                        createStudentCredentials(),
-                    );
-                    cleanup.addUser(second.id);
-                    await guestApi.enrolments.enrol(courseId);
+                    const second = await signUpAnotherStudent();
+                    await second.api.enrolments.enrol(courseId);
 
                     await doChapterWork(chapter, {
                         read: true,
@@ -50,7 +41,7 @@ test.describe("Editing an exercise through the API", () => {
                         code: "passed",
                     });
                     const rightAnswer = { answer: quizExercise.answer };
-                    await guestApi.exercises.attemptExercise(
+                    await second.api.exercises.attemptExercise(
                         courseId,
                         chapter.chapterId,
                         quizId,
@@ -62,14 +53,14 @@ test.describe("Editing an exercise through the API", () => {
                         quizId,
                         rightAnswer,
                     );
-                    return { chapter, quizId, codeId };
+                    return { chapter, quizId, codeId, second };
                 });
 
             const { courseId, chapterId } = chapter;
 
             const readLessons = async () => ({
                 first: await readLesson(studentApi, chapter),
-                second: await readLesson(guestApi, chapter),
+                second: await readLesson(second.api, chapter),
                 admin: await readLesson(adminApi, chapter),
             });
             /** A lesson in which the user has passed the quiz. */

@@ -5,13 +5,13 @@ code wins. Parts that don't exist there yet were checked on 2026-12-24 against t
 
 Shared code, read it in the real files:
 
-| File                        | Holds                                                                  |
-| --------------------------- | ---------------------------------------------------------------------- |
-| `app/api/BaseController.ts` | `send` (default headers, body), `checkStatus`, `RequestOptions`        |
-| `app/api/UserController.ts` | a complete controller: sign-up, sign-in, delete                        |
-| `tests/fixtures/api.ts`     | `createControllers`, `adminApi`, `studentApi`, `guestApi`, `openApiAs` |
-| `tests/data/users.ts`       | `seededUsers`, `createStudentCredentials`                              |
-| `tests/data/messages.ts`    | the app's messages; add the ones a spec needs, copied from `api.md`    |
+| File                        | Holds                                                                                          |
+| --------------------------- | ---------------------------------------------------------------------------------------------- |
+| `app/api/BaseController.ts` | `send` (default headers, body), `checkStatus`, `RequestOptions`                                |
+| `app/api/UserController.ts` | a complete controller: sign-up, sign-in, delete                                                |
+| `tests/fixtures/api.ts`     | `createControllers`, `adminApi`, `studentApi`, `guestApi`, `openApiAs`, `signUpAnotherStudent` |
+| `tests/data/users.ts`       | `seededUsers`, `createStudentCredentials`                                                      |
+| `tests/data/messages.ts`    | the app's messages; add the ones a spec needs, copied from `api.md`                            |
 
 ## A create and a read: types and both methods
 

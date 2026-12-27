@@ -1,8 +1,9 @@
 // plan: specs/sign-in.plan.md
+// API-0229…0232 are from a second plan: specs/accounts-gaps.plan.md
 import { messages } from "@data";
 import { expect, test } from "@fixtures";
 import { collectStatuses } from "@utils";
-import { serverValidationCases } from "./sign-in.data";
+import { serverValidationCases, uncountedCases } from "./sign-in.data";
 
 test.describe("Rejected sign-in", () => {
     test(
@@ -144,4 +145,93 @@ test.describe("Rejected sign-in", () => {
             });
         },
     );
+
+    test(
+        "[API-0229] A successful sign-in counts towards the limit and doesn't reset it",
+        { tag: ["@api", "@sign-in"] },
+        async ({ guestApi, registeredStudent }) => {
+            const { email, password } = registeredStudent;
+            // The student's sign-up was the first request with this email
+            const failNineTimes = async () => {
+                const statuses = await collectStatuses(9, () =>
+                    guestApi.users.signInRequest({
+                        email,
+                        password: "Wrong1234!",
+                    }),
+                );
+                expect(statuses).toEqual(Array(9).fill(401));
+            };
+
+            await test.step(
+                "Sign in 9 times with the password `Wrong1234!`",
+                failNineTimes,
+            );
+
+            await test.step("Sign in with the correct password", async () => {
+                const response = await guestApi.users.signInRequest({
+                    email,
+                    password,
+                });
+
+                expect(response.status()).toBe(200);
+            });
+
+            await test.step(
+                "Sign in 9 times with the password `Wrong1234!` again",
+                failNineTimes,
+            );
+
+            await test.step("Sign in with the correct password again", async () => {
+                const response = await guestApi.users.signInRequest({
+                    email,
+                    password,
+                });
+
+                expect(response.status()).toBe(429);
+                expect(await response.json()).toEqual({
+                    error: messages.tooManyAttempts,
+                });
+            });
+        },
+    );
+
+    for (const row of uncountedCases) {
+        test(
+            `[${row.testId}] ${row.title}`,
+            { tag: ["@api", "@sign-in"] },
+            async ({ guestApi, unregisteredStudent }) => {
+                const credentials = {
+                    email: unregisteredStudent.email,
+                    password: "Wrong1234!",
+                };
+
+                await test.step("Send 20 sign-in requests with this e-mail and the password `Wrong1234!`, changed as the table says", async () => {
+                    const errors: unknown[] = [];
+                    const statuses = await collectStatuses(20, async () => {
+                        const response = await guestApi.users.signInRequest(
+                            { ...credentials, ...row.body },
+                            row.options,
+                        );
+                        errors.push(await response.json());
+                        return response;
+                    });
+
+                    expect(statuses).toEqual(Array(20).fill(row.status));
+                    expect(errors).toEqual(
+                        Array(20).fill({ error: row.error }),
+                    );
+                });
+
+                await test.step("Send the same request unchanged", async () => {
+                    const response =
+                        await guestApi.users.signInRequest(credentials);
+
+                    expect(response.status()).toBe(401);
+                    expect(await response.json()).toEqual({
+                        error: messages.invalidCredentials,
+                    });
+                });
+            },
+        );
+    }
 });
