@@ -13,7 +13,7 @@ export type RequestOptions = {
 };
 
 type RequestContent = {
-    /** JSON body. A string is sent unchanged, so it can be broken JSON. */
+    /** JSON body. A string or a Buffer is sent unchanged, so it can be broken JSON or no JSON at all. */
     data?: unknown;
     multipart?: NonNullable<
         Parameters<APIRequestContext["fetch"]>[1]
@@ -70,5 +70,6 @@ export abstract class BaseController {
 
 /** A Buffer, because Playwright would turn the string `{bad` into the valid JSON `"{bad"`. */
 function toBody(data: unknown): Buffer {
+    if (Buffer.isBuffer(data)) return data;
     return Buffer.from(typeof data === "string" ? data : JSON.stringify(data));
 }

@@ -28,6 +28,23 @@ export class AttachmentController extends BaseController {
         );
     }
 
+    /**
+     * An upload with a body of your own instead of Playwright's form: raw bytes, a string, JSON, or none.
+     * The Content-Type is JSON unless `options` sets another, and there is none without a body.
+     */
+    async uploadAttachmentBodyRequest(
+        courseId: string,
+        body?: unknown,
+        options?: RequestOptions,
+    ): Promise<APIResponse> {
+        return this.send(
+            "POST",
+            `/api/courses/${courseId}/attachments`,
+            { data: body },
+            options,
+        );
+    }
+
     async downloadAttachmentRequest(
         courseId: string,
         fileId: string,

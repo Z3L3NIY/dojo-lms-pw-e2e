@@ -96,6 +96,12 @@ export const messages = {
     // Lesson
     notesBeingPrepared: "Конспект ще готується.",
 
+    // Course files
+    fileSizeLimit: "Файл має бути від 1 байта до 5 MB",
+    fileTypeNotAllowed: "Дозволено PDF, TXT, MD, CSV, JSON, PNG, JPG, ZIP",
+    chooseFile: "Оберіть файл",
+    requestTooLarge: "Завеликий запит",
+
     // Homework
     answerRequired: "Додайте відповідь або посилання",
     answerTooLong: "Не більше 10000 символів: content",

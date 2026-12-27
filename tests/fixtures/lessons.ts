@@ -1,5 +1,10 @@
 import { mergeTests } from "@playwright/test";
-import type { ChapterData, CourseData, ExerciseData } from "@api";
+import type {
+    AttachmentData,
+    ChapterData,
+    CourseData,
+    ExerciseData,
+} from "@api";
 import { createCategory, createCourseData, homeworkTask } from "@data";
 import { test as apiTest, type Api } from "./api";
 import { test as cleanupTest, type Cleanup } from "./cleanup";
@@ -32,6 +37,11 @@ export type CreatedCourse<Chapters extends ChapterSetup[]> = {
 export type EnrolledLesson<Exercises extends ExerciseData[]> = Lesson & {
     /** One per exercise, in the order they were passed in. */
     exerciseIds: { [Index in keyof Exercises]: string };
+};
+
+export type FileLesson<Files extends AttachmentData[]> = Lesson & {
+    /** One per file, in the order they were passed in. */
+    fileIds: { [Index in keyof Files]: string };
 };
 
 export type SubmittedLesson = Lesson & {
@@ -73,6 +83,13 @@ type LessonFixtures = {
     createEnrolledLesson: <Exercises extends ExerciseData[]>(
         ...exercises: Exercises
     ) => Promise<EnrolledLesson<Exercises>>;
+    /**
+     * Like `createEnrolledLesson`, but the chapter has no exercises, and the admin has uploaded the files to the course,
+     * in this order.
+     */
+    createEnrolledFileLesson: <Files extends AttachmentData[]>(
+        ...files: Files
+    ) => Promise<FileLesson<Files>>;
     /** Like `createEnrolledLesson`, but the chapter has homework and no exercises. */
     createEnrolledHomeworkLesson: (homework?: string) => Promise<Lesson>;
     /** Like `createEnrolledHomeworkLesson`, and the student has sent the answer, which awaits review. */
@@ -217,6 +234,33 @@ export const test = mergeTests(apiTest, cleanupTest).extend<LessonFixtures>({
                 };
             },
         );
+    },
+
+    createEnrolledFileLesson: async (
+        { adminApi, studentApi, cleanup },
+        use,
+    ) => {
+        await use(async <Files extends AttachmentData[]>(...files: Files) => {
+            const { courseId, chapterId } = await createLesson(
+                adminApi,
+                studentApi,
+                cleanup,
+                {},
+            );
+            const fileIds: string[] = [];
+            // One by one: the upload order is part of some tests
+            for (const file of files) {
+                fileIds.push(
+                    await adminApi.attachments.uploadAttachment(courseId, file),
+                );
+            }
+
+            return {
+                courseId,
+                chapterId,
+                fileIds: fileIds as FileLesson<Files>["fileIds"],
+            };
+        });
     },
 
     createEnrolledHomeworkLesson: async (

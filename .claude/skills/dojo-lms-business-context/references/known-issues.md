@@ -1,6 +1,6 @@
 # Known issues and quirks
 
-Observed 2026-12-23; B2, Q10 and Q12 on 2026-12-25; B3 on 2026-12-26; B4 to B8 on 2026-12-27. **B** = confirmed app bug:
+Observed 2026-12-23; B2, Q10 and Q12 on 2026-12-25; B3 on 2026-12-26; B4 to B10 on 2026-12-27. **B** = confirmed app bug:
 contradicts the docs, and the user has confirmed it. **Q** = quirk: works as built, or the docs don't say what is
 right, but it breaks naive tests.
 
@@ -87,6 +87,19 @@ changed.
 Expected (`lms.md` §Збереження вправи): only a changed stored value resets the results, the title included. Outer spaces
 in the title and the options (they are trimmed) and the formatting of the JSON aren't changes. Outer spaces in the task and
 the starter code are.
+
+## B9. A file name with an apostrophe is lost at download
+
+A name with `'` (U+0027), such as `Пам'ятка.txt`, is saved under the file's ID, without an extension, from the lesson and
+from the admin page. The app doesn't encode the `'` in `Content-Disposition` (source). `’` (U+2019) works.
+
+Expected (`lms.md` §Файли курсу): the file is downloaded as `Пам'ятка.txt`. In all other tests, don't use `'` in file names.
+
+## B10. A file name over 180 characters loses its extension
+
+The app cuts the end of the whole name: 177 × `n` and `.txt` is stored ending in `.tx`.
+
+Expected (`lms.md` §Довжина полів): the part before the extension is shortened, so the name is 176 × `n` and `.txt`.
 
 ## Q1. Extra `alert` on every page
 

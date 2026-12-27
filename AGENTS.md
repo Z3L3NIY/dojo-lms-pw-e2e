@@ -102,7 +102,7 @@ through their `index.ts`, and these aliases exist: `@pages`, `@components`, `@ap
   `Set-Cookie` parsing, native confirms).
 - **`tests/fixtures/`** (`@fixtures`): one file per concern, merged in `index.ts`: `pages.ts` (page objects), `auth.ts`
   (signed-in users, new students), `api.ts` (controllers per user), `cleanup.ts` (deletes a test's users and courses),
-  `lessons.ts` (courses with their chapters and exercises, and the enrolled student), `progress.ts` (a student's work in
+  `lessons.ts` (courses with their chapters, exercises and files, and the enrolled student), `progress.ts` (a student's work in
   a chapter and its review), `console.ts` (console errors), `network.ts` (the page's API requests, held answers,
   the stubbed video host).
   **Register every new page object in `pages.ts` and every new controller in `api.ts`.**
@@ -123,9 +123,9 @@ through their `index.ts`, and these aliases exist: `@pages`, `@components`, `@ap
 - Titles look like `[E2E-0201] Scenario name` (API specs: `[API-0201] ...`). IDs are unique across the repo. The prefix
   counts: `E2E-0601` and `API-0601` are two different IDs in the same block. Blocks of 100 per area: sign-up 01xx,
   sign-in 02xx, sign-out 03xx, session 04xx, admin-courses 05xx, enrolment 06xx, access-control 07xx, exercises
-  08xx, homework 09xx, completion 10xx, drafts 11xx, lesson 12xx, admin-chapters 13xx, participants 14xx. A new area
-  takes the next block that isn't in this list, `tests/` or `specs/`; the generator adds it here, and adds the area's
-  tag to the `area` options in `.github/workflows/playwright.yml` once it has tests. IDs in the skills' and agents'
+  08xx, homework 09xx, completion 10xx, drafts 11xx, lesson 12xx, admin-chapters 13xx, participants 14xx, files
+  15xx. A new area takes the next block that isn't in this list, `tests/` or `specs/`; the generator adds it here,
+  and adds the area's tag to the `area` options in `.github/workflows/playwright.yml` once it has tests. IDs in the skills' and agents'
   examples are only illustrations. Never renumber. In data-driven tests, each row carries its own `testId`.
 - Put tags in the details argument: `{ tag: ["@e2e", "@sign-in"] }` (`@api` instead of `@e2e` for API specs), in
   kebab case. Add `@smoke` or `@regression` only when the user asks.
