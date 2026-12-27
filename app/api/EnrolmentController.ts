@@ -39,6 +39,12 @@ export class EnrolmentController extends BaseController {
         );
     }
 
+    /** The admin takes a registered user out of the course. */
+    async removeStudent(courseId: string, email: string): Promise<void> {
+        const response = await this.removeStudentRequest(courseId, { email });
+        await this.checkStatus(response, 200);
+    }
+
     async removeStudentRequest(
         courseId: string,
         data: unknown,

@@ -31,6 +31,9 @@ export const messages = {
     // Enrolment
     enrolledInCourse: "Ви записані на курс.",
 
+    // Participants
+    userNotFound: "Користувача з таким email не знайдено",
+
     // Course content
     pageNotFound: "Сторінку не знайдено",
     courseNotFound: "Курс не знайдено",

@@ -77,6 +77,8 @@ type LessonFixtures = {
     createEnrolledHomeworkLesson: (homework?: string) => Promise<Lesson>;
     /** Like `createEnrolledHomeworkLesson`, and the student has sent the answer, which awaits review. */
     createSubmittedLesson: (answer: string) => Promise<SubmittedLesson>;
+    /** Like `createSubmittedLesson`, and then the admin revokes the student's access. */
+    createRevokedSubmittedLesson: (answer: string) => Promise<SubmittedLesson>;
 };
 
 async function buildCourse<Chapters extends ChapterSetup[]>(
@@ -243,6 +245,20 @@ export const test = mergeTests(apiTest, cleanupTest).extend<LessonFixtures>({
                 chapterId,
             );
             return { ...lesson, submissionId };
+        });
+    },
+
+    createRevokedSubmittedLesson: async (
+        { createSubmittedLesson, adminApi, registeredStudent },
+        use,
+    ) => {
+        await use(async (answer) => {
+            const lesson = await createSubmittedLesson(answer);
+            await adminApi.enrolments.removeStudent(
+                lesson.courseId,
+                registeredStudent.email,
+            );
+            return lesson;
         });
     },
 });

@@ -80,8 +80,8 @@ There is no endpoint that lists users. Take a user's `id` from the sign-up or si
 | `POST /api/courses`, `PATCH /api/courses/:id` | admin  | `{title,description,category,published}` | Only `title` is required                                                                                                            |
 | `DELETE /api/courses/:id`                     | admin  | none                                     | Also removes its chapters, exercises, files, enrolments, progress, attempts and homework. Repeating it: 404                         |
 | `POST /api/courses/:id/enroll`                | user   | none                                     | Repeating it: 200. Draft: 404                                                                                                       |
-| `POST /api/courses/:id/students`              | admin  | `{email}`                                | Works for drafts and admins; repeating it: 200. Unknown e-mail: 404 `Користувача з таким email не знайдено`                         |
-| `DELETE /api/courses/:id/students`            | admin  | `{email}` (JSON body required)           | 200 even if the user wasn't enrolled                                                                                                |
+| `POST /api/courses/:id/students`              | admin  | `{email}`                                | Works for drafts and admins, in any letter case; repeating it: 200. Unknown e-mail: 404 `Користувача з таким email не знайдено`     |
+| `DELETE /api/courses/:id/students`            | admin  | `{email}` (JSON body required)           | Any letter case; 200 even if the user wasn't enrolled. Unknown e-mail: the same 404                                                 |
 
 ## Chapters and exercises
 
@@ -144,15 +144,15 @@ player response (`submission.id`).
 
 Only the first error is returned, and nothing is saved.
 
-| Field                               | Rule                                                                 | Message                                              |
-| ----------------------------------- | -------------------------------------------------------------------- | ---------------------------------------------------- |
-| `email` (everywhere)                | valid; sign-up and sign-in also reject spaces around it and over 254 | `Вкажіть коректний email`                            |
-| `password`                          | 8–128                                                                | under 8: `Пароль — щонайменше 8 символів`            |
-| `name`                              | 2–80 after trimming                                                  | under 2: `Вкажіть ім’я`                              |
-| `title` (course, chapter, exercise) | 2–180 after trimming                                                 | under 2: `Назва — щонайменше 2 символи`              |
-| `video_url`                         | empty or http(s) without a user name or password, up to 2000         | `Потрібне HTTP або HTTPS посилання`                  |
-| QUIZ `options`, `answer`            | 2–8 options, `answer` is a valid index                               | `Додайте 2–8 варіантів і правильний номер відповіді` |
-| CODE `tests`                        | 1–30, up to 10 inputs each                                           | none: `Додайте хоча б один тест для solve(...args)`  |
+| Field                               | Rule                                                                      | Message                                              |
+| ----------------------------------- | ------------------------------------------------------------------------- | ---------------------------------------------------- |
+| `email` (everywhere)                | valid, without spaces around it; sign-up and sign-in also reject over 254 | `Вкажіть коректний email`                            |
+| `password`                          | 8–128                                                                     | under 8: `Пароль — щонайменше 8 символів`            |
+| `name`                              | 2–80 after trimming                                                       | under 2: `Вкажіть ім’я`                              |
+| `title` (course, chapter, exercise) | 2–180 after trimming                                                      | under 2: `Назва — щонайменше 2 символи`              |
+| `video_url`                         | empty or http(s) without a user name or password, up to 2000              | `Потрібне HTTP або HTTPS посилання`                  |
+| QUIZ `options`, `answer`            | 2–8 options, `answer` is a valid index                                    | `Додайте 2–8 варіантів і правильний номер відповіді` |
+| CODE `tests`                        | 1–30, up to 10 inputs each                                                | none: `Додайте хоча б один тест для solve(...args)`  |
 
 Everything else has a shared message. `<field>` is a path with indexes from 0, such as `tests.0.input`.
 

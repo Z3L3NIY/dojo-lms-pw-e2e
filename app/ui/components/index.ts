@@ -11,3 +11,4 @@ export { HomeworkReview } from "./HomeworkReview";
 export { ExerciseEditor } from "./ExerciseEditor";
 export type { ExerciseFields } from "./ExerciseEditor";
 export { OrderList } from "./OrderList";
+export { ParticipantRow } from "./ParticipantRow";

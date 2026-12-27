@@ -138,6 +138,8 @@ only for the admin; only the current one has `aria-current="page"`); `article` w
   original name.
 - Bottom links: `← Попередній розділ` (not in the first chapter), `Наступний розділ →`, and in the last chapter
   `До результатів →` → `/dashboard`.
+- A page that was open when the student's access was revoked keeps its content. Actions on it aren't saved and show the
+  alert `Спочатку запишіться на курс`; a reload goes to `/courses`.
 
 ## Exercises
 
@@ -217,6 +219,8 @@ find them by heading. Without content, the lists of chapters and files are empty
   last saved comment, and changing `Рішення` doesn't clear it. A save shows `Збережено`.
 - `complementary`: `Учасники (N)`, `Email студента`, button `Додати учасника`; each participant has a name, e-mail and
   `Відкликати доступ`. Not registered: `Користувача з таким email не знайдено`; `a@b`: `Вкажіть коректний email`.
+  After an add, also of an existing participant, the form shows `Збережено` and keeps the e-mail until a reload. The
+  browser trims spaces around the e-mail and blocks an empty value or one without `@`.
 - `Видалення курсу`: text `Курс, розділи, файли та всі результати буде видалено.`, button `Видалити курс`, confirm
   `Видалити курс і всі його дані?` → `/admin/courses`.
 

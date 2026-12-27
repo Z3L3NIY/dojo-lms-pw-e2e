@@ -29,6 +29,11 @@ export class LessonPage extends BasePage {
         await this.changeReadMark(this.locators.markAsReadButton);
     }
 
+    /** Only clicks, for a mark that the app rejects. */
+    async attemptMarkAsRead(): Promise<void> {
+        await this.locators.markAsReadButton.click();
+    }
+
     /** Undoes the read mark and waits until the server has saved it. */
     async undoReadMark(): Promise<void> {
         await this.changeReadMark(this.locators.undoReadButton);
