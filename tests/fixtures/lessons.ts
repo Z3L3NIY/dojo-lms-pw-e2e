@@ -1,6 +1,6 @@
 import { mergeTests } from "@playwright/test";
 import type { ChapterData, CourseData, ExerciseData } from "@api";
-import { createCourseData, homeworkTask } from "@data";
+import { createCategory, createCourseData, homeworkTask } from "@data";
 import { test as apiTest, type Api } from "./api";
 import { test as cleanupTest, type Cleanup } from "./cleanup";
 
@@ -55,6 +55,11 @@ type LessonFixtures = {
     ) => Promise<void>;
     /** Creates a published course with the chapters, in this order. Nobody is enrolled. It's deleted after the test. */
     createCourse: <Chapters extends ChapterSetup[]>(
+        ...chapters: Chapters
+    ) => Promise<CreatedCourse<Chapters>>;
+    /** Like `createCourse`, with course fields of your own, such as a draft or a category. */
+    createCustomCourse: <Chapters extends ChapterSetup[]>(
+        fields: Partial<CourseData>,
         ...chapters: Chapters
     ) => Promise<CreatedCourse<Chapters>>;
     /** Like `createCourse`, and the test's new student is enrolled. */
@@ -150,7 +155,7 @@ export const test = mergeTests(apiTest, cleanupTest).extend<LessonFixtures>({
             const { title } = createCourseData();
             const published = await buildCourse<[]>(adminApi, cleanup, [], {
                 title,
-                category: `cat-${crypto.randomUUID()}`,
+                category: createCategory(),
             });
             const draft = await buildCourse<[ChapterSetup]>(
                 adminApi,
@@ -158,7 +163,7 @@ export const test = mergeTests(apiTest, cleanupTest).extend<LessonFixtures>({
                 [{}],
                 {
                     title: `${title} чернетка`,
-                    category: `cat-${crypto.randomUUID()}`,
+                    category: createCategory(),
                     published: false,
                 },
             );
@@ -174,6 +179,12 @@ export const test = mergeTests(apiTest, cleanupTest).extend<LessonFixtures>({
 
     createCourse: async ({ adminApi, cleanup }, use) => {
         await use((...chapters) => buildCourse(adminApi, cleanup, chapters));
+    },
+
+    createCustomCourse: async ({ adminApi, cleanup }, use) => {
+        await use((fields, ...chapters) =>
+            buildCourse(adminApi, cleanup, chapters, fields),
+        );
     },
 
     createEnrolledCourse: async ({ adminApi, studentApi, cleanup }, use) => {

@@ -194,11 +194,13 @@ line break and a space.
 `/admin/courses`, `h1` `Керування курсами`. `Усі курси`: links with a badge `Опубліковано`/`Чернетка`, newest first.
 `Новий курс`: `Назва курсу` (2–180), `Опис курсу (Markdown)` (up to 10 000), `Категорія` (up to 80), checkbox
 `Опубліковано`, button `Створити курс` → opens the new course's admin page. A title under 2 characters after trimming:
-`Назва — щонайменше 2 символи`.
+`Назва — щонайменше 2 символи`. The fields' `maxlength` cuts longer input without a message
+([bug B6](known-issues.md)). An empty list says `Створіть перший курс.` (source).
 
 ## Admin: one course
 
-`/admin/courses/:courseId`, `h1` = title. The blocks have headings but **no `region` role**: find them by heading.
+`/admin/courses/:courseId`, `h1` = title, link `← Керування курсами`. The blocks have headings but **no `region` role**:
+find them by heading. Without content, the lists of chapters and files are empty and have no text.
 
 - `Налаштування курсу`: the same fields, button `Зберегти курс`. A published course also gets the link
   `Переглянути курс`.
@@ -214,6 +216,8 @@ line break and a space.
   last saved comment, and changing `Рішення` doesn't clear it. A save shows `Збережено`.
 - `complementary`: `Учасники (N)`, `Email студента`, button `Додати учасника`; each participant has a name, e-mail and
   `Відкликати доступ`. Not registered: `Користувача з таким email не знайдено`; `a@b`: `Вкажіть коректний email`.
+- `Видалення курсу`: text `Курс, розділи, файли та всі результати буде видалено.`, button `Видалити курс`, confirm
+  `Видалити курс і всі його дані?` → `/admin/courses`.
 
 ## Admin: one chapter
 

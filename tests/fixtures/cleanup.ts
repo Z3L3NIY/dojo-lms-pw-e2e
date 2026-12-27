@@ -14,7 +14,8 @@ export type Cleanup = {
     addUser: (userId: string | undefined) => void;
     /** Registers and returns the user in a sign-up response, if the app created one. */
     addUserFrom: (response: APIResponse) => Promise<User | undefined>;
-    addCourse: (courseId: string) => void;
+    /** Ignores `undefined`: the app didn't create a course. */
+    addCourse: (courseId: string | undefined) => void;
     /** Registers the course in a create response, if the app created one. */
     addCourseFrom: (response: APIResponse) => Promise<void>;
 };
@@ -43,6 +44,7 @@ export const test = base.extend<CleanupFixtures>({
         };
 
         const addCourse: Cleanup["addCourse"] = (courseId) => {
+            if (courseId === undefined) return;
             deletions.push({
                 item: `course ${courseId}`,
                 remove: (api) =>

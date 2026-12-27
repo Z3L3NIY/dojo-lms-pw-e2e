@@ -11,6 +11,9 @@ export const createCourseData = (
     ...overrides,
 });
 
+/** A category that no other test uses. */
+export const createCategory = (): string => `cat-${crypto.randomUUID()}`;
+
 /** The seeded demo course. Read-only: only a new student may enrol in it. */
 export const demoCourse = {
     id: "demo-playwright",

@@ -40,6 +40,19 @@ export const messages = {
     submissionNotFound: "Роботу не знайдено",
     incompleteOrder: "Порядок має містити всі елементи без повторів",
 
+    // Course management
+    deleteCourseConfirm: "Видалити курс і всі його дані?",
+    titleTooShort: "Назва — щонайменше 2 символи",
+    titleTooLong: "Не більше 180 символів: title",
+    descriptionTooLong: "Не більше 10000 символів: description",
+    categoryTooLong: "Не більше 80 символів: category",
+    titleRequired: "Обов’язкове поле: title",
+    titleNotText: "Потрібен текст: title",
+    descriptionNotText: "Потрібен текст: description",
+    categoryNotText: "Потрібен текст: category",
+    publishedNotBoolean: "Потрібне значення true або false: published",
+    bodyNotObject: "Потрібен JSON-об’єкт",
+
     // Lesson
     notesBeingPrepared: "Конспект ще готується.",
 

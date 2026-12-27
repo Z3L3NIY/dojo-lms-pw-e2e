@@ -122,7 +122,7 @@ through their `index.ts`, and these aliases exist: `@pages`, `@components`, `@ap
   kebab case and name the group: `enrol.spec.ts`, `sign-in-errors.spec.ts`.
 - Titles look like `[E2E-0201] Scenario name` (API specs: `[API-0201] ...`). IDs are unique across the repo. The prefix
   counts: `E2E-0601` and `API-0601` are two different IDs in the same block. Blocks of 100 per area: sign-up 01xx,
-  sign-in 02xx, sign-out 03xx, session 04xx, courses 05xx, enrolment 06xx, access-control 07xx, exercises
+  sign-in 02xx, sign-out 03xx, session 04xx, admin-courses 05xx, enrolment 06xx, access-control 07xx, exercises
   08xx, homework 09xx, completion 10xx, drafts 11xx, lesson 12xx. A new area takes the next block that isn't in this
   list, `tests/` or `specs/`; the generator adds it here, and adds the area's tag to the `area` options in
   `.github/workflows/playwright.yml` once it has tests. IDs in the skills' and agents' examples are only

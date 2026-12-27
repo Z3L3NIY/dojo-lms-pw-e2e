@@ -1,4 +1,5 @@
 import type { Page } from "@playwright/test";
+import type { CourseData } from "@api";
 import { BaseComponent } from "../BaseComponent";
 import { CourseFormLocators } from "./CourseFormLocators";
 
@@ -18,10 +19,34 @@ export class CourseForm extends BaseComponent {
         );
     }
 
+    /** Fills the fields that are given. The others, the checkbox too, stay as they are. */
+    async fill({
+        title,
+        description,
+        category,
+        published,
+    }: Partial<CourseData>): Promise<void> {
+        const texts = [
+            [this.locators.titleInput, title],
+            [this.locators.descriptionInput, description],
+            [this.locators.categoryInput, category],
+        ] as const;
+        for (const [input, value] of texts) {
+            if (value !== undefined) await input.fill(value);
+        }
+        if (published !== undefined) {
+            await this.locators.publishedCheckbox.setChecked(published);
+        }
+    }
+
     /** Fills in the new course's form and submits it. */
-    async create(title: string, published: boolean): Promise<void> {
-        await this.locators.titleInput.fill(title);
-        await this.locators.publishedCheckbox.setChecked(published);
+    async create(course: CourseData): Promise<void> {
+        await this.fill(course);
         await this.locators.createButton.click();
+    }
+
+    /** Submits a course's settings as they are filled. */
+    async save(): Promise<void> {
+        await this.locators.saveButton.click();
     }
 }
