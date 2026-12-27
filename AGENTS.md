@@ -89,7 +89,7 @@ through their `index.ts`, and these aliases exist: `@pages`, `@components`, `@ap
   are reached through pages (`signInPage.header.locators.signInLink`), never through fixtures. When and how to extract
   one: `page-object-creator` skill.
 - **`app/ui/modals/`** (`@modals`): created with the app's first real dialog. The native `window.confirm` before
-  deletes is handled inside the action with `page.once("dialog", ...)`.
+  deletes is handled inside the action with `acceptConfirm` or `dismissConfirmAndGetText` (`@utils`).
 - Dependencies go pages → modals → components, never upward.
 - Import another layer through its alias (`import { env } from "@config"`), and files of the same layer by relative path
   (`./BaseController`, `../BasePage`), never through the layer's own alias.
@@ -99,7 +99,7 @@ through their `index.ts`, and these aliases exist: `@pages`, `@components`, `@ap
 - **`app/config/`** (`@config`): `env`, the validated environment variables (`BASE_URL`, `ADMIN_*`, `STUDENT_*`,
   `FAIL_ON_CONSOLE_ERRORS`), defined in `env.ts`. `.env.example` lists every variable.
 - **`app/utils/`** (`@utils`): generic helpers without test data (session caching, console filtering, repeated requests,
-  `Set-Cookie` parsing).
+  `Set-Cookie` parsing, native confirms).
 - **`tests/fixtures/`** (`@fixtures`): one file per concern, merged in `index.ts`: `pages.ts` (page objects), `auth.ts`
   (signed-in users, new students), `api.ts` (controllers per user), `cleanup.ts` (deletes a test's users and courses),
   `lessons.ts` (courses with their chapters and exercises, and the enrolled student), `progress.ts` (a student's work in
@@ -123,9 +123,9 @@ through their `index.ts`, and these aliases exist: `@pages`, `@components`, `@ap
 - Titles look like `[E2E-0201] Scenario name` (API specs: `[API-0201] ...`). IDs are unique across the repo. The prefix
   counts: `E2E-0601` and `API-0601` are two different IDs in the same block. Blocks of 100 per area: sign-up 01xx,
   sign-in 02xx, sign-out 03xx, session 04xx, admin-courses 05xx, enrolment 06xx, access-control 07xx, exercises
-  08xx, homework 09xx, completion 10xx, drafts 11xx, lesson 12xx. A new area takes the next block that isn't in this
-  list, `tests/` or `specs/`; the generator adds it here, and adds the area's tag to the `area` options in
-  `.github/workflows/playwright.yml` once it has tests. IDs in the skills' and agents' examples are only
+  08xx, homework 09xx, completion 10xx, drafts 11xx, lesson 12xx, admin-chapters 13xx. A new area takes the next
+  block that isn't in this list, `tests/` or `specs/`; the generator adds it here, and adds the area's tag to the
+  `area` options in `.github/workflows/playwright.yml` once it has tests. IDs in the skills' and agents' examples are only
   illustrations. Never renumber. In data-driven tests, each row carries its own `testId`.
 - Put tags in the details argument: `{ tag: ["@e2e", "@sign-in"] }` (`@api` instead of `@e2e` for API specs), in
   kebab case. Add `@smoke` or `@regression` only when the user asks.

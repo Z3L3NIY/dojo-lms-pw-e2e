@@ -23,6 +23,7 @@ on:
             drafts,
             lesson,
             admin-courses,
+            admin-chapters,
           ]
       grep:
         description: "Test ID, tag or title, such as E2E-0201 (replaces the feature)"

@@ -205,7 +205,8 @@ find them by heading. Without content, the lists of chapters and files are empty
 - `Налаштування курсу`: the same fields, button `Зберегти курс`. A published course also gets the link
   `Переглянути курс`.
 - `Розділи`: numbered links with buttons `↑ <title>` and `↓ <title>` (no `↑` on the first, no `↓` on the last). The
-  collapsed `Новий розділ` has only `Назва розділу`, `Опубліковано` and `Створити розділ` → opens the chapter's page.
+  buttons move one place and save at once; students get the new order. The collapsed `Новий розділ` has only
+  `Назва розділу`, `Опубліковано` and `Створити розділ` → opens the chapter's page.
 - `Матеріали курсу`: file input `Файл до 5 MB`, button `Додати файл`; each file has a link and `Видалити файл`.
   Errors: `Дозволено PDF, TXT, MD, CSV, JSON, PNG, JPG, ZIP` from the server; `Файл має бути від 1 байта до 5 MB` at once,
   without a request, so don't wait for a response.
@@ -235,5 +236,7 @@ preview, works for drafts).
   example starter that is saved unless it's changed. An existing exercise shows its stored starter, even an empty one.
 - Editor errors: `Некоректний JSON: options` (or `tests`; checked in the browser, nothing is sent),
   `Додайте 2–8 варіантів і правильний номер відповіді`, `Додайте хоча б один тест для solve(...args)`.
-- After `Додати вправу` the form stays open and keeps its values, so its labels can repeat an open editor's labels.
-  Scope to the collapsed block (`details`).
+- After `Додати вправу` the form stays open and keeps its values: another click adds the same exercise again, and its
+  labels can repeat an open editor's labels. Scope to the collapsed block (`details`).
+- All forms for chapters and exercises cut long input without a message ([bug B7](known-issues.md)). Saving an exercise
+  resets its results even without changes ([bug B8](known-issues.md)).

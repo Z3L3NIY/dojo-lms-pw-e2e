@@ -1,6 +1,12 @@
-import { expect } from "@playwright/test";
+import { expect, type Locator } from "@playwright/test";
 import type { CourseData } from "@api";
-import { ChapterForm, CourseForm, HomeworkReview } from "@components";
+import {
+    ChapterForm,
+    CourseForm,
+    HomeworkReview,
+    OrderList,
+} from "@components";
+import { acceptConfirm, dismissConfirmAndGetText } from "@utils";
 import { BasePage } from "../BasePage";
 import { AdminCoursePageLocators } from "./AdminCoursePageLocators";
 
@@ -14,6 +20,10 @@ export class AdminCoursePage extends BasePage {
     readonly settingsForm: CourseForm = new CourseForm(this.page);
 
     readonly newChapterForm: ChapterForm = new ChapterForm(this.page);
+
+    readonly chapterList: OrderList = new OrderList(
+        this.locators.chaptersSection.getByRole("list"),
+    );
 
     /** Changes the given fields in the settings form and saves it. */
     async saveSettings(
@@ -31,34 +41,56 @@ export class AdminCoursePage extends BasePage {
         expect(response.status(), await response.text()).toBe(200);
     }
 
-    /** Accepts the browser's native confirm. */
-    async deleteCourse(courseId: string): Promise<void> {
-        const responsePromise = this.page.waitForResponse(
-            (response) =>
-                response.request().method() === "DELETE" &&
-                new URL(response.url()).pathname === `/api/courses/${courseId}`,
-        );
-        this.page.once("dialog", (dialog) => dialog.accept());
-        await this.locators.deleteCourseButton.click();
-        const response = await responsePromise;
-        expect(response.status(), await response.text()).toBe(200);
-    }
-
-    /** Also returns the confirm's text, for tests that check it. */
+    /** Accepts the browser's native confirm and returns its text. */
     async deleteCourseAndGetConfirmText(courseId: string): Promise<string> {
-        const dialogPromise = this.page.waitForEvent("dialog");
-        await this.deleteCourse(courseId);
-        const dialog = await dialogPromise;
-        return dialog.message();
+        const { confirmText, response } = await acceptConfirm(
+            this.locators.deleteCourseButton,
+            (answer) =>
+                answer.request().method() === "DELETE" &&
+                new URL(answer.url()).pathname === `/api/courses/${courseId}`,
+        );
+        expect(response.status(), await response.text()).toBe(200);
+        return confirmText;
     }
 
     /** Dismisses the confirm of `Видалити курс` and returns its text. */
     async cancelDeleteCourseAndGetConfirmText(): Promise<string> {
-        const dialogPromise = this.page.waitForEvent("dialog");
-        this.page.once("dialog", (dialog) => dialog.dismiss());
-        await this.locators.deleteCourseButton.click();
-        const dialog = await dialogPromise;
-        return dialog.message();
+        return dismissConfirmAndGetText(this.locators.deleteCourseButton);
+    }
+
+    /** For a course with one file: dismisses the confirm of `Видалити файл` and returns its text. */
+    async cancelDeleteFileAndGetConfirmText(): Promise<string> {
+        return dismissConfirmAndGetText(this.locators.deleteFileButtons);
+    }
+
+    /** For a course with one participant: dismisses the confirm of `Відкликати доступ` and returns its text. */
+    async cancelRevokeAccessAndGetConfirmText(): Promise<string> {
+        return dismissConfirmAndGetText(this.locators.revokeAccessButtons);
+    }
+
+    /** The download link of a course file. */
+    fileLink(name: string): Locator {
+        return this.locators.materialsSection.getByRole("link", {
+            name,
+            exact: true,
+        });
+    }
+
+    /** `Учасники (<count>)`. */
+    participantsCount(count: number): Locator {
+        return this.locators.participantsHeading.and(
+            this.page.getByRole("heading", {
+                name: `Учасники (${count})`,
+                exact: true,
+            }),
+        );
+    }
+
+    participantEmail(email: string): Locator {
+        return this.page
+            .getByRole("main")
+            .getByRole("listitem")
+            .getByText(email, { exact: true });
     }
 
     /** Expands `Новий розділ`. */

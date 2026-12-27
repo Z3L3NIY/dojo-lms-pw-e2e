@@ -1,4 +1,5 @@
 import { test as base } from "@playwright/test";
+import type { Tab } from "./pages";
 
 type HeldResponses = {
     /** The path of every request held so far. */
@@ -12,8 +13,11 @@ type NetworkFixtures = {
     apiRequests: string[];
     /** Holds the answers to the test page's requests for this path until `release` is called. */
     holdResponses: (pathname: string) => Promise<HeldResponses>;
-    /** Answers the test page's requests to the video host with an empty body, so that no video is loaded. */
-    stubVideoHost: () => Promise<void>;
+    /**
+     * Answers the requests to the video host with an empty body, so that no video is loaded: those of the test's
+     * page, or of the given tab, such as another user's browser.
+     */
+    stubVideoHost: (tab?: Pick<Tab, "page">) => Promise<void>;
 };
 
 export const test = base.extend<NetworkFixtures>({
@@ -51,8 +55,8 @@ export const test = base.extend<NetworkFixtures>({
     },
 
     stubVideoHost: async ({ page }, use) => {
-        await use(async () => {
-            await page.route(
+        await use(async (tab = { page }) => {
+            await tab.page.route(
                 (url) => url.hostname === "video.example.test",
                 (route) => route.fulfill({ status: 200, body: "" }),
             );

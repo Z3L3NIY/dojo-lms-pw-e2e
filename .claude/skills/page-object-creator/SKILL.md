@@ -95,18 +95,24 @@ If a page still holds a shared block's locators, report it. Moving them is a job
 ## Dialogs
 
 The app has no HTML dialogs. Deleting and revoking access open the browser's native `window.confirm`. Accept it inside
-the action, and register the handler **before** the click; without a handler Playwright dismisses the dialog and nothing
-is deleted:
+the action with `acceptConfirm` (`@utils`): it registers the handler **before** the click, because without a handler
+Playwright dismisses the dialog and nothing is deleted. It also waits for the response and returns the confirm's text:
 
 ```typescript
-/** Accepts the browser's native confirm. */
-async revokeAccess(): Promise<void> {
-    this.page.once("dialog", (dialog) => dialog.accept());
-    await this.locators.revokeAccessButton.click();
+/** Accepts the browser's native confirm and returns its text. */
+async deleteCourseAndGetConfirmText(courseId: string): Promise<string> {
+    const { confirmText, response } = await acceptConfirm(
+        this.locators.deleteCourseButton,
+        (answer) =>
+            answer.request().method() === "DELETE" &&
+            new URL(answer.url()).pathname === `/api/courses/${courseId}`,
+    );
+    expect(response.status(), await response.text()).toBe(200);
+    return confirmText;
 }
 ```
 
-Tests that cancel the confirm or check its text: see the `playwright-network` skill.
+Tests that cancel the confirm: see the `playwright-network` skill.
 
 When the app gets its first real dialog, create `app/ui/modals/` (`@modals`): `BaseModal` extends `BaseComponent`, each
 modal is a folder `<Name>Modal/` with its root found by `getByRole("dialog", { name })`, and its page exposes it as a

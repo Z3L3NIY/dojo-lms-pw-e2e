@@ -1,6 +1,6 @@
 # Known issues and quirks
 
-Observed 2026-12-23; B2, Q10 and Q12 on 2026-12-25; B3 on 2026-12-26; B4, B5 and B6 on 2026-12-27. **B** = confirmed app bug:
+Observed 2026-12-23; B2, Q10 and Q12 on 2026-12-25; B3 on 2026-12-26; B4 to B8 on 2026-12-27. **B** = confirmed app bug:
 contradicts the docs, and the user has confirmed it. **Q** = quirk: works as built, or the docs don't say what is
 right, but it breaks naive tests.
 
@@ -68,6 +68,25 @@ Expected (`lms.md` §Керування курсами): the form shows the API'
 - category: `Не більше 80 символів: category`
 
 While the bug exists, a test of the create form creates a course: register it for cleanup.
+
+## B7. The chapter and exercise forms cut long input without a message
+
+`Новий розділ`, `Матеріали розділу`, `Нова вправа` and the exercise editors have `maxlength` (chapter: title 180, notes
+60 000, homework 10 000; exercise: title 180, task 10 000, starter code 20 000). Longer input is cut to the limit without a
+message, and the form saves the cut value with `Збережено`. The video link, options and tests aren't cut.
+
+Expected (`lms.md` §Керування розділами і вправами): the form shows the API's error text, such as
+`Не більше 60000 символів: notes`, and nothing is saved. The API's field names: `title`, `notes`, `homework`, `prompt`,
+`starter`.
+
+## B8. Saving an exercise without changes resets its results
+
+Every successful save deletes all users' results for the exercise, in the editor and through PATCH, even when nothing was
+changed.
+
+Expected (`lms.md` §Збереження вправи): only a changed stored value resets the results, the title included. Outer spaces
+in the title and the options (they are trimmed) and the formatting of the JSON aren't changes. Outer spaces in the task and
+the starter code are.
 
 ## Q1. Extra `alert` on every page
 

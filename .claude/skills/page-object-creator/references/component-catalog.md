@@ -33,15 +33,15 @@ Lists are `main.getByRole("listitem")`; `details` blocks are `main.getByRole("gr
 | ----------------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
 | `AdminCourseItem` | `/admin/courses`                                                            | list item, has `link`, exact title                                     | link, badge `Опубліковано` or `Чернетка`                                                                                 |
 | `CourseForm`      | `/admin/courses` (new), course page (edit)                                  | `main.locator("form")`, has `textbox` `Назва курсу`                    | title, description, category, checkbox `Опубліковано`, submit `Створити курс` or `Зберегти курс`                         |
-| `SortableItem`    | course page (chapters), chapter page (exercises)                            | list item, has `getByText(/^\d+\. <title>$/)`                          | number, title (a link for chapters only), buttons `↑ <title>` (not in the first), `↓ <title>` (not in the last)          |
+| `OrderList`       | course page (chapters), chapter page (exercises)                            | `getByRole("list")` of its block                                       | number, title (a link for chapters only), buttons `↑ <title>` (not in the first), `↓ <title>` (not in the last)          |
 | `ChapterForm`     | course page (new, inside the collapsed `Новий розділ`), chapter page (edit) | `main.locator("form")`, has `getByLabel("Назва розділу")`              | title, `Опубліковано`; edit only: notes, video link, homework. Submit `Створити розділ` or `Зберегти розділ`             |
 | `AttachmentItem`  | course page                                                                 | list item, has `link`, exact file name                                 | download link, button `Видалити файл` (native confirm)                                                                   |
 | `ParticipantItem` | course page                                                                 | list item, has `getByText(email, { exact: true })`                     | name, e-mail, button `Відкликати доступ` (native confirm)                                                                |
 | `HomeworkReview`  | course page                                                                 | group in `Домашні роботи`, has `getByText` with `<name> · <chapter> ·` | summary `<name> · <chapter> · <status>`, e-mail, answer, `Рішення`, `Коментар`, button `Зберегти перевірку`              |
-| `ExerciseEditor`  | chapter page                                                                | group, text starts with `<title> · ` (new exercise: `Нова вправа`)     | summary, exercise fields, submit `Зберегти вправу` or `Додати вправу`; existing only: `Видалити вправу` (native confirm) |
+| `ExerciseEditor`  | chapter page                                                                | group, has `getByText` `<title> · <type>` or `Нова вправа`, exact      | summary, exercise fields, submit `Зберегти вправу` or `Додати вправу`; existing only: `Видалити вправу` (native confirm) |
 
-- `SortableItem`: escape special characters in the title, or `Що перевіряє assert?` isn't found:
-  `title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")`.
+- `OrderList` is the whole list (`ol` in the block `Розділи` or `Вправи (N)`), checked on 2026-12-27. A title is the
+  `li > span` (`<number>. <title>`): a moved item's row can also hold `Збережено`.
 - `ChapterForm` uses `getByLabel` because `getByRole` doesn't find fields inside the collapsed `Новий розділ`.
 - `HomeworkReview`: the name alone isn't enough, one student can submit homework for several chapters.
 
