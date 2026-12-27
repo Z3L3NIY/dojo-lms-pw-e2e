@@ -50,6 +50,10 @@ export class AdminCoursePageLocators extends BasePageLocators {
         }),
     });
     readonly fileItems: Locator = this.materialsSection.getByRole("listitem");
+    // One per file, in the list's order
+    readonly fileLinks: Locator = this.materialsSection.getByRole("link");
+    // Why a file couldn't be added
+    readonly fileError: Locator = this.materialsSection.getByRole("alert");
     readonly fileInput: Locator =
         this.materialsSection.getByLabel("Файл до 5 MB");
     readonly addFileButton: Locator = this.materialsSection.getByRole(

@@ -1,3 +1,4 @@
+import { text } from "node:stream/consumers";
 import { expect, type Locator, type Response } from "@playwright/test";
 import { ExerciseCard } from "@components";
 import { BasePage } from "../BasePage";
@@ -67,6 +68,27 @@ export class LessonPage extends BasePage {
     /** By the link's name in the chapter list, such as `1. Вступ`. */
     async openChapterFromList(name: string): Promise<void> {
         await this.chapterLink(name).click();
+    }
+
+    /** The link of a course file, by the file's name. */
+    courseFileLink(name: string): Locator {
+        return this.locators.chapterNavigation.getByRole("link", {
+            name: `${name} ↓`,
+            exact: true,
+        });
+    }
+
+    /** Clicks the file's link and returns the name and the text of what the browser downloads. */
+    async downloadFile(
+        name: string,
+    ): Promise<{ fileName: string; content: string }> {
+        const downloadPromise = this.page.waitForEvent("download");
+        await this.courseFileLink(name).click();
+        const download = await downloadPromise;
+        return {
+            fileName: download.suggestedFilename(),
+            content: await text(await download.createReadStream()),
+        };
     }
 
     async openNotesTab(): Promise<void> {

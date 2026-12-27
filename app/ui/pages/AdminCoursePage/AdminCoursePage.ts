@@ -1,5 +1,5 @@
 import { expect, type Locator } from "@playwright/test";
-import type { CourseData } from "@api";
+import type { AttachmentData, CourseData } from "@api";
 import {
     ChapterForm,
     CourseForm,
@@ -64,6 +64,27 @@ export class AdminCoursePage extends BasePage {
         return dismissConfirmAndGetText(this.locators.deleteFileButtons);
     }
 
+    /** Accepts the confirm of the file's `Видалити файл` and returns its text. */
+    async deleteFileAndGetConfirmText(
+        courseId: string,
+        name: string,
+    ): Promise<string> {
+        const { confirmText, response } = await acceptConfirm(
+            this.locators.fileItems
+                .filter({
+                    has: this.page.getByRole("link", { name, exact: true }),
+                })
+                .getByRole("button", { name: "Видалити файл" }),
+            (answer) =>
+                answer.request().method() === "DELETE" &&
+                new URL(answer.url()).pathname.startsWith(
+                    `/api/courses/${courseId}/attachments/`,
+                ),
+        );
+        expect(response.status(), await response.text()).toBe(200);
+        return confirmText;
+    }
+
     /** For a course with one participant: dismisses the confirm of `Відкликати доступ` and returns its text. */
     async cancelRevokeAccessAndGetConfirmText(): Promise<string> {
         return dismissConfirmAndGetText(this.locators.revokeAccessButtons);
@@ -75,6 +96,14 @@ export class AdminCoursePage extends BasePage {
             name,
             exact: true,
         });
+    }
+
+    /**
+     * Chooses the file and clicks `Додати файл`. It doesn't wait: the form rejects some files without sending them.
+     */
+    async addFile(file: AttachmentData): Promise<void> {
+        await this.locators.fileInput.setInputFiles(file);
+        await this.locators.addFileButton.click();
     }
 
     /** `Учасники (<count>)`. */

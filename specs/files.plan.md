@@ -18,6 +18,7 @@ Tests of other areas already cover parts of this. Guests, students and requests 
 #### 1.1. [E2E-1501] Admin uploads a file, and an enrolled student finds it in every lesson
 
 **Priority:** P1
+**Implemented:** yes
 **Setup:** two published chapters `Перший` and `Другий`, and a new student (`registeredStudent`), enrolled, who looks at the lessons in a second browser (`openBrowserAs`). All through the API.
 **Notes:** in the lesson, the files are in the same block as the chapter list, under the heading `Файли курсу` [Course files], and each link's name ends with `↓`.
 
@@ -51,14 +52,15 @@ Tests of other areas already cover parts of this. Guests, students and requests 
 3. Choose `material.txt` with the content `material` instead, and click `Додати файл`
     - expect: the link `material.txt` appears, and it is the only list item
 
-| ID       | Priority | Scenario name                                  | File                             | Implemented |
-| -------- | -------- | ---------------------------------------------- | -------------------------------- | ----------- |
-| E2E-1502 | P2       | Empty file is rejected in the form             | `empty.txt`, 0 bytes             |             |
-| E2E-1503 | P2       | File of 5 MiB and 1 byte is rejected in a form | `too-large.txt`, 5 242 881 bytes |             |
+| ID       | Priority | Scenario name                                    | File                             | Implemented |
+| -------- | -------- | ------------------------------------------------ | -------------------------------- | ----------- |
+| E2E-1502 | P2       | Empty file is rejected in the form               | `empty.txt`, 0 bytes             | yes         |
+| E2E-1503 | P2       | File of 5 MiB and 1 byte is rejected in the form | `too-large.txt`, 5 242 881 bytes | yes         |
 
 #### 1.3. [E2E-1504] A file of exactly 5 MiB is uploaded
 
 **Priority:** P2
+**Implemented:** yes
 
 **Steps:**
 
@@ -71,6 +73,7 @@ Tests of other areas already cover parts of this. Guests, students and requests 
 #### 1.4. [E2E-1505] A file type that isn't allowed shows the server's error and adds nothing
 
 **Priority:** P3
+**Implemented:** yes
 **Notes:** the server's 400 response is logged as a console error. The field's `accept` list doesn't stop a test from choosing the file.
 
 **Steps:**
@@ -87,6 +90,7 @@ Tests of other areas already cover parts of this. Guests, students and requests 
 #### 1.5. [E2E-1509] Files are listed by name in character code order
 
 **Priority:** P3
+**Implemented:** yes
 **Setup:** one published chapter, the files `Конспект.txt`, `a-first.md` and `ONE.PNG`, uploaded in this order, and a new student (`registeredStudent`), enrolled, who looks at the lesson in a second browser (`openBrowserAs`). All through the API.
 
 **Steps:**
@@ -106,6 +110,7 @@ Tests of other areas already cover parts of this. Guests, students and requests 
 #### 2.1. [E2E-1506] Student downloads a file with its Ukrainian name and unchanged content
 
 **Priority:** P1
+**Implemented:** yes
 **Setup:** the file `Конспект №1.txt` with the content `Зміст конспекту`.
 
 **Steps:**
@@ -120,6 +125,7 @@ Tests of other areas already cover parts of this. Guests, students and requests 
 #### 2.2. [E2E-1507] A file name with an apostrophe is kept at download
 
 **Priority:** P2
+**Implemented:** yes
 **Known bug:** B9 in `known-issues.md`: the file is downloaded under its ID, without an extension. Use `test.fail()`.
 **Setup:** the file `Пам'ятка.txt` (ASCII apostrophe `'`, U+0027) with the content `material`.
 
@@ -140,6 +146,7 @@ Tests of other areas already cover parts of this. Guests, students and requests 
 #### 3.1. [E2E-1508] Admin deletes a file after the confirm, and it leaves the lesson
 
 **Priority:** P2
+**Implemented:** yes
 **Setup:** a published course with one published chapter, the files `old.txt` and `kept.txt`, and a new student (`registeredStudent`), enrolled, who looks at the lesson in a second browser (`openBrowserAs`). All through the API.
 
 **Steps:**
@@ -178,12 +185,13 @@ Tests of other areas already cover parts of this. Guests, students and requests 
 
 | ID       | Priority | Scenario name                                   | Name              | Uploaded as | Content                           | Implemented |
 | -------- | -------- | ----------------------------------------------- | ----------------- | ----------- | --------------------------------- | ----------- |
-| API-1501 | P1       | HTML in a text file is downloaded, not rendered | `сторінка №1.txt` | `text/html` | `<script>alert(1)</script>`       |             |
-| API-1502 | P1       | Binary content comes back byte for byte         | `picture.png`     | `image/png` | the 256 byte values from 0 to 255 |             |
+| API-1501 | P1       | HTML in a text file is downloaded, not rendered | `сторінка №1.txt` | `text/html` | `<script>alert(1)</script>`       | yes         |
+| API-1502 | P1       | Binary content comes back byte for byte         | `picture.png`     | `image/png` | the 256 byte values from 0 to 255 | yes         |
 
 #### 4.2. [API-1520] A name over 180 characters is shortened and keeps its extension
 
 **Priority:** P2
+**Implemented:** yes
 **Known bug:** B10 in `known-issues.md`: the end of the whole name is cut, so it ends in `.tx`. Use `test.fail()`.
 **Setup:** the course and a file with the content `material`, named 177 × `n` and `.txt` (181 characters).
 
@@ -196,6 +204,7 @@ Tests of other areas already cover parts of this. Guests, students and requests 
 #### 4.3. [API-1522] Slashes in a name are replaced with underscores
 
 **Priority:** P3
+**Implemented:** yes
 **Setup:** the course and a file with the content `material`, named `dir/sub\x.txt`.
 
 **Steps:**
@@ -222,12 +231,13 @@ Tests of other areas already cover parts of this. Guests, students and requests 
 
 | ID       | Priority | Scenario name     | Size            | Implemented |
 | -------- | -------- | ----------------- | --------------- | ----------- |
-| API-1503 | P2       | 1 byte is enough  | 1 byte          |             |
-| API-1504 | P2       | 5 MiB are allowed | 5 242 880 bytes |             |
+| API-1503 | P2       | 1 byte is enough  | 1 byte          | yes         |
+| API-1504 | P2       | 5 MiB are allowed | 5 242 880 bytes | yes         |
 
 #### 5.2. [API-1505] Every listed file type is accepted, in any letter case
 
 **Priority:** P2
+**Implemented:** yes
 
 **Steps:**
 
@@ -245,15 +255,16 @@ Tests of other areas already cover parts of this. Guests, students and requests 
 
 | ID       | Priority | Scenario name                         | File (the name gets a unique part) | Error                                                                                                | Implemented |
 | -------- | -------- | ------------------------------------- | ---------------------------------- | ---------------------------------------------------------------------------------------------------- | ----------- |
-| API-1506 | P2       | Empty file is rejected                | `.txt`, 0 bytes                    | `Файл має бути від 1 байта до 5 MB` [The file must be from 1 byte to 5 MB]                           |             |
-| API-1507 | P2       | File of 5 MiB and 1 byte is rejected  | `.txt`, 5 242 881 bytes            | `Файл має бути від 1 байта до 5 MB`                                                                  |             |
-| API-1508 | P2       | HTML file is rejected                 | `.html`, content `material`        | `Дозволено PDF, TXT, MD, CSV, JSON, PNG, JPG, ZIP` [Allowed: PDF, TXT, MD, CSV, JSON, PNG, JPG, ZIP] |             |
-| API-1509 | P2       | Only the last extension counts        | `.txt.exe`, content `material`     | `Дозволено PDF, TXT, MD, CSV, JSON, PNG, JPG, ZIP`                                                   |             |
-| API-1510 | P2       | File without an extension is rejected | no extension, content `material`   | `Дозволено PDF, TXT, MD, CSV, JSON, PNG, JPG, ZIP`                                                   |             |
+| API-1506 | P2       | Empty file is rejected                | `.txt`, 0 bytes                    | `Файл має бути від 1 байта до 5 MB` [The file must be from 1 byte to 5 MB]                           | yes         |
+| API-1507 | P2       | File of 5 MiB and 1 byte is rejected  | `.txt`, 5 242 881 bytes            | `Файл має бути від 1 байта до 5 MB`                                                                  | yes         |
+| API-1508 | P2       | HTML file is rejected                 | `.html`, content `material`        | `Дозволено PDF, TXT, MD, CSV, JSON, PNG, JPG, ZIP` [Allowed: PDF, TXT, MD, CSV, JSON, PNG, JPG, ZIP] | yes         |
+| API-1509 | P2       | Only the last extension counts        | `.txt.exe`, content `material`     | `Дозволено PDF, TXT, MD, CSV, JSON, PNG, JPG, ZIP`                                                   | yes         |
+| API-1510 | P2       | File without an extension is rejected | no extension, content `material`   | `Дозволено PDF, TXT, MD, CSV, JSON, PNG, JPG, ZIP`                                                   | yes         |
 
 #### 5.4. [API-1511] A request body over 5 MiB + 8 KiB is rejected with 413
 
 **Priority:** P3
+**Implemented:** yes
 **Notes:** send raw bytes with `Content-Type: multipart/form-data; boundary=x`: a valid form with one field `file`, a unique `.txt` name, and as much content as makes the whole body the stated size. Send nothing much larger: the server would reset the connection. `AttachmentController` has no request with a raw body yet.
 
 **Steps:**
@@ -283,11 +294,11 @@ Tests of other areas already cover parts of this. Guests, students and requests 
 
 | ID       | Priority | Scenario name                 | Body                                                                       | Implemented |
 | -------- | -------- | ----------------------------- | -------------------------------------------------------------------------- | ----------- |
-| API-1512 | P3       | File under another field name | multipart, the file `material.txt` in the field `upload`                   |             |
-| API-1513 | P3       | Text instead of a file        | multipart, the field `file` with the text `material`                       |             |
-| API-1514 | P3       | JSON instead of a form        | `{"file":"material"}` with `Content-Type: application/json`                |             |
-| API-1515 | P3       | Broken multipart body         | the text `aaaaaaaaaa` with `Content-Type: multipart/form-data; boundary=x` |             |
-| API-1516 | P3       | Empty body                    | none                                                                       |             |
+| API-1512 | P3       | File under another field name | multipart, the file `material.txt` in the field `upload`                   | yes         |
+| API-1513 | P3       | Text instead of a file        | multipart, the field `file` with the text `material`                       | yes         |
+| API-1514 | P3       | JSON instead of a form        | `{"file":"material"}` with `Content-Type: application/json`                | yes         |
+| API-1515 | P3       | Broken multipart body         | the text `aaaaaaaaaa` with `Content-Type: multipart/form-data; boundary=x` | yes         |
+| API-1516 | P3       | Empty body                    | none                                                                       | yes         |
 
 #### 6.2. A file request for an unknown course is answered with 404 (data-driven)
 
@@ -298,8 +309,8 @@ Tests of other areas already cover parts of this. Guests, students and requests 
 
 | ID       | Priority | Scenario name               | Request                                                            | Implemented |
 | -------- | -------- | --------------------------- | ------------------------------------------------------------------ | ----------- |
-| API-1517 | P3       | Upload to an unknown course | `POST`, multipart with the file `material.txt` in the field `file` |             |
-| API-1518 | P3       | Delete in an unknown course | `DELETE` with an unknown file ID                                   |             |
+| API-1517 | P3       | Upload to an unknown course | `POST`, multipart with the file `material.txt` in the field `file` | yes         |
+| API-1518 | P3       | Delete in an unknown course | `DELETE` with an unknown file ID                                   | yes         |
 
 ### 7. Deleting a file through the API
 
@@ -310,6 +321,7 @@ Tests of other areas already cover parts of this. Guests, students and requests 
 #### 7.1. [API-1519] A deleted file can't be downloaded or deleted again
 
 **Priority:** P2
+**Implemented:** yes
 **Setup:** a published course with the files `old.txt` and `kept.txt`, and a new student (`studentApi`), enrolled. The admin creates the course and uploads through the API.
 
 **Steps:**
@@ -328,6 +340,7 @@ Tests of other areas already cover parts of this. Guests, students and requests 
 #### 7.2. [API-1521] Deleting one of two files with the same name keeps the other
 
 **Priority:** P3
+**Implemented:** yes
 **Setup:** a published course, and a new student (`studentApi`), enrolled.
 
 **Steps:**

@@ -17,7 +17,18 @@ export class LessonPageLocators extends BasePageLocators {
                 exact: true,
             }),
         });
+    // Also the file links, if the course has files
     readonly chapterLinks: Locator = this.chapterNavigation.getByRole("link");
+    // The course's files are listed in the block of the chapter list, and only if there are any
+    readonly courseFilesHeading: Locator = this.chapterNavigation.getByRole(
+        "heading",
+        { level: 3, name: "Файли курсу", exact: true },
+    );
+    // Only the file links: each name ends with an arrow
+    readonly courseFileLinks: Locator = this.chapterNavigation.getByRole(
+        "link",
+        { name: /↓$/ },
+    );
     // No role or name tells the current link from the others
     readonly currentChapterLink: Locator = this.chapterNavigation.locator(
         '[aria-current="page"]',

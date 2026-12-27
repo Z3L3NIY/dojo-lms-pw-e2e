@@ -1,6 +1,6 @@
 export { createCategory, createCourseData, demoCourse } from "./courses";
 export { namedQuiz, quizExercise, sumExercise } from "./exercises";
-export { fileContent, textFile } from "./files";
+export { fileContent, fileOfSize, maxFileSize, textFile } from "./files";
 export {
     answerBeforeRevoke,
     blankHomework,
