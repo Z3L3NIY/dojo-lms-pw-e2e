@@ -1,7 +1,7 @@
 // plan: specs/lesson.plan.md
-import { sumExercise } from "@data";
+import { sumExercise, yesNoQuiz } from "@data";
 import { expect, test } from "@fixtures";
-import { homework, lessonVideoUrl, yesNoQuiz } from "./lesson.data";
+import { homework, lessonVideoUrl } from "./lesson.data";
 
 test.describe("Lesson tabs with the keyboard", () => {
     test(

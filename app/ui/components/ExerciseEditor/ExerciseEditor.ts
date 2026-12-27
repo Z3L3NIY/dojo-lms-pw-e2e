@@ -1,5 +1,9 @@
 import { expect, type Response } from "@playwright/test";
-import { acceptConfirm, dismissConfirmAndGetText } from "@utils";
+import {
+    acceptConfirm,
+    acceptConfirmOnly,
+    dismissConfirmAndGetText,
+} from "@utils";
 import { BaseComponent } from "../BaseComponent";
 import type { ExerciseFields } from "./ExerciseEditor.types";
 import { ExerciseEditorLocators } from "./ExerciseEditorLocators";
@@ -70,5 +74,10 @@ export class ExerciseEditor extends BaseComponent {
     /** Dismisses the confirm of `Видалити вправу` and returns its text. */
     async cancelDeleteAndGetConfirmText(): Promise<string> {
         return dismissConfirmAndGetText(this.locators.deleteButton);
+    }
+
+    /** Accepts the confirm of `Видалити вправу` without waiting for a response, which may never come. */
+    async attemptDelete(): Promise<void> {
+        await acceptConfirmOnly(this.locators.deleteButton);
     }
 }

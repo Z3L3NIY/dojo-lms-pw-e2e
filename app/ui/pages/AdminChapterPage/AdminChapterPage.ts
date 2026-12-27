@@ -1,6 +1,10 @@
 import { expect, type Locator } from "@playwright/test";
 import { ChapterForm, ExerciseEditor, OrderList } from "@components";
-import { acceptConfirm, dismissConfirmAndGetText } from "@utils";
+import {
+    acceptConfirm,
+    acceptConfirmOnly,
+    dismissConfirmAndGetText,
+} from "@utils";
 import { BasePage } from "../BasePage";
 import { AdminChapterPageLocators } from "./AdminChapterPageLocators";
 
@@ -62,6 +66,11 @@ export class AdminChapterPage extends BasePage {
     /** Dismisses the confirm of `Видалити розділ` and returns its text. */
     async cancelDeleteChapterAndGetConfirmText(): Promise<string> {
         return dismissConfirmAndGetText(this.locators.deleteChapterButton);
+    }
+
+    /** Accepts the confirm of `Видалити розділ` without waiting for a response, which may never come. */
+    async attemptDeleteChapter(): Promise<void> {
+        await acceptConfirmOnly(this.locators.deleteChapterButton);
     }
 
     private editor(summary: string): ExerciseEditor {

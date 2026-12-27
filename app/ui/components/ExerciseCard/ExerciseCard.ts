@@ -51,4 +51,9 @@ export class ExerciseCard extends BaseComponent {
         const response = await responsePromise;
         expect(response.status(), await response.text()).toBe(200);
     }
+
+    /** Only clicks, for a quiz answer that may get no response. */
+    async clickCheckAnswer(): Promise<void> {
+        await this.locators.submitButton.click();
+    }
 }

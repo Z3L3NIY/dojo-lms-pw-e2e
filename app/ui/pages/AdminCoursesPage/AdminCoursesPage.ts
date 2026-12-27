@@ -19,12 +19,7 @@ export class AdminCoursesPage extends BasePage {
 
     /** Creates a course through the form and returns its ID. */
     async createCourse(course: CourseData): Promise<string> {
-        const responsePromise = this.page.waitForResponse(isCreateCourse);
-        await this.attemptCreateCourse(course);
-        const response = await responsePromise;
-        expect(response.status(), await response.text()).toBe(201);
-        const { id } = (await response.json()) as { id: string };
-        return id;
+        return this.getCourseIdAfter(() => this.attemptCreateCourse(course));
     }
 
     /**
@@ -46,6 +41,19 @@ export class AdminCoursesPage extends BasePage {
     /** Only fills in and submits the form, for input that the app rejects. */
     async attemptCreateCourse(course: CourseData): Promise<void> {
         await this.newCourseForm.create(course);
+    }
+
+    /**
+     * Calls `send`, which makes the filled form's request go out, such as a click or the release of a held request,
+     * and returns the new course's ID.
+     */
+    async getCourseIdAfter(send: () => unknown): Promise<string> {
+        const responsePromise = this.page.waitForResponse(isCreateCourse);
+        await send();
+        const response = await responsePromise;
+        expect(response.status(), await response.text()).toBe(201);
+        const { id } = (await response.json()) as { id: string };
+        return id;
     }
 
     /** The course's link to its admin page. */

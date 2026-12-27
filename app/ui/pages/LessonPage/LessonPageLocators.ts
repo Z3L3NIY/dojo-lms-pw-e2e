@@ -141,4 +141,10 @@ export class LessonPageLocators extends BasePageLocators {
         this.notesPanel.locator("script, img, b");
     readonly homeworkRawHtmlElements: Locator =
         this.homeworkPanel.locator("script, img, b");
+
+    // The panel's only button. No name: it reads `Зачекайте…` while the request runs
+    readonly readMarkButton: Locator = this.notesPanel.getByRole("button");
+    // Why the homework couldn't be sent, inside its tab
+    readonly homeworkPanelError: Locator =
+        this.homeworkPanel.getByRole("alert");
 }

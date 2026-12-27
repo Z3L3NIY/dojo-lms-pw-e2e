@@ -92,4 +92,23 @@ export class AdminCoursePageLocators extends BasePageLocators {
     readonly deleteCourseButton: Locator = this.page
         .getByRole("main")
         .getByRole("button", { name: "Видалити курс" });
+
+    // Why the course couldn't be deleted
+    readonly deleteCourseError: Locator = this.panels
+        .filter({
+            has: this.page.getByRole("heading", {
+                level: 2,
+                name: "Видалення курсу",
+            }),
+        })
+        .getByRole("alert");
+    // Why a file couldn't be deleted
+    readonly fileDeleteError: Locator = this.fileItems.getByRole("alert");
+    // The upload form's only button. No name, for checks of its text while the request runs
+    readonly uploadButton: Locator = this.materialsSection
+        // CSS: a form without an accessible name has no role
+        .locator("form")
+        .filter({ has: this.page.getByLabel("Файл до 5 MB") })
+        // CSS: the file input has the role `button` too
+        .locator("button");
 }

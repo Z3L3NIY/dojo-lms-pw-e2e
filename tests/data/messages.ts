@@ -1,5 +1,8 @@
 /** The app's Ukrainian messages. Add one when a spec needs it. */
 export const messages = {
+    // Every form
+    networkError: "Помилка мережі",
+
     // Accounts
     invalidCredentials: "Неправильний email або пароль",
     invalidEmail: "Вкажіть коректний email",

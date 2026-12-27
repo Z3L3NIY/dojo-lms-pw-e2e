@@ -111,8 +111,9 @@ item is still there. The list matters: the reload could cancel a request sent by
 
 Routes are set up by fixtures in `tests/fixtures/network.ts`. Call them after opening the page and before the action.
 
-- **Network failure:** no fixture yet; the first test that needs it adds one with
-  `route.abort()`. Check that the alert says `Помилка мережі`, the input is still there and the button is enabled again. Known issue Q10 has the exceptions. Chromium logs `net::ERR_FAILED`: declare it in `ignoredConsoleErrors`.
+- **Network failure:** `abortRequests(method, pathname)` gives the requests no response until `restore()` (example:
+  E2E-1901). Check that the alert says `Помилка мережі`, the input is still there and the button is enabled again. Known
+  issue Q10 has the exceptions. Chromium logs `net::ERR_FAILED`: declare it in `ignoredConsoleErrors`.
 - **Slow server:** `const held = await holdResponses("/api/courses")`, then the action, the checks and `held.release()`.
   First check with `expect.poll(() => held.heldPaths)` that a request is held (example: E2E-0306). Use it to check the
   disabled button `Зачекайте…`.

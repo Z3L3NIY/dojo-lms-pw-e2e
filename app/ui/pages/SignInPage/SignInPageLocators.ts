@@ -22,4 +22,9 @@ export class SignInPageLocators extends BasePageLocators {
     readonly signUpLink: Locator = this.page.getByRole("link", {
         name: "Створити обліковий запис",
     });
+
+    // The form's only button. No name: it reads `Зачекайте…` while the request runs
+    readonly submitButton: Locator = this.page
+        .getByRole("main")
+        .getByRole("button");
 }

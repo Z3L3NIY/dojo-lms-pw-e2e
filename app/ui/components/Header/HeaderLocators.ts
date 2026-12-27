@@ -30,4 +30,15 @@ export class HeaderLocators extends BaseComponentLocators {
     readonly manageCoursesLink: Locator = this.root.getByRole("link", {
         name: "Керування курсами",
     });
+
+    readonly navigation: Locator = this.root.getByRole("navigation", {
+        name: "Головна навігація",
+        exact: true,
+    });
+    readonly navigationCoursesLink: Locator = this.navigation.getByRole(
+        "link",
+        { name: "Курси" },
+    );
+    // Why the sign-out failed
+    readonly errorMessage: Locator = this.root.getByRole("alert");
 }

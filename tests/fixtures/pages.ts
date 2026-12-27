@@ -7,6 +7,7 @@ import {
     CoursesPage,
     DashboardPage,
     LessonPage,
+    NotFoundPage,
     SignInPage,
     SignUpPage,
 } from "@pages";
@@ -22,6 +23,7 @@ export const createPageObjects = (page: Page) => ({
     adminCoursesPage: new AdminCoursesPage(page),
     adminCoursePage: new AdminCoursePage(page),
     adminChapterPage: new AdminChapterPage(page),
+    notFoundPage: new NotFoundPage(page),
 });
 
 export type PageObjects = ReturnType<typeof createPageObjects>;
@@ -66,6 +68,9 @@ export const test = base.extend<PageFixtures>({
     },
     adminChapterPage: async ({ pageObjects }, use) => {
         await use(pageObjects.adminChapterPage);
+    },
+    notFoundPage: async ({ pageObjects }, use) => {
+        await use(pageObjects.notFoundPage);
     },
 
     openNewTab: async ({ context }, use) => {

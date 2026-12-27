@@ -105,11 +105,6 @@ export class LessonPage extends BasePage {
         await tab.focus();
     }
 
-    /** A key or a combination, such as `Shift+Tab`, sent to the focused element. */
-    async pressKey(key: string): Promise<void> {
-        await this.page.keyboard.press(key);
-    }
-
     /** The tab panel that the tab's `aria-controls` points to, also a hidden one. */
     async controlledPanel(tab: Locator): Promise<Locator> {
         const id = await tab.getAttribute("aria-controls");
@@ -157,6 +152,11 @@ export class LessonPage extends BasePage {
     /** Only fills and submits, for an answer that the app rejects. */
     async attemptSubmitHomework(answer: string): Promise<void> {
         await this.enterAnswer(answer);
+        await this.clickSubmitHomework();
+    }
+
+    /** Only clicks, to send the answer that is filled. */
+    async clickSubmitHomework(): Promise<void> {
         await this.locators.submitHomeworkButton.click();
     }
 

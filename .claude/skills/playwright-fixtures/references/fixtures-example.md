@@ -11,7 +11,7 @@ Shared code, read it in the real files:
 | `tests/fixtures/api.ts`        | controllers per user                                                            |
 | `tests/fixtures/cleanup.ts`    | `cleanup.addUser`, `cleanup.addCourse`; copy one of them for a new kind of data |
 | `tests/fixtures/console.ts`    | `consoleErrors` and its options                                                 |
-| `tests/fixtures/network.ts`    | `apiRequests`, `holdResponses`, `stubVideoHost`                                 |
+| `tests/fixtures/network.ts`    | `apiRequests`, `holdResponses`, `abortRequests`, `stubVideoHost`                |
 | `tests/fixtures/index.ts`      | `mergeTests` of all of them, and `expect`                                       |
 | `app/utils/session/session.ts` | `getSession`: cached sessions of seeded accounts                                |
 | `app/utils/console/`           | `ConsoleErrorRule`, `matchesRule`, `knownConsoleErrors`                         |

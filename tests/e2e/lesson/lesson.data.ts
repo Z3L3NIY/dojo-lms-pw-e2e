@@ -1,5 +1,3 @@
-import { quizExercise } from "@data";
-
 /** Raw HTML that would change the page title if it ran. The app must show it as typed. */
 export const rawHtml = {
     script: "<script>document.title='XSS'</script>",
@@ -14,9 +12,3 @@ export const rawHtmlMarkdown = Object.values(rawHtml).join("\n\n");
 export const lessonVideoUrl = "https://video.example.test/lesson.mp4";
 
 export const homework = "Здайте";
-
-export const yesNoQuiz = {
-    ...quizExercise,
-    options: ["Так", "Ні"],
-    answer: 0,
-};

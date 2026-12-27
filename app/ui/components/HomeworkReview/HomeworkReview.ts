@@ -38,4 +38,9 @@ export class HomeworkReview extends BaseComponent {
         const response = await responsePromise;
         expect(response.status(), await response.text()).toBe(200);
     }
+
+    /** Only clicks, for a review that may get no response. */
+    async clickSave(): Promise<void> {
+        await this.locators.saveButton.click();
+    }
 }

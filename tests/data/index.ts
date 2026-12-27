@@ -4,7 +4,7 @@ export {
     createMarker,
     demoCourse,
 } from "./courses";
-export { namedQuiz, quizExercise, sumExercise } from "./exercises";
+export { namedQuiz, quizExercise, sumExercise, yesNoQuiz } from "./exercises";
 export { fileContent, fileOfSize, maxFileSize, textFile } from "./files";
 export {
     answerBeforeRevoke,

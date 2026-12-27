@@ -1,8 +1,8 @@
 // plan: specs/lesson.plan.md
-import { messages } from "@data";
+import { messages, yesNoQuiz } from "@data";
 import { expect, test } from "@fixtures";
 import type { LessonPage } from "@pages";
-import { rawHtml, rawHtmlMarkdown, yesNoQuiz } from "./lesson.data";
+import { rawHtml, rawHtmlMarkdown } from "./lesson.data";
 
 test.describe("Lesson content", () => {
     test(

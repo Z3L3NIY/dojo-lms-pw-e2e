@@ -9,4 +9,7 @@ export class ParticipantRowLocators extends BaseComponentLocators {
     readonly revokeAccessButton: Locator = this.root.getByRole("button", {
         name: "Відкликати доступ",
     });
+
+    // Why the access couldn't be revoked
+    readonly errorMessage: Locator = this.root.getByRole("alert");
 }
