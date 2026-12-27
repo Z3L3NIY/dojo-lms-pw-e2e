@@ -6,6 +6,7 @@ import {
     EnrolmentController,
     ExerciseController,
     HomeworkController,
+    RouteController,
     UserController,
     type Credentials,
     type User,
@@ -24,6 +25,7 @@ const createControllers = (context: APIRequestContext) => ({
     exercises: new ExerciseController(context),
     homework: new HomeworkController(context),
     attachments: new AttachmentController(context),
+    routes: new RouteController(context),
 });
 
 /** All controllers, sharing one session. */

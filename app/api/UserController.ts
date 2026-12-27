@@ -37,6 +37,14 @@ export class UserController extends BaseController {
         return this.send("POST", "/api/auth/sign-out", {}, options);
     }
 
+    /** The sign-out with a body of your own: the app doesn't read one. */
+    async signOutBodyRequest(
+        body: unknown,
+        options?: RequestOptions,
+    ): Promise<APIResponse> {
+        return this.send("POST", "/api/auth/sign-out", { data: body }, options);
+    }
+
     /** The admin deletes another user. */
     async deleteUser(userId: string): Promise<void> {
         const response = await this.deleteUserRequest(userId);

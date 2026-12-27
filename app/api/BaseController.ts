@@ -1,7 +1,14 @@
 import type { APIRequestContext, APIResponse } from "@playwright/test";
 import { env } from "@config";
 
+export type HttpMethod =
+    "GET" | "HEAD" | "POST" | "PATCH" | "PUT" | "DELETE" | "OPTIONS";
+
 export type RequestOptions = {
+    /** Sends a GET as HEAD: the same address and headers. */
+    asHead?: boolean;
+    /** `0` returns a redirect itself. Without it, redirects are followed. */
+    maxRedirects?: number;
     /** Replaces a default header, or removes it with `undefined`. */
     headers?: {
         Origin?: string;
@@ -32,19 +39,22 @@ export abstract class BaseController {
 
     /** Sends one request with the headers the app requires, and returns the raw response. */
     protected async send(
-        method: "GET" | "POST" | "PATCH" | "DELETE",
+        method: HttpMethod,
         url: string,
         { data, multipart, params }: RequestContent = {},
-        { headers }: RequestOptions = {},
+        { headers, asHead, maxRedirects }: RequestOptions = {},
     ): Promise<APIResponse> {
         const allHeaders = {
-            ...(method !== "GET" && { Origin: new URL(env.BASE_URL).origin }),
+            ...(["POST", "PATCH", "DELETE"].includes(method) && {
+                Origin: new URL(env.BASE_URL).origin,
+            }),
             ...(data !== undefined && { "Content-Type": "application/json" }),
             ...headers,
         };
 
         return this.request.fetch(url, {
-            method,
+            method: method === "GET" && asHead ? "HEAD" : method,
+            maxRedirects,
             params,
             multipart,
             data: data === undefined ? undefined : toBody(data),
