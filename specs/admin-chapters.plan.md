@@ -18,6 +18,7 @@ Tests of other areas already cover parts of this. A new chapter with only a titl
 #### 1.1. [E2E-1301] Admin adds a chapter, fills it in and publishes it, and a student gets it
 
 **Priority:** P1
+**Implemented:** yes
 **Setup:** a published course without chapters. The video host `https://video.example.test` is stubbed in the student's browser.
 
 **Steps:**
@@ -43,6 +44,7 @@ Tests of other areas already cover parts of this. A new chapter with only a titl
 #### 1.2. [E2E-1302] Admin reorders chapters, and a student gets the new order
 
 **Priority:** P2
+**Implemented:** yes
 **Setup:** a published course with the published chapters `Перший`, `Другий` and `Третій`.
 
 **Steps:**
@@ -68,6 +70,7 @@ Tests of other areas already cover parts of this. A new chapter with only a titl
 #### 1.3. [E2E-1323] A title over 180 characters in the new-chapter form shows an error
 
 **Priority:** P2
+**Implemented:** yes
 **Possible bug:** B7, the form cuts longer input without a message
 **Setup:** a published course without chapters.
 **Notes:** while the bug exists, the form creates a chapter with the cut title; it goes with the test's course. The 400 response is logged as a console error once the bug is fixed.
@@ -92,6 +95,7 @@ Tests of other areas already cover parts of this. A new chapter with only a titl
 #### 2.1. [E2E-1303] Admin changes a chapter, clears its video and homework, and unpublishes it
 
 **Priority:** P2
+**Implemented:** yes
 **Setup:** a new student (`registeredStudent`), enrolled through the API, who looks at the result in a second browser (`openBrowserAs`).
 
 **Steps:**
@@ -112,6 +116,7 @@ Tests of other areas already cover parts of this. A new chapter with only a titl
 #### 2.2. [E2E-1304] A video link that the server rejects keeps the form filled and saves nothing
 
 **Priority:** P2
+**Implemented:** yes
 **Notes:** `javascript:alert(1)` is a valid URL for the browser, so the form sends it. The 400 response is logged as a console error.
 
 **Steps:**
@@ -141,9 +146,9 @@ Tests of other areas already cover parts of this. A new chapter with only a titl
 
 | ID       | Priority | Scenario name                                         | Field                         | Old value         | New value   | Error                                | Implemented |
 | -------- | -------- | ----------------------------------------------------- | ----------------------------- | ----------------- | ----------- | ------------------------------------ | ----------- |
-| E2E-1320 | P2       | Chapter title over 180 characters shows an error      | `Назва розділу`               | `Перший розділ`   | 181 × `a`   | `Не більше 180 символів: title`      |             |
-| E2E-1321 | P2       | Chapter notes over 60000 characters show an error     | `Конспект (Markdown)`         | `Старий конспект` | 60001 × `a` | `Не більше 60000 символів: notes`    |             |
-| E2E-1322 | P2       | Chapter homework over 10000 characters shows an error | `Домашнє завдання (Markdown)` | `Старе завдання`  | 10001 × `a` | `Не більше 10000 символів: homework` |             |
+| E2E-1320 | P2       | Chapter title over 180 characters shows an error      | `Назва розділу`               | `Перший розділ`   | 181 × `a`   | `Не більше 180 символів: title`      | yes         |
+| E2E-1321 | P2       | Chapter notes over 60000 characters show an error     | `Конспект (Markdown)`         | `Старий конспект` | 60001 × `a` | `Не більше 60000 символів: notes`    | yes         |
+| E2E-1322 | P2       | Chapter homework over 10000 characters shows an error | `Домашнє завдання (Markdown)` | `Старе завдання`  | 10001 × `a` | `Не більше 10000 символів: homework` | yes         |
 
 ### 3. Adding exercises
 
@@ -155,6 +160,7 @@ Tests of other areas already cover parts of this. A new chapter with only a titl
 #### 3.1. [E2E-1305] Admin adds a quiz, and a student passes it
 
 **Priority:** P1
+**Implemented:** yes
 **Setup:** a new student (`registeredStudent`), enrolled through the API, who solves in a second browser (`openBrowserAs`).
 
 **Steps:**
@@ -178,6 +184,7 @@ Tests of other areas already cover parts of this. A new chapter with only a titl
 #### 3.2. [E2E-1306] Admin adds a JavaScript exercise, and a student gets its starter code and passes its tests
 
 **Priority:** P1
+**Implemented:** yes
 **Setup:** a new student (`registeredStudent`), enrolled through the API, who solves in a second browser (`openBrowserAs`).
 
 **Steps:**
@@ -207,12 +214,13 @@ Tests of other areas already cover parts of this. A new chapter with only a titl
 
 | ID       | Priority | Scenario name                     | Field                                | Value      | Alert                       | Implemented |
 | -------- | -------- | --------------------------------- | ------------------------------------ | ---------- | --------------------------- | ----------- |
-| E2E-1307 | P2       | Broken options JSON sends nothing | `Варіанти тесту (JSON масив рядків)` | `["Один",` | `Некоректний JSON: options` |             |
-| E2E-1308 | P2       | Broken tests JSON sends nothing   | `Тести JavaScript (JSON)`            | `[{`       | `Некоректний JSON: tests`   |             |
+| E2E-1307 | P2       | Broken options JSON sends nothing | `Варіанти тесту (JSON масив рядків)` | `["Один",` | `Некоректний JSON: options` | yes         |
+| E2E-1308 | P2       | Broken tests JSON sends nothing   | `Тести JavaScript (JSON)`            | `[{`       | `Некоректний JSON: tests`   | yes         |
 
 #### 3.4. [E2E-1309] A quiz that the server rejects keeps the form filled, and can be corrected
 
 **Priority:** P2
+**Implemented:** yes
 **Notes:** the 400 response is logged as a console error.
 
 **Steps:**
@@ -242,13 +250,14 @@ Tests of other areas already cover parts of this. A new chapter with only a titl
 
 | ID       | Priority | Scenario name                                      | Field                                  | Value       | Error                               | Implemented |
 | -------- | -------- | -------------------------------------------------- | -------------------------------------- | ----------- | ----------------------------------- | ----------- |
-| E2E-1324 | P2       | Exercise title over 180 characters shows an error  | `Назва вправи`                         | 181 × `a`   | `Не більше 180 символів: title`     |             |
-| E2E-1325 | P2       | Exercise task over 10000 characters shows an error | `Умова`                                | 10001 × `a` | `Не більше 10000 символів: prompt`  |             |
-| E2E-1326 | P2       | Starter code over 20000 characters shows an error  | `Стартовий JavaScript — функція solve` | 20001 × `a` | `Не більше 20000 символів: starter` |             |
+| E2E-1324 | P2       | Exercise title over 180 characters shows an error  | `Назва вправи`                         | 181 × `a`   | `Не більше 180 символів: title`     | yes         |
+| E2E-1325 | P2       | Exercise task over 10000 characters shows an error | `Умова`                                | 10001 × `a` | `Не більше 10000 символів: prompt`  | yes         |
+| E2E-1326 | P2       | Starter code over 20000 characters shows an error  | `Стартовий JavaScript — функція solve` | 20001 × `a` | `Не більше 20000 символів: starter` | yes         |
 
 #### 3.6. [E2E-1328] Clearing the example starter code saves it empty
 
 **Priority:** P2
+**Implemented:** yes
 
 **Steps:**
 
@@ -271,6 +280,7 @@ Tests of other areas already cover parts of this. A new chapter with only a titl
 #### 4.1. [E2E-1310] Saving a changed exercise resets the student's result and the course's completion
 
 **Priority:** P1
+**Implemented:** yes
 **Setup:** the chapter has a quiz (`quizExercise`, answer `1`). The student has marked the chapter as read and answered the quiz correctly, through the API.
 
 **Steps:**
@@ -308,12 +318,13 @@ Tests of other areas already cover parts of this. A new chapter with only a titl
 
 | ID       | Priority | Scenario name                                  | Starter code sent            | Shown value                  | Implemented |
 | -------- | -------- | ---------------------------------------------- | ---------------------------- | ---------------------------- | ----------- |
-| E2E-1311 | P2       | An exercise without starter code stays empty   | not sent                     | empty                        |             |
-| E2E-1312 | P2       | The editor shows the author's own starter code | `function solve(numbers) {}` | `function solve(numbers) {}` |             |
+| E2E-1311 | P2       | An exercise without starter code stays empty   | not sent                     | empty                        | yes         |
+| E2E-1312 | P2       | The editor shows the author's own starter code | `function solve(numbers) {}` | `function solve(numbers) {}` | yes         |
 
 #### 4.3. [E2E-1313] Admin reorders exercises, a student gets the new order and keeps the result
 
 **Priority:** P2
+**Implemented:** yes
 **Setup:** the chapter has the quizzes `Квіз один`, `Квіз два` and `Квіз три`, each with the answer `1`. The student has answered `Квіз один` correctly, through the API.
 
 **Steps:**
@@ -334,6 +345,7 @@ Tests of other areas already cover parts of this. A new chapter with only a titl
 #### 4.4. [E2E-1327] Saving an exercise with only its options reformatted keeps the student's result
 
 **Priority:** P2
+**Implemented:** yes
 **Possible bug:** B8, every successful save resets the results
 **Setup:** the chapter has a quiz (`quizExercise`, answer `1`). The student has answered it correctly, through the API.
 
@@ -356,6 +368,7 @@ Tests of other areas already cover parts of this. A new chapter with only a titl
 #### 5.1. [E2E-1314] Admin deletes a chapter after the confirm, and the progress counts without it
 
 **Priority:** P1
+**Implemented:** yes
 **Setup:** a published course with the published chapters `Перший` and `Другий`; `Другий` has a quiz. The student has marked `Перший` as read, through the API. The test starts on the page of `Другий`.
 
 **Steps:**
@@ -376,6 +389,7 @@ Tests of other areas already cover parts of this. A new chapter with only a titl
 #### 5.2. [E2E-1315] Admin deletes an exercise after the confirm, and the other one keeps its result
 
 **Priority:** P2
+**Implemented:** yes
 **Setup:** a published course with one published chapter with the quizzes `Квіз один` and `Квіз два`, each with the answer `1`. The student has marked the chapter as read and answered `Квіз один` correctly, through the API.
 
 **Steps:**
@@ -415,10 +429,10 @@ Tests of other areas already cover parts of this. A new chapter with only a titl
 
 | ID       | Priority | Scenario name                                | Page         | Button              | Confirm message                      | What is visible                          | Implemented |
 | -------- | -------- | -------------------------------------------- | ------------ | ------------------- | ------------------------------------ | ---------------------------------------- | ----------- |
-| E2E-1316 | P1       | Cancelling keeps the chapter                 | chapter page | `Видалити розділ`   | `Видалити розділ і його результати?` | the level 1 heading `Перший розділ`      |             |
-| E2E-1317 | P1       | Cancelling keeps the exercise                | chapter page | `Видалити вправу`   | `Видалити вправу та її результати?`  | the heading `Вправи (1)`                 |             |
-| E2E-1318 | P1       | Cancelling keeps the course file             | course page  | `Видалити файл`     | `Видалити material.txt?`             | the link `material.txt`                  |             |
-| E2E-1319 | P1       | Cancelling keeps the participant's enrolment | course page  | `Відкликати доступ` | `Відкликати доступ для <email>?`     | the heading `Учасники (1)` and `<email>` |             |
+| E2E-1316 | P1       | Cancelling keeps the chapter                 | chapter page | `Видалити розділ`   | `Видалити розділ і його результати?` | the level 1 heading `Перший розділ`      | yes         |
+| E2E-1317 | P1       | Cancelling keeps the exercise                | chapter page | `Видалити вправу`   | `Видалити вправу та її результати?`  | the heading `Вправи (1)`                 | yes         |
+| E2E-1318 | P1       | Cancelling keeps the course file             | course page  | `Видалити файл`     | `Видалити material.txt?`             | the link `material.txt`                  | yes         |
+| E2E-1319 | P1       | Cancelling keeps the participant's enrolment | course page  | `Відкликати доступ` | `Відкликати доступ для <email>?`     | the heading `Учасники (1)` and `<email>` | yes         |
 
 ### 7. Editing an exercise through the API
 
@@ -430,6 +444,7 @@ Tests of other areas already cover parts of this. A new chapter with only a titl
 #### 7.1. [API-1301] Changing an exercise resets every user's result for it, and only for it
 
 **Priority:** P1
+**Implemented:** yes
 **Setup:** a published course with one published chapter with a quiz (`quizExercise`, answer `1`) and a code exercise (`sumExercise`), created by the admin through the API. Two new students are enrolled: the test's `registeredStudent` and a second one, signed up with `guestApi`. The first one has marked the chapter as read, answered the quiz with `1` and sent a passed result of the code exercise. The second one and the admin have answered the quiz with `1`.
 
 **Steps:**
@@ -461,8 +476,8 @@ Tests of other areas already cover parts of this. A new chapter with only a titl
 
 | ID       | Priority | Scenario name                                              | Change to the quiz                                  | Implemented |
 | -------- | -------- | ---------------------------------------------------------- | --------------------------------------------------- | ----------- |
-| API-1361 | P2       | The same values keep the results                           | none                                                |             |
-| API-1362 | P2       | Outer spaces in the title and the options keep the results | `title` and every option with 2 spaces on each side |             |
+| API-1361 | P2       | The same values keep the results                           | none                                                | yes         |
+| API-1362 | P2       | Outer spaces in the title and the options keep the results | `title` and every option with 2 spaces on each side | yes         |
 
 #### 7.3. Any changed value resets the results (data-driven)
 
@@ -479,8 +494,8 @@ Tests of other areas already cover parts of this. A new chapter with only a titl
 
 | ID       | Priority | Scenario name                              | Change to the quiz                  | Implemented |
 | -------- | -------- | ------------------------------------------ | ----------------------------------- | ----------- |
-| API-1363 | P2       | A new title resets the results             | `title`: `Новий квіз`               |             |
-| API-1364 | P3       | Outer spaces in the task reset the results | `prompt` with 2 spaces on each side |             |
+| API-1363 | P2       | A new title resets the results             | `title`: `Новий квіз`               | yes         |
+| API-1364 | P3       | Outer spaces in the task reset the results | `prompt` with 2 spaces on each side | yes         |
 
 ### 8. Deleting through the API
 
@@ -491,6 +506,7 @@ Tests of other areas already cover parts of this. A new chapter with only a titl
 #### 8.1. [API-1302] Deleting a chapter removes its exercises and students' work, and nothing of another chapter
 
 **Priority:** P1
+**Implemented:** yes
 **Setup:** a published course with two published chapters A and B, created by the admin through the API, each with homework and a quiz (`quizExercise`, answer `1`). A new student is enrolled and, in each chapter, has marked it as read, answered the quiz with `1` and sent the homework `Відповідь студента`. `<submissionId>` is `submission.id` of A in the student's lesson response.
 
 **Steps:**
@@ -514,6 +530,7 @@ Tests of other areas already cover parts of this. A new chapter with only a titl
 #### 8.2. [API-1365] Deleting an exercise removes only it and its results
 
 **Priority:** P2
+**Implemented:** yes
 **Setup:** a published course with one published chapter with homework, a quiz A (`quizExercise`, answer `1`) and a quiz B (the same with the title `Другий квіз`), created by the admin through the API. A new student (`registeredStudent`) is enrolled and has marked the chapter as read, answered both quizzes with `1` and sent the homework `Відповідь студента`.
 
 **Steps:**
@@ -550,14 +567,14 @@ Tests of other areas already cover parts of this. A new chapter with only a titl
 
 | ID       | Priority | Scenario name                           | Endpoint    | Body                                 | Error                                           | Implemented |
 | -------- | -------- | --------------------------------------- | ----------- | ------------------------------------ | ----------------------------------------------- | ----------- |
-| API-1303 | P2       | Chapter order without one chapter       | `chapters`  | `{"ids":[<c2>,<c1>]}`                | `Порядок має містити всі елементи без повторів` |             |
-| API-1304 | P2       | Chapter order with a repeated chapter   | `chapters`  | `{"ids":[<c2>,<c2>,<c1>]}`           | `Порядок має містити всі елементи без повторів` |             |
-| API-1305 | P2       | Chapter order with an unknown ID        | `chapters`  | `{"ids":[<c3>,<c2>,<unknown>]}`      | `Порядок має містити всі елементи без повторів` |             |
-| API-1306 | P2       | Chapter order with one ID too many      | `chapters`  | `{"ids":[<c3>,<c2>,<c1>,<unknown>]}` | `Порядок має містити всі елементи без повторів` |             |
-| API-1307 | P2       | Exercise order without one exercise     | `exercises` | `{"ids":[<e2>,<e1>]}`                | `Порядок має містити всі елементи без повторів` |             |
-| API-1308 | P2       | Exercise order with a repeated exercise | `exercises` | `{"ids":[<e2>,<e2>,<e1>]}`           | `Порядок має містити всі елементи без повторів` |             |
-| API-1309 | P2       | Exercise order with an unknown ID       | `exercises` | `{"ids":[<e3>,<e2>,<unknown>]}`      | `Порядок має містити всі елементи без повторів` |             |
-| API-1310 | P3       | An order request needs the list of IDs  | `chapters`  | `{}`                                 | `Обов’язкове поле: ids` [Required field: ids]   |             |
+| API-1303 | P2       | Chapter order without one chapter       | `chapters`  | `{"ids":[<c2>,<c1>]}`                | `Порядок має містити всі елементи без повторів` | yes         |
+| API-1304 | P2       | Chapter order with a repeated chapter   | `chapters`  | `{"ids":[<c2>,<c2>,<c1>]}`           | `Порядок має містити всі елементи без повторів` | yes         |
+| API-1305 | P2       | Chapter order with an unknown ID        | `chapters`  | `{"ids":[<c3>,<c2>,<unknown>]}`      | `Порядок має містити всі елементи без повторів` | yes         |
+| API-1306 | P2       | Chapter order with one ID too many      | `chapters`  | `{"ids":[<c3>,<c2>,<c1>,<unknown>]}` | `Порядок має містити всі елементи без повторів` | yes         |
+| API-1307 | P2       | Exercise order without one exercise     | `exercises` | `{"ids":[<e2>,<e1>]}`                | `Порядок має містити всі елементи без повторів` | yes         |
+| API-1308 | P2       | Exercise order with a repeated exercise | `exercises` | `{"ids":[<e2>,<e2>,<e1>]}`           | `Порядок має містити всі елементи без повторів` | yes         |
+| API-1309 | P2       | Exercise order with an unknown ID       | `exercises` | `{"ids":[<e3>,<e2>,<unknown>]}`      | `Порядок має містити всі елементи без повторів` | yes         |
+| API-1310 | P3       | An order request needs the list of IDs  | `chapters`  | `{}`                                 | `Обов’язкове поле: ids` [Required field: ids]   | yes         |
 
 ### 10. Chapter field validation
 
@@ -583,22 +600,22 @@ Tests of other areas already cover parts of this. A new chapter with only a titl
 
 | ID       | Priority | Scenario name                             | Change to the base body                         | Error                                              | Implemented |
 | -------- | -------- | ----------------------------------------- | ----------------------------------------------- | -------------------------------------------------- | ----------- |
-| API-1311 | P2       | A `javascript:` video link is rejected    | `video_url`: `javascript:alert(1)`              | `Потрібне HTTP або HTTPS посилання`                |             |
-| API-1312 | P2       | An FTP video link is rejected             | `video_url`: `ftp://example.test/a.mp4`         | `Потрібне HTTP або HTTPS посилання`                |             |
-| API-1313 | P2       | A video link with a user name is rejected | `video_url`: `https://user@example.test/a.mp4`  | `Потрібне HTTP або HTTPS посилання`                |             |
-| API-1314 | P2       | A video link with a password is rejected  | `video_url`: `https://:pass@example.test/a.mp4` | `Потрібне HTTP або HTTPS посилання`                |             |
-| API-1315 | P2       | A relative video link is rejected         | `video_url`: `/a.mp4`                           | `Потрібне HTTP або HTTPS посилання`                |             |
-| API-1316 | P2       | A chapter needs a title                   | no `title`                                      | `Обов’язкове поле: title`                          |             |
-| API-1317 | P2       | Spaces around a chapter title don't count | `title`: `a` with 3 spaces on each side         | `Назва — щонайменше 2 символи`                     |             |
-| API-1318 | P2       | A chapter title over 180 characters       | `title`: 181 characters                         | `Не більше 180 символів: title`                    |             |
-| API-1319 | P2       | Notes over 60000 characters               | `notes`: 60001 characters                       | `Не більше 60000 символів: notes`                  |             |
-| API-1320 | P2       | A video link over 2000 characters         | `video_url`: an `https://` link of 2001         | `Не більше 2000 символів: video_url`               |             |
-| API-1321 | P2       | Homework over 10000 characters            | `homework`: 10001 characters                    | `Не більше 10000 символів: homework`               |             |
-| API-1322 | P2       | A chapter's `published` must be a boolean | `published`: `"true"`                           | `Потрібне значення true або false: published`      |             |
-| API-1323 | P3       | Notes that aren't a string                | `notes`: `null`                                 | `Потрібен текст: notes`                            |             |
-| API-1324 | P3       | A video link that isn't a string          | `video_url`: `5`                                | `Потрібен текст: video_url`                        |             |
-| API-1325 | P3       | Homework that isn't a string              | `homework`: `5`                                 | `Потрібен текст: homework`                         |             |
-| API-1326 | P3       | A chapter body that isn't an object       | the whole base body inside a JSON array         | `Потрібен JSON-об’єкт` [A JSON object is required] |             |
+| API-1311 | P2       | A `javascript:` video link is rejected    | `video_url`: `javascript:alert(1)`              | `Потрібне HTTP або HTTPS посилання`                | yes         |
+| API-1312 | P2       | An FTP video link is rejected             | `video_url`: `ftp://example.test/a.mp4`         | `Потрібне HTTP або HTTPS посилання`                | yes         |
+| API-1313 | P2       | A video link with a user name is rejected | `video_url`: `https://user@example.test/a.mp4`  | `Потрібне HTTP або HTTPS посилання`                | yes         |
+| API-1314 | P2       | A video link with a password is rejected  | `video_url`: `https://:pass@example.test/a.mp4` | `Потрібне HTTP або HTTPS посилання`                | yes         |
+| API-1315 | P2       | A relative video link is rejected         | `video_url`: `/a.mp4`                           | `Потрібне HTTP або HTTPS посилання`                | yes         |
+| API-1316 | P2       | A chapter needs a title                   | no `title`                                      | `Обов’язкове поле: title`                          | yes         |
+| API-1317 | P2       | Spaces around a chapter title don't count | `title`: `a` with 3 spaces on each side         | `Назва — щонайменше 2 символи`                     | yes         |
+| API-1318 | P2       | A chapter title over 180 characters       | `title`: 181 characters                         | `Не більше 180 символів: title`                    | yes         |
+| API-1319 | P2       | Notes over 60000 characters               | `notes`: 60001 characters                       | `Не більше 60000 символів: notes`                  | yes         |
+| API-1320 | P2       | A video link over 2000 characters         | `video_url`: an `https://` link of 2001         | `Не більше 2000 символів: video_url`               | yes         |
+| API-1321 | P2       | Homework over 10000 characters            | `homework`: 10001 characters                    | `Не більше 10000 символів: homework`               | yes         |
+| API-1322 | P2       | A chapter's `published` must be a boolean | `published`: `"true"`                           | `Потрібне значення true або false: published`      | yes         |
+| API-1323 | P3       | Notes that aren't a string                | `notes`: `null`                                 | `Потрібен текст: notes`                            | yes         |
+| API-1324 | P3       | A video link that isn't a string          | `video_url`: `5`                                | `Потрібен текст: video_url`                        | yes         |
+| API-1325 | P3       | Homework that isn't a string              | `homework`: `5`                                 | `Потрібен текст: homework`                         | yes         |
+| API-1326 | P3       | A chapter body that isn't an object       | the whole base body inside a JSON array         | `Потрібен JSON-об’єкт` [A JSON object is required] | yes         |
 
 #### 10.2. Valid chapter values are stored (data-driven)
 
@@ -613,10 +630,10 @@ Tests of other areas already cover parts of this. A new chapter with only a titl
 
 | ID       | Priority | Scenario name                           | Sent                                                                                                                                                                                            | Stored                                                                                        | Implemented |
 | -------- | -------- | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | ----------- |
-| API-1327 | P2       | An `http` video link is accepted        | `title`: `QA Chapter`, `video_url`: `http://example.test/a.mp4`                                                                                                                                 | `video_url` as sent                                                                           |             |
-| API-1328 | P3       | A scheme in capitals is accepted        | `title`: `QA Chapter`, `video_url`: `HTTPS://EXAMPLE.TEST/A.MP4`                                                                                                                                | `video_url` as sent                                                                           |             |
-| API-1329 | P3       | The shortest chapter gets the defaults  | only `title`: `Яя` with 2 spaces on each side                                                                                                                                                   | `title`: `Яя`; `notes`, `video_url` and `homework`: empty; `published: 0`                     |             |
-| API-1330 | P3       | The longest chapter values are accepted | `title`: 180 characters with 2 spaces on each side; `notes`: 60000 and `homework`: 10000 characters, the first and last are spaces; `video_url`: an `https://` link of 2000; `published: false` | `title` without the outer spaces; `notes`, `homework` and `video_url` as sent; `published: 0` |             |
+| API-1327 | P2       | An `http` video link is accepted        | `title`: `QA Chapter`, `video_url`: `http://example.test/a.mp4`                                                                                                                                 | `video_url` as sent                                                                           | yes         |
+| API-1328 | P3       | A scheme in capitals is accepted        | `title`: `QA Chapter`, `video_url`: `HTTPS://EXAMPLE.TEST/A.MP4`                                                                                                                                | `video_url` as sent                                                                           | yes         |
+| API-1329 | P3       | The shortest chapter gets the defaults  | only `title`: `Яя` with 2 spaces on each side                                                                                                                                                   | `title`: `Яя`; `notes`, `video_url` and `homework`: empty; `published: 0`                     | yes         |
+| API-1330 | P3       | The longest chapter values are accepted | `title`: 180 characters with 2 spaces on each side; `notes`: 60000 and `homework`: 10000 characters, the first and last are spaces; `video_url`: an `https://` link of 2000; `published: false` | `title` without the outer spaces; `notes`, `homework` and `video_url` as sent; `published: 0` | yes         |
 
 ### 11. Exercise field validation
 
@@ -642,32 +659,32 @@ Tests of other areas already cover parts of this. A new chapter with only a titl
 
 | ID       | Priority | Scenario name                         | Base   | Change                        | Error                                                | Implemented |
 | -------- | -------- | ------------------------------------- | ------ | ----------------------------- | ---------------------------------------------------- | ----------- |
-| API-1331 | P2       | A quiz with 1 option                  | `quiz` | `options`: `["a"]`            | `Додайте 2–8 варіантів і правильний номер відповіді` |             |
-| API-1332 | P2       | A quiz with 9 options                 | `quiz` | `options`: 9 strings          | `Додайте 2–8 варіантів і правильний номер відповіді` |             |
-| API-1333 | P2       | An answer that points at no option    | `quiz` | `answer`: `2`                 | `Додайте 2–8 варіантів і правильний номер відповіді` |             |
-| API-1334 | P2       | A JavaScript exercise without tests   | `code` | `tests`: `[]`                 | `Додайте хоча б один тест для solve(...args)`        |             |
-| API-1335 | P2       | A JavaScript exercise with 31 tests   | `code` | `tests`: 31 tests             | `Не більше 30 елементів: tests`                      |             |
-| API-1336 | P2       | A test with 11 inputs                 | `code` | `input`: 11 values            | `Не більше 10 елементів: tests.0.input`              |             |
-| API-1337 | P2       | An exercise title of 1 character      | `quiz` | `title`: `a`                  | `Назва — щонайменше 2 символи`                       |             |
-| API-1338 | P2       | An exercise title over 180 characters | `quiz` | `title`: 181 characters       | `Не більше 180 символів: title`                      |             |
-| API-1339 | P2       | An empty task                         | `quiz` | `prompt`: empty               | `Поле не може бути порожнім: prompt`                 |             |
-| API-1340 | P2       | A task over 10000 characters          | `quiz` | `prompt`: 10001 characters    | `Не більше 10000 символів: prompt`                   |             |
-| API-1341 | P2       | A blank option                        | `quiz` | `options`: `["a","  "]`       | `Поле не може бути порожнім: options.1`              |             |
-| API-1342 | P2       | An option over 1000 characters        | `quiz` | `options[1]`: 1001 characters | `Не більше 1000 символів: options.1`                 |             |
-| API-1343 | P2       | Starter code over 20000 characters    | `code` | `starter`: 20001 characters   | `Не більше 20000 символів: starter`                  |             |
-| API-1344 | P3       | 9 options of a JavaScript exercise    | `code` | `options`: 9 strings          | `Додайте 2–8 варіантів і правильний номер відповіді` |             |
-| API-1345 | P3       | A negative answer                     | `quiz` | `answer`: `-1`                | `Число має бути не менше 0: answer`                  |             |
-| API-1346 | P3       | An answer over 7                      | `quiz` | `answer`: `8`                 | `Число має бути не більше 7: answer`                 |             |
-| API-1347 | P3       | An answer that isn't a whole number   | `quiz` | `answer`: `0.5`               | `Потрібне ціле число: answer`                        |             |
-| API-1348 | P3       | An answer that isn't a number         | `quiz` | `answer`: `"0"`               | `Потрібне число: answer`                             |             |
-| API-1349 | P3       | An exercise without a type            | `quiz` | no `kind`                     | `Обов’язкове поле: kind`                             |             |
-| API-1350 | P3       | An unknown type                       | `quiz` | `kind`: `TEXT`                | `Потрібне одне зі значень QUIZ, CODE: kind`          |             |
-| API-1351 | P3       | Options that aren't a list            | `quiz` | `options`: `"a"`              | `Потрібен масив: options`                            |             |
-| API-1352 | P3       | Tests that aren't a list              | `code` | `tests`: `"x"`                | `Потрібен масив: tests`                              |             |
-| API-1353 | P3       | A test without `input`                | `code` | `tests`: `[{"expected":1}]`   | `Обов’язкове поле: tests.0.input`                    |             |
-| API-1354 | P3       | A test without `expected`             | `code` | `tests`: `[{"input":[]}]`     | `Обов’язкове поле: tests.0.expected`                 |             |
-| API-1359 | P3       | An option that isn't a string         | `quiz` | `options`: `[1,"b"]`          | `Потрібен текст: options.0`                          |             |
-| API-1360 | P3       | A test that isn't an object           | `code` | `tests`: `[5]`                | `Потрібен JSON-об’єкт: tests.0`                      |             |
+| API-1331 | P2       | A quiz with 1 option                  | `quiz` | `options`: `["a"]`            | `Додайте 2–8 варіантів і правильний номер відповіді` | yes         |
+| API-1332 | P2       | A quiz with 9 options                 | `quiz` | `options`: 9 strings          | `Додайте 2–8 варіантів і правильний номер відповіді` | yes         |
+| API-1333 | P2       | An answer that points at no option    | `quiz` | `answer`: `2`                 | `Додайте 2–8 варіантів і правильний номер відповіді` | yes         |
+| API-1334 | P2       | A JavaScript exercise without tests   | `code` | `tests`: `[]`                 | `Додайте хоча б один тест для solve(...args)`        | yes         |
+| API-1335 | P2       | A JavaScript exercise with 31 tests   | `code` | `tests`: 31 tests             | `Не більше 30 елементів: tests`                      | yes         |
+| API-1336 | P2       | A test with 11 inputs                 | `code` | `input`: 11 values            | `Не більше 10 елементів: tests.0.input`              | yes         |
+| API-1337 | P2       | An exercise title of 1 character      | `quiz` | `title`: `a`                  | `Назва — щонайменше 2 символи`                       | yes         |
+| API-1338 | P2       | An exercise title over 180 characters | `quiz` | `title`: 181 characters       | `Не більше 180 символів: title`                      | yes         |
+| API-1339 | P2       | An empty task                         | `quiz` | `prompt`: empty               | `Поле не може бути порожнім: prompt`                 | yes         |
+| API-1340 | P2       | A task over 10000 characters          | `quiz` | `prompt`: 10001 characters    | `Не більше 10000 символів: prompt`                   | yes         |
+| API-1341 | P2       | A blank option                        | `quiz` | `options`: `["a","  "]`       | `Поле не може бути порожнім: options.1`              | yes         |
+| API-1342 | P2       | An option over 1000 characters        | `quiz` | `options[1]`: 1001 characters | `Не більше 1000 символів: options.1`                 | yes         |
+| API-1343 | P2       | Starter code over 20000 characters    | `code` | `starter`: 20001 characters   | `Не більше 20000 символів: starter`                  | yes         |
+| API-1344 | P3       | 9 options of a JavaScript exercise    | `code` | `options`: 9 strings          | `Додайте 2–8 варіантів і правильний номер відповіді` | yes         |
+| API-1345 | P3       | A negative answer                     | `quiz` | `answer`: `-1`                | `Число має бути не менше 0: answer`                  | yes         |
+| API-1346 | P3       | An answer over 7                      | `quiz` | `answer`: `8`                 | `Число має бути не більше 7: answer`                 | yes         |
+| API-1347 | P3       | An answer that isn't a whole number   | `quiz` | `answer`: `0.5`               | `Потрібне ціле число: answer`                        | yes         |
+| API-1348 | P3       | An answer that isn't a number         | `quiz` | `answer`: `"0"`               | `Потрібне число: answer`                             | yes         |
+| API-1349 | P3       | An exercise without a type            | `quiz` | no `kind`                     | `Обов’язкове поле: kind`                             | yes         |
+| API-1350 | P3       | An unknown type                       | `quiz` | `kind`: `TEXT`                | `Потрібне одне зі значень QUIZ, CODE: kind`          | yes         |
+| API-1351 | P3       | Options that aren't a list            | `quiz` | `options`: `"a"`              | `Потрібен масив: options`                            | yes         |
+| API-1352 | P3       | Tests that aren't a list              | `code` | `tests`: `"x"`                | `Потрібен масив: tests`                              | yes         |
+| API-1353 | P3       | A test without `input`                | `code` | `tests`: `[{"expected":1}]`   | `Обов’язкове поле: tests.0.input`                    | yes         |
+| API-1354 | P3       | A test without `expected`             | `code` | `tests`: `[{"input":[]}]`     | `Обов’язкове поле: tests.0.expected`                 | yes         |
+| API-1359 | P3       | An option that isn't a string         | `quiz` | `options`: `[1,"b"]`          | `Потрібен текст: options.0`                          | yes         |
+| API-1360 | P3       | A test that isn't an object           | `code` | `tests`: `[5]`                | `Потрібен JSON-об’єкт: tests.0`                      | yes         |
 
 #### 11.2. Values at the limits are accepted (data-driven)
 
@@ -682,10 +699,10 @@ Tests of other areas already cover parts of this. A new chapter with only a titl
 
 | ID       | Priority | Scenario name                                | Sent                                                                                                                                   | Stored                                                                               | Implemented |
 | -------- | -------- | -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ----------- |
-| API-1355 | P2       | A quiz with 2 options and the shortest texts | base `quiz` with `title`: `Яя` with spaces around; `prompt`: `p`; `options`: `[" a ","b"]`; `answer`: `1`                              | `title`: `Яя`; `options`: `a`, `b`; `answer: 1`                                      |             |
-| API-1356 | P2       | A quiz with 8 options and the longest texts  | base `quiz` with `title`: 180 characters; `prompt`: 10000; 8 `options`, the first of 1000 characters with spaces around; `answer`: `7` | the title and the task as sent; 8 options, the first of 1000 characters; `answer: 7` |             |
-| API-1357 | P3       | The largest JavaScript exercise              | base `code` with `starter`: 20000 characters; 30 tests, each with 10 inputs                                                            | `starter` of 20000 characters; 30 tests with 10 inputs                               |             |
-| API-1358 | P3       | The smallest JavaScript exercise             | base `code` with `tests`: `[{"input":[],"expected":null}]`, without `starter`                                                          | `starter`: empty; the one test                                                       |             |
+| API-1355 | P2       | A quiz with 2 options and the shortest texts | base `quiz` with `title`: `Яя` with spaces around; `prompt`: `p`; `options`: `[" a ","b"]`; `answer`: `1`                              | `title`: `Яя`; `options`: `a`, `b`; `answer: 1`                                      | yes         |
+| API-1356 | P2       | A quiz with 8 options and the longest texts  | base `quiz` with `title`: 180 characters; `prompt`: 10000; 8 `options`, the first of 1000 characters with spaces around; `answer`: `7` | the title and the task as sent; 8 options, the first of 1000 characters; `answer: 7` | yes         |
+| API-1357 | P3       | The largest JavaScript exercise              | base `code` with `starter`: 20000 characters; 30 tests, each with 10 inputs                                                            | `starter` of 20000 characters; 30 tests with 10 inputs                               | yes         |
+| API-1358 | P3       | The smallest JavaScript exercise             | base `code` with `tests`: `[{"input":[],"expected":null}]`, without `starter`                                                          | `starter`: empty; the one test                                                       | yes         |
 
 ## Findings
 

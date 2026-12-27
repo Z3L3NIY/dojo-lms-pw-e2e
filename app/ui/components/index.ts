@@ -8,3 +8,6 @@ export { CourseForm } from "./CourseForm";
 export { ExerciseCard } from "./ExerciseCard";
 export { Header } from "./Header";
 export { HomeworkReview } from "./HomeworkReview";
+export { ExerciseEditor } from "./ExerciseEditor";
+export type { ExerciseFields } from "./ExerciseEditor";
+export { OrderList } from "./OrderList";

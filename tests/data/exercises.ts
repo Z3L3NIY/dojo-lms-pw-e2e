@@ -8,6 +8,10 @@ export const quizExercise = {
     answer: 1,
 } satisfies ExerciseData;
 
+/** `quizExercise` under another title. */
+export const namedQuiz = (title: string) =>
+    ({ ...quizExercise, title }) satisfies ExerciseData;
+
 /** `Сума` with one test: a single status line. */
 export const sumExercise = {
     title: "Сума",

@@ -62,6 +62,11 @@ export class LessonPageLocators extends BasePageLocators {
     readonly exercisesPanel: Locator = this.page
         .getByRole("main")
         .getByRole("tabpanel", { name: "Вправи" });
+    // One per exercise, in the page's order
+    readonly exerciseHeadings: Locator = this.exercisesPanel.getByRole(
+        "heading",
+        { level: 3 },
+    );
     readonly notesTab: Locator = this.tablist.getByRole("tab", {
         name: "Конспект",
         exact: true,

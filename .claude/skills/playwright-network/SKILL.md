@@ -100,23 +100,12 @@ prepare data with controllers: their requests aren't in it. Neither are those of
 
 ## Native confirm
 
-The action that accepts the confirm is in the `page-object-creator` skill ("Dialogs"). For the other cases:
+The action that accepts the confirm is in the `page-object-creator` skill ("Dialogs"). It also returns the confirm's
+text, which the spec checks.
 
-- **Cancelling** is a second action, such as `cancelDeleteCourse()`: the same code with `dialog.dismiss()`. The spec
-  then reloads the page and checks that the item is still there and that `apiRequests` is empty. The list matters: the
-  reload could cancel a request sent by mistake.
-- **The text** is returned by a second action around the normal one, and checked in the spec. The normal action must
-  accept or dismiss the confirm, or the click would hang.
-
-    ```typescript
-    /** Also returns the confirm's text, for tests that check it. */
-    async deleteCourseAndGetConfirmText(): Promise<string> {
-        const dialogPromise = this.page.waitForEvent("dialog");
-        await this.deleteCourse();
-        const dialog = await dialogPromise;
-        return dialog.message();
-    }
-    ```
+**Cancelling** is a second action, such as `cancelDeleteCourseAndGetConfirmText()`, that calls
+`dismissConfirmAndGetText` (`@utils`). The spec then checks that `apiRequests` is empty, reloads the page and checks that the
+item is still there. The list matters: the reload could cancel a request sent by mistake.
 
 ## Failed and slow requests
 

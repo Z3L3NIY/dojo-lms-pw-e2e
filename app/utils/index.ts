@@ -4,3 +4,4 @@ export type { ConsoleErrorRule } from "./console/consoleErrorRules";
 export { knownConsoleErrors } from "./console/knownConsoleErrors";
 export { cookieAttributes, setCookieHeaders } from "./cookies/setCookie";
 export { collectStatuses } from "./requests/collectStatuses";
+export { acceptConfirm, dismissConfirmAndGetText } from "./dialogs/confirm";
