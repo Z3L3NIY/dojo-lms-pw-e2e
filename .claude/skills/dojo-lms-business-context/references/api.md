@@ -87,15 +87,15 @@ There is no endpoint that lists users. Take a user's `id` from the sign-up or si
 
 Paths start with `/api/courses/:courseId/chapters`.
 
-| Request                                                 | Who             | Body                                               | Notes                                                                                                                 |
-| ------------------------------------------------------- | --------------- | -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `POST …`, `PATCH …/:chapterId`                          | admin           | `{title,notes,video_url,homework,published}`       | Only `title` is required. New chapters go last. `homework` of only whitespace is stored as `""`, other text unchanged |
-| `DELETE …/:chapterId`                                   | admin           | none                                               |                                                                                                                       |
-| `GET …/:chapterId`                                      | enrolled, admin | —                                                  | Player: `{chapter,course,chapters,exercises,read,submission}`. No quiz `answer`; `tests` are included                 |
-| `GET /api/admin/courses/:courseId/chapters/:chapterId`  | admin           | —                                                  | `{chapter,exercises}` with answers                                                                                    |
-| `POST …/reorder`, `POST …/:chapterId/exercises/reorder` | admin           | `{ids:[…]}`                                        | All IDs, once each; otherwise 400 `Порядок має містити всі елементи без повторів`                                     |
-| `POST …/:chapterId/exercises`, `PATCH …/exercises/:id`  | admin           | `{title,kind,prompt,options,answer,starter,tests}` | Required: `title`, `kind`, `prompt` (1–10 000). `starter` defaults to `""`. PATCH deletes all attempts at it          |
-| `DELETE …/:chapterId/exercises/:id`                     | admin           | none                                               | Missing: 404 `Вправу не знайдено`                                                                                     |
+| Request                                                 | Who             | Body                                               | Notes                                                                                                                                       |
+| ------------------------------------------------------- | --------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `POST …`, `PATCH …/:chapterId`                          | admin           | `{title,notes,video_url,homework,published}`       | Only `title` is required. New chapters go last. `homework` of only whitespace is stored as `""`, other text unchanged                       |
+| `DELETE …/:chapterId`                                   | admin           | none                                               | Also removes its exercises, read marks, attempts and homework. Repeating it: 404 `Розділ не знайдено`                                       |
+| `GET …/:chapterId`                                      | enrolled, admin | —                                                  | Player: `{chapter,course,chapters,exercises,read,submission}`. No quiz `answer`; `tests` are included                                       |
+| `GET /api/admin/courses/:courseId/chapters/:chapterId`  | admin           | —                                                  | `{chapter,exercises}` with answers                                                                                                          |
+| `POST …/reorder`, `POST …/:chapterId/exercises/reorder` | admin           | `{ids:[…]}`                                        | All IDs, once each; otherwise 400 `Порядок має містити всі елементи без повторів`                                                           |
+| `POST …/:chapterId/exercises`, `PATCH …/exercises/:id`  | admin           | `{title,kind,prompt,options,answer,starter,tests}` | Required: `title`, `kind`, `prompt` (1–10 000). `starter` defaults to `""`. PATCH deletes all attempts at it, even without changes (bug B8) |
+| `DELETE …/:chapterId/exercises/:id`                     | admin           | none                                               | Removes only it and its attempts. Missing: 404 `Вправу не знайдено`                                                                         |
 
 In player and admin responses, `options` and `tests` are **JSON strings**, not arrays.
 

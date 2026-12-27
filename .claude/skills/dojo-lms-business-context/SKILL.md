@@ -64,8 +64,9 @@ dashboard. Everything is stored in SQLite. There is no e-mail, payment, password
   most 99% until all are complete (199 of 200 is 99%). A course without published chapters is at 0%. Only at 100% does
   the badge change from `У процесі` [In progress] to `Завершено` [Completed].
 - **Progress can drop**: publishing another chapter or adding an exercise raises the bar, and undoing the read mark or
-  returning accepted homework makes a complete chapter incomplete again. Saving an exercise resets every student's
-  result for it, even when nothing was changed.
+  returning accepted homework makes a complete chapter incomplete again. Changing an exercise resets every user's
+  result for it. A save without changes should keep them, but resets them too
+  ([bug B8](references/known-issues.md)).
 - **A pass is permanent**: a wrong attempt after a right one keeps `✓ Виконано` [Done], but the wrong answer is what
   shows after a reload.
 - **Homework**: `PENDING` → `REVISION` (comment required) → resubmitted → `PENDING` (old comment cleared) → `ACCEPTED`.
@@ -86,7 +87,9 @@ dashboard. Everything is stored in SQLite. There is no e-mail, payment, password
   publishing again brings the course back with the same progress. A PATCH without `published` unpublishes.
 - **JavaScript exercises** run in the browser, not on the server. The server trusts the `passed` flag it receives. The
   docs call this intentional: it is not a bug.
-- **Deleting** a course removes its chapters, files and results. Deleting a user removes their sessions, enrolments,
+- **Deleting** a course removes its chapters, files and results. Deleting a chapter removes its exercises, read marks,
+  results and sent homework, whatever its status; deleting an exercise removes only it and its results. Progress is then
+  counted without them. Deleting a user removes their sessions, enrolments,
   progress and homework, and signs them out. Admins can't delete themselves (409).
 - **Sessions** last 7 days from the sign-in (cookie `dojo_session`, HttpOnly, SameSite=Lax), survive a reload and aren't
   extended by activity. Signing out ends only the current session, not those in other browsers.
@@ -121,8 +124,9 @@ Full list and confirmed app bugs: [known-issues.md](references/known-issues.md).
    use the cached session (`signedInAs`).
 3. **`Увійти` and `Зареєструватися` appear twice**: as a header link and as the form's button. Scope to `main` or use
    the role.
-4. **`Збережено` [Saved] is not always shown**: not after an upload, reorder, enrolment or delete. Wait for the changed
-   content instead.
+4. **`Збережено` [Saved] is not always shown**: not after an upload, enrolment or delete. After a reorder it appears in
+   the moved item's row, but only if the clicked button is still there, and is then part of the row's text. Wait for the
+   changed content instead.
 5. **`Завершено` appears twice in a dashboard card**: in the badge and in `Завершено розділів: X / Y`. Match the badge by
    its exact text.
 6. **Other open pages don't update**: after a review, the student sees the new status only after a reload.
