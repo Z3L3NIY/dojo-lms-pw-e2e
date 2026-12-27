@@ -1,6 +1,6 @@
 # Known issues and quirks
 
-Observed 2026-12-23; B2, Q10 and Q12 on 2026-12-25; B3 on 2026-12-26. **B** = confirmed app bug:
+Observed 2026-12-23; B2, Q10 and Q12 on 2026-12-25; B3 on 2026-12-26; B4 and B5 on 2026-12-27. **B** = confirmed app bug:
 contradicts the docs, and the user has confirmed it. **Q** = quirk: works as built, or the docs don't say what is
 right, but it breaks naive tests.
 
@@ -37,6 +37,24 @@ that line, so the comment swallows it (source).
 
 Expected (`exercises.md` §JavaScript-задача, `lms.md` §Результат перевірки вправ): `solve` is declared, so it is run and
 its results are shown. In all other tests, don't end the code with a `//` comment.
+
+## B4. The video player check looks at the whole URL, not only its path
+
+The app looks for `.mp4`, `.webm` or `.ogg` at the end of the URL or right before a `?` (source):
+
+- `https://video.example.test/a.mp4#t=5` gets no player, only the link `Відкрити відео →`.
+- `https://video.example.test/watch?file=a.mp4` gets a player.
+
+Expected (`lms.md` §Основні правила): only the URL's path counts, so the first one gets a player and the second doesn't.
+Both keep the link.
+
+## B5. Blank notes leave the tab `Конспект` empty
+
+Notes of only spaces, tabs or line breaks are saved unchanged, and the tab shows only the button
+`Позначити як прочитане`.
+
+Expected (`lms.md` §Вкладки розділу): such notes count as no notes, so the tab says `Конспект ще готується.` above the
+button.
 
 ## Q1. Extra `alert` on every page
 

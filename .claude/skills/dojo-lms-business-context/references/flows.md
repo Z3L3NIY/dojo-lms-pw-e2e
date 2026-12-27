@@ -118,18 +118,22 @@ can't leave a course themselves.
 
 ## Lesson
 
-`/learn/:courseId/:chapterId`. Link `← Моє навчання`; `complementary` with `h2` `Розділи` and links `1. <title>` (the
-current one has `aria-current="page"`); `article` with `h1` = chapter title and the tabs.
+`/learn/:courseId/:chapterId`. Link `← Моє навчання`; `complementary` with `h2` `Розділи` and links `1. <title>` (drafts
+only for the admin; only the current one has `aria-current="page"`); `article` with `h1` = chapter title and the tabs.
 
 - Tablist `Матеріали розділу`. `Конспект` is always there; `Відео`, `ДЗ` and `Вправи` only if the chapter has them. The
   selected tab isn't in the URL: a reload goes back to `Конспект`. Opening another tab discards unsent homework, code and
   quiz choices.
 - Tabs with the keyboard: the list is one Tab stop, on the open tab. Left/Right (wrap around), Home and End only move the
   focus; Enter or Space opens the tab and keeps the focus on it. Closed tabs have an empty hidden `tabpanel`.
-- `Конспект`: Markdown notes (`Конспект ще готується.` when empty), then button `Позначити як прочитане`. After it:
+- `Конспект`: Markdown notes (`Конспект ще готується.` when empty; whitespace only should count as empty,
+  see B5 in [known-issues.md](known-issues.md)), then button `Позначити як прочитане`, also without notes. After it:
   `✓ Конспект прочитано` and button `Скасувати позначку прочитання`, which undoes it.
-- Raw HTML in Markdown is shown as text, not executed. GitHub tables work.
-- `Відео`: link `Відкрити відео →` (new tab); URLs ending in mp4/webm/ogg also get a `<video>` player.
+- Raw HTML in Markdown is shown as text, not executed. `javascript:` links get an empty `href` and never run. GitHub
+  tables work. Headings keep their level, so `# …` adds a second `h1`.
+- `Відео`: link `Відкрити відео →` (new tab) for every video. A URL whose path ends in `.mp4`, `.webm` or `.ogg`, in any
+  letter case, also gets a `<video>` player. Wrong for some URLs with `#` or `?`: B4 in
+  [known-issues.md](known-issues.md).
 - Files: `h3` `Файли курсу` in the side block, only if there are any; links `<name> ↓` download the file under its
   original name.
 - Bottom links: `← Попередній розділ` (not in the first chapter), `Наступний розділ →`, and in the last chapter
