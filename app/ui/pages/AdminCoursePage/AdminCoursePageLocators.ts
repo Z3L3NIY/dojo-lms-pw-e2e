@@ -63,6 +63,18 @@ export class AdminCoursePageLocators extends BasePageLocators {
         { name: "Видалити файл" },
     );
 
+    readonly participantsSection: Locator = this.panels.filter({
+        has: this.page.getByRole("heading", { level: 2, name: /^Учасники/ }),
+    });
+    // One item = one ParticipantRow, built by the page's participantRow(email)
+    readonly participantItems: Locator =
+        this.participantsSection.getByRole("listitem");
+    // Of the add form: a row has a status or an alert only after its own revoke
+    readonly participantSavedStatus: Locator =
+        this.participantsSection.getByRole("status");
+    readonly participantError: Locator =
+        this.participantsSection.getByRole("alert");
+
     readonly studentEmailInput: Locator = this.page
         .getByRole("main")
         .getByRole("textbox", { name: "Email студента" });

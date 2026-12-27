@@ -5,6 +5,7 @@ import {
     CourseForm,
     HomeworkReview,
     OrderList,
+    ParticipantRow,
 } from "@components";
 import { acceptConfirm, dismissConfirmAndGetText } from "@utils";
 import { BasePage } from "../BasePage";
@@ -86,11 +87,47 @@ export class AdminCoursePage extends BasePage {
         );
     }
 
-    participantEmail(email: string): Locator {
-        return this.page
-            .getByRole("main")
-            .getByRole("listitem")
-            .getByText(email, { exact: true });
+    participantRow(email: string): ParticipantRow {
+        return new ParticipantRow(
+            this.locators.participantItems.filter({
+                has: this.page.getByText(email, { exact: true }),
+            }),
+        );
+    }
+
+    /** Adds a registered user by e-mail and waits until the server has saved it. */
+    async addStudent(courseId: string, email: string): Promise<void> {
+        const responsePromise = this.page.waitForResponse(
+            (response) =>
+                response.request().method() === "POST" &&
+                new URL(response.url()).pathname ===
+                    `/api/courses/${courseId}/students`,
+        );
+        await this.attemptAddStudent(email);
+        const response = await responsePromise;
+        expect(response.status(), await response.text()).toBe(200);
+    }
+
+    /** Only fills and submits, for an e-mail that the app rejects. */
+    async attemptAddStudent(email: string): Promise<void> {
+        await this.locators.studentEmailInput.fill(email);
+        await this.locators.addStudentButton.click();
+    }
+
+    /** Accepts the confirm of the participant's `Відкликати доступ` and returns its text. */
+    async revokeAccessAndGetConfirmText(
+        courseId: string,
+        email: string,
+    ): Promise<string> {
+        const { confirmText, response } = await acceptConfirm(
+            this.participantRow(email).locators.revokeAccessButton,
+            (answer) =>
+                answer.request().method() === "DELETE" &&
+                new URL(answer.url()).pathname ===
+                    `/api/courses/${courseId}/students`,
+        );
+        expect(response.status(), await response.text()).toBe(200);
+        return confirmText;
     }
 
     /** Expands `Новий розділ`. */

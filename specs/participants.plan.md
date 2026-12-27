@@ -18,6 +18,7 @@ Tests of other areas already cover parts of this. Dismissing the confirm of `В�
 #### 1.1. [E2E-1401] Admin adds a registered student by e-mail, and the student gets the course
 
 **Priority:** P1
+**Implemented:** yes
 **Setup:** a new student (`registeredStudent`), not enrolled, who looks at the result in a second browser (`openBrowserAs`).
 
 **Steps:**
@@ -52,12 +53,13 @@ Tests of other areas already cover parts of this. Dismissing the confirm of `В�
 
 | ID       | Priority | Scenario name                    | Value                                                             | Error                                                                        | Implemented |
 | -------- | -------- | -------------------------------- | ----------------------------------------------------------------- | ---------------------------------------------------------------------------- | ----------- |
-| E2E-1402 | P2       | Unknown e-mail can't be added    | an e-mail that nobody has registered (`unregisteredStudent`)      | `Користувача з таким email не знайдено` [No user with this e-mail was found] |             |
-| E2E-1403 | P2       | E-mail without a domain is wrong | `a@b` (valid for the browser, so the form sends it to the server) | `Вкажіть коректний email` [Enter a correct e-mail]                           |             |
+| E2E-1402 | P2       | Unknown e-mail can't be added    | an e-mail that nobody has registered (`unregisteredStudent`)      | `Користувача з таким email не знайдено` [No user with this e-mail was found] | yes         |
+| E2E-1403 | P2       | E-mail without a domain is wrong | `a@b` (valid for the browser, so the form sends it to the server) | `Вкажіть коректний email` [Enter a correct e-mail]                           | yes         |
 
 #### 1.3. [E2E-1404] Adding an existing participant again adds no second entry
 
 **Priority:** P3
+**Implemented:** yes
 **Setup:** a new student (`registeredStudent`), already added to the course by the admin through the API.
 **Notes:** the status `Збережено` shows that the request has finished: without it, the checks after the click would pass at once.
 
@@ -81,6 +83,7 @@ Tests of other areas already cover parts of this. Dismissing the confirm of `В�
 #### 2.1. [E2E-1405] Admin revokes access after the confirm, and the course closes for the student
 
 **Priority:** P1
+**Implemented:** yes
 **Setup:** the chapter has notes. Two new students, both added to the course by the admin. The first one (`registeredStudent`) looks at the result in a second browser (`openBrowserAs`).
 **Notes:** the 403 response in step 6 is logged as a console error in the student's browser.
 
@@ -112,6 +115,7 @@ Tests of other areas already cover parts of this. Dismissing the confirm of `В�
 #### 2.2. [E2E-1406] Admin reviews the homework of a removed student
 
 **Priority:** P2
+**Implemented:** yes
 **Setup:** the chapter has homework. A new student (`registeredStudent`), enrolled, sends `Робота до відкликання`, and then the admin revokes the access.
 
 **Steps:**
@@ -158,8 +162,8 @@ Tests of other areas already cover parts of this. Dismissing the confirm of `В�
 
 | ID       | Priority | Scenario name                                        | Request in the setup                                            | Implemented |
 | -------- | -------- | ---------------------------------------------------- | --------------------------------------------------------------- | ----------- |
-| E2E-1407 | P2       | Admin added by e-mail is a participant until revoked | `POST /api/courses/<courseId>/students` with the admin's e-mail |             |
-| E2E-1408 | P3       | Admin who enrolled is a participant until revoked    | `POST /api/courses/<courseId>/enroll`                           |             |
+| E2E-1407 | P2       | Admin added by e-mail is a participant until revoked | `POST /api/courses/<courseId>/students` with the admin's e-mail | yes         |
+| E2E-1408 | P3       | Admin who enrolled is a participant until revoked    | `POST /api/courses/<courseId>/enroll`                           | yes         |
 
 ### 4. Enrolling again after a revoke
 
@@ -170,6 +174,7 @@ Tests of other areas already cover parts of this. Dismissing the confirm of `В�
 #### 4.1. [E2E-1409] Removed student enrols again and finds the progress on the dashboard
 
 **Priority:** P1
+**Implemented:** yes
 **Setup:** a published course with the published chapters `Перший` and `Другий`, which have notes. The student is enrolled and marks `Перший` as read, then the admin revokes the access. All through the API.
 
 **Steps:**
@@ -196,6 +201,7 @@ Tests of other areas already cover parts of this. Dismissing the confirm of `В�
 #### 5.1. [API-1401] Revoking closes the lesson, progress, attempts, homework and files at once
 
 **Priority:** P1
+**Implemented:** yes
 **Setup:** the chapter has notes, homework and one quiz, and the course has one file.
 
 **Steps:**
@@ -224,12 +230,13 @@ Tests of other areas already cover parts of this. Dismissing the confirm of `В�
 
 | ID       | Priority | Scenario name                                       | Request                                                                     | Implemented |
 | -------- | -------- | --------------------------------------------------- | --------------------------------------------------------------------------- | ----------- |
-| API-1402 | P1       | Student who enrols again finds the old work         | `POST /api/courses/<courseId>/enroll` as the student                        |             |
-| API-1403 | P2       | Student whom the admin adds back finds the old work | `POST /api/courses/<courseId>/students` with the student's e-mail, as admin |             |
+| API-1402 | P1       | Student who enrols again finds the old work         | `POST /api/courses/<courseId>/enroll` as the student                        | yes         |
+| API-1403 | P2       | Student whom the admin adds back finds the old work | `POST /api/courses/<courseId>/students` with the student's e-mail, as admin | yes         |
 
 #### 5.3. [API-1404] Homework of a removed student can be reviewed, and the student sees the result after enrolling again
 
 **Priority:** P2
+**Implemented:** yes
 **Setup:** the chapter has homework. The student sends `Робота до відкликання`, the test reads the submission's ID, and then the admin revokes the access.
 
 **Steps:**
@@ -253,6 +260,7 @@ Tests of other areas already cover parts of this. Dismissing the confirm of `В�
 #### 6.1. [API-1405] Admin adds a student to a draft course, and the student gets it once it's published
 
 **Priority:** P2
+**Implemented:** yes
 **Setup:** a draft course with one published chapter.
 
 **Steps:**
@@ -276,16 +284,17 @@ Tests of other areas already cover parts of this. Dismissing the confirm of `В�
 
 | ID       | Priority | Scenario name                                | Method | Course     | Body                                             | Status | Error                                   | Implemented |
 | -------- | -------- | -------------------------------------------- | ------ | ---------- | ------------------------------------------------ | ------ | --------------------------------------- | ----------- |
-| API-1406 | P2       | Request without an e-mail is rejected        | POST   | own course | `{}`                                             | 400    | `Вкажіть коректний email`               |             |
-| API-1407 | P2       | Unknown e-mail can't be revoked              | DELETE | own course | `{"email":"<unknown>"}`                          | 404    | `Користувача з таким email не знайдено` |             |
-| API-1408 | P2       | Nobody can be added to an unknown course     | POST   | unknown ID | `{"email":"<email>"}`                            | 404    | `Курс не знайдено`                      |             |
-| API-1409 | P2       | Nobody can be revoked in an unknown course   | DELETE | unknown ID | `{"email":"<email>"}`                            | 404    | `Курс не знайдено`                      |             |
-| API-1410 | P3       | E-mail over 254 characters is an unknown one | POST   | own course | `{"email":"…"}`: 300 × `a`, then `@example.test` | 404    | `Користувача з таким email не знайдено` |             |
-| API-1412 | P3       | Spaces around the e-mail are rejected        | POST   | own course | `{"email":"  <email>  "}`: 2 spaces on each side | 400    | `Вкажіть коректний email`               |             |
+| API-1406 | P2       | Request without an e-mail is rejected        | POST   | own course | `{}`                                             | 400    | `Вкажіть коректний email`               | yes         |
+| API-1407 | P2       | Unknown e-mail can't be revoked              | DELETE | own course | `{"email":"<unknown>"}`                          | 404    | `Користувача з таким email не знайдено` | yes         |
+| API-1408 | P2       | Nobody can be added to an unknown course     | POST   | unknown ID | `{"email":"<email>"}`                            | 404    | `Курс не знайдено`                      | yes         |
+| API-1409 | P2       | Nobody can be revoked in an unknown course   | DELETE | unknown ID | `{"email":"<email>"}`                            | 404    | `Курс не знайдено`                      | yes         |
+| API-1410 | P3       | E-mail over 254 characters is an unknown one | POST   | own course | `{"email":"…"}`: 300 × `a`, then `@example.test` | 404    | `Користувача з таким email не знайдено` | yes         |
+| API-1412 | P3       | Spaces around the e-mail are rejected        | POST   | own course | `{"email":"  <email>  "}`: 2 spaces on each side | 400    | `Вкажіть коректний email`               | yes         |
 
 #### 6.3. [API-1411] E-mail in another letter case works for adding and revoking
 
 **Priority:** P2
+**Implemented:** yes
 **Setup:** a published course with one published chapter, and a new student who isn't enrolled.
 
 **Steps:**
@@ -302,6 +311,7 @@ Tests of other areas already cover parts of this. Dismissing the confirm of `В�
 #### 6.4. [API-1413] Revoking access twice is not an error
 
 **Priority:** P3
+**Implemented:** yes
 **Setup:** a published course with one published chapter, and a new student, enrolled.
 
 **Steps:**

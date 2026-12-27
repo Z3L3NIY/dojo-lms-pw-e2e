@@ -1,7 +1,12 @@
 export { createCategory, createCourseData, demoCourse } from "./courses";
 export { namedQuiz, quizExercise, sumExercise } from "./exercises";
 export { fileContent, textFile } from "./files";
-export { blankHomework, homeworkTask, workAnswer } from "./homework";
+export {
+    answerBeforeRevoke,
+    blankHomework,
+    homeworkTask,
+    workAnswer,
+} from "./homework";
 export { messages } from "./messages";
 export {
     createEmailOfLength,

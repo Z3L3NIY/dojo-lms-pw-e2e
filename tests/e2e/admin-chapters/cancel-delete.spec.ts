@@ -92,7 +92,7 @@ const cancelCases: CancelCase[] = [
         confirmText: ({ email }) => messages.revokeAccessConfirm(email),
         kept: ({ adminCoursePage, email }) => [
             adminCoursePage.participantsCount(1),
-            adminCoursePage.participantEmail(email),
+            adminCoursePage.participantRow(email).locators.email,
         ],
     },
 ];

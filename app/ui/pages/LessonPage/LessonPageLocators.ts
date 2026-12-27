@@ -35,6 +35,8 @@ export class LessonPageLocators extends BasePageLocators {
         name: "Позначити як прочитане",
         exact: true,
     });
+    // Why the read mark couldn't be changed
+    readonly readMarkError: Locator = this.notesPanel.getByRole("alert");
     readonly undoReadButton: Locator = this.notesPanel.getByRole("button", {
         name: "Скасувати позначку прочитання",
         exact: true,
