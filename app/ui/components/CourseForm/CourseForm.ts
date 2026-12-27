@@ -42,11 +42,16 @@ export class CourseForm extends BaseComponent {
     /** Fills in the new course's form and submits it. */
     async create(course: CourseData): Promise<void> {
         await this.fill(course);
-        await this.locators.createButton.click();
+        await this.clickCreate();
     }
 
     /** Submits a course's settings as they are filled. */
     async save(): Promise<void> {
         await this.locators.saveButton.click();
+    }
+
+    /** Only clicks, to send the new course's form as it is filled. */
+    async clickCreate(): Promise<void> {
+        await this.locators.createButton.click();
     }
 }

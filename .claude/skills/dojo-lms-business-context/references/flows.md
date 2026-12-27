@@ -4,21 +4,25 @@ Observed 2026-12-23, and again 2026-12-25 where fixes changed the app. Names are
 
 ## On every page
 
-- Skip link `До вмісту` (first Tab stop) → `#main`.
+- Skip link `До вмісту`: the first Tab stop, visible only while it has the focus. Enter on it moves past the header: the
+  next Tab goes to the first interactive element in `main`.
 - `banner` > `navigation` `Головна навігація`:
     - everyone: brand link (→ `/courses`), link `Курси`
     - guest: links `Увійти`, `Зареєструватися`
     - signed in: link `Моє навчання`, the user's name as plain text, button `Вийти`
     - admin: also link `Керування курсами`
-- At 390 px wide all header links stay visible (there is no menu button), but the user's name is hidden.
+- At 390 px wide all header links stay visible (there is no menu button), but the user's name is hidden. No page scrolls
+  sideways, except with very long words ([bug B19](known-issues.md)).
 - `<title>` is `Dojo LMS Lite` on every page. Identify pages by URL and `h1`.
 - Unknown route, or a missing or hidden course or chapter: HTTP 404, `h1` `Сторінку не знайдено`, link
   `Повернутися до курсів →`.
 - A page that fails on the server: `Не вдалося завантажити сторінку` with `Спробувати ще раз` (source). No known action
   leads to it.
 
-**Forms.** While a request runs, the button is disabled and reads `Зачекайте…` (source). An error appears as
-`role="alert"` inside the form. Success shows `role="status"` `Збережено`, if the form is still on the page. Saving
+**Forms.** While a request runs, the button is disabled and reads `Зачекайте…` (exercises: `Перевіряємо…`), and a second
+click or Enter sends nothing. Exceptions, all in [known issues](known-issues.md): the upload button keeps its text (B21),
+a form that opens another page enables its button too early (B18), and the focus is lost from the button (B20). An error
+appears as `role="alert"` inside the form. Success shows `role="status"` `Збережено`, if the form is still on the page. Saving
 sends JSON, then refreshes the page data without a reload. After an error the input, chosen file and code stay, and the
 button is enabled again. Without a response the error is `Помилка мережі`; see
 [Q10](known-issues.md#q10-some-errors-in-forms-arent-the-apps-own-text) for the exceptions.

@@ -83,13 +83,14 @@ through their `index.ts`, and these aliases exist: `@pages`, `@components`, `@ap
 - **`app/ui/pages/`** (`@pages`): page objects. Each page is a folder `<Name>Page/` with `<Name>Page.ts` (extends
   `BasePage`, sets a path-only `url`, holds actions and a public `readonly locators`), `<Name>PageLocators.ts` (extends
   `BasePageLocators`; `readonly` `Locator` field initializers only) and `index.ts`. `BasePage.ts` (owns `header`,
-  `abstract url`, shared `open()`, `reload()`, `goBack()`, `goForward()`) and `BasePageLocators.ts` are single files at the
+  `abstract url`, shared `open()`, `reload()`, `goBack()`, `goForward()`, keyboard and page-width methods) and `BasePageLocators.ts` are single files at the
   layer root. Pages with IDs in the route add methods such as `openById(id)`.
 - **`app/ui/components/`** (`@components`): reusable blocks, no suffix (`Header`, `CourseCard`), same folder layout. They
   are reached through pages (`signInPage.header.locators.signInLink`), never through fixtures. When and how to extract
   one: `page-object-creator` skill.
 - **`app/ui/modals/`** (`@modals`): created with the app's first real dialog. The native `window.confirm` before
-  deletes is handled inside the action with `acceptConfirm` or `dismissConfirmAndGetText` (`@utils`).
+  deletes is handled inside the action with `acceptConfirm`, `acceptConfirmOnly` (no response expected) or
+  `dismissConfirmAndGetText` (`@utils`).
 - Dependencies go pages → modals → components, never upward.
 - Import another layer through its alias (`import { env } from "@config"`), and files of the same layer by relative path
   (`./BaseController`, `../BasePage`), never through the layer's own alias.
@@ -104,7 +105,7 @@ through their `index.ts`, and these aliases exist: `@pages`, `@components`, `@ap
   (signed-in users, new students), `api.ts` (controllers per user), `cleanup.ts` (deletes a test's users and courses),
   `lessons.ts` (courses with their chapters, exercises and files, and the enrolled student), `progress.ts` (a student's work in
   a chapter and its review), `console.ts` (console errors), `network.ts` (the page's API requests, held answers,
-  the stubbed video host).
+  requests without an answer, the stubbed video host).
   **Register every new page object in `pages.ts` and every new controller in `api.ts`.**
   Details: `playwright-fixtures` skill.
 - **`tests/data/`** (`@data`): only data used by several areas or by API specs. `users.ts` has
@@ -124,8 +125,8 @@ through their `index.ts`, and these aliases exist: `@pages`, `@components`, `@ap
   counts: `E2E-0601` and `API-0601` are two different IDs in the same block. Blocks of 100 per area: sign-up 01xx,
   sign-in 02xx, sign-out 03xx, session 04xx, admin-courses 05xx, enrolment 06xx, access-control 07xx, exercises
   08xx, homework 09xx, completion 10xx, drafts 11xx, lesson 12xx, admin-chapters 13xx, participants 14xx, files
-  15xx, catalog 16xx, user-deletion 17xx, api-contract 18xx. A new area takes the next block that isn't in this list,
-  `tests/` or `specs/`; the generator adds it here, and adds the area's tag to the `area` options in
+  15xx, catalog 16xx, user-deletion 17xx, api-contract 18xx, interface 19xx. A new area takes the next block that isn't
+  in this list, `tests/` or `specs/`; the generator adds it here, and adds the area's tag to the `area` options in
   `.github/workflows/playwright.yml` once it has tests. IDs in the skills' and agents' examples are only illustrations. Never renumber. In data-driven tests, each
   row carries its own `testId`.
 - Put tags in the details argument: `{ tag: ["@e2e", "@sign-in"] }` (`@api` instead of `@e2e` for API specs), in

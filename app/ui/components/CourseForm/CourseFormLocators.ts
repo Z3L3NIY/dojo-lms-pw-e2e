@@ -25,4 +25,7 @@ export class CourseFormLocators extends BaseComponentLocators {
     });
     readonly savedStatus: Locator = this.root.getByRole("status");
     readonly errorMessage: Locator = this.root.getByRole("alert");
+
+    // The form's only button. No name: it reads `Зачекайте…` while the request runs
+    readonly submitButton: Locator = this.root.getByRole("button");
 }

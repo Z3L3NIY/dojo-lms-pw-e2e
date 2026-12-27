@@ -5,7 +5,12 @@ import type {
     CourseData,
     ExerciseData,
 } from "@api";
-import { createCategory, createCourseData, homeworkTask } from "@data";
+import {
+    createCategory,
+    createCourseData,
+    homeworkTask,
+    textFile,
+} from "@data";
 import { test as apiTest, type Api } from "./api";
 import { test as cleanupTest, type Cleanup } from "./cleanup";
 
@@ -48,12 +53,24 @@ export type SubmittedLesson = Lesson & {
     submissionId: string;
 };
 
+/** A course with the file `notes.txt` and the student's homework in its first chapter. */
+export type CourseWithWork<Chapters extends ChapterSetup[]> =
+    CreatedCourse<Chapters> & {
+        fileId: string;
+        submissionId: string;
+    };
+
 /** A published course and a draft one whose title starts with the published title. */
 export type CourseWithDraftTwin = {
     published: CreatedCourse<[]>;
     /** Titled `<title> чернетка`, with one published chapter. */
     draft: CreatedCourse<[ChapterSetup]>;
 };
+
+export type CreateCourseWithWork = <Chapters extends ChapterSetup[]>(
+    answer: string,
+    ...chapters: Chapters
+) => Promise<CourseWithWork<Chapters>>;
 
 type LessonFixtures = {
     /** Creates a published and a draft course, each with a category of its own. They're deleted after the test. */
@@ -76,6 +93,11 @@ type LessonFixtures = {
     createEnrolledCourse: <Chapters extends ChapterSetup[]>(
         ...chapters: Chapters
     ) => Promise<CreatedCourse<Chapters>>;
+    /**
+     * Like `createEnrolledCourse`, and the admin has uploaded `notes.txt`, and the student has sent the answer in
+     * the first chapter, which must have homework.
+     */
+    createCourseWithWork: CreateCourseWithWork;
     /**
      * Creates a published course with one published chapter and the exercises, and enrols the test's new student,
      * the same one as `studentApi` and `signedInStudent`. The course is deleted after the test.
@@ -210,6 +232,31 @@ export const test = mergeTests(apiTest, cleanupTest).extend<LessonFixtures>({
         await use((...chapters) =>
             buildEnrolledCourse(adminApi, studentApi, cleanup, chapters),
         );
+    },
+
+    createCourseWithWork: async (
+        { createEnrolledCourse, adminApi, studentApi },
+        use,
+    ) => {
+        await use(async (answer, ...chapters) => {
+            const course = await createEnrolledCourse(...chapters);
+            const { courseId } = course;
+            const [{ chapterId }] = course.chapters as [CreatedChapter];
+            const fileId = await adminApi.attachments.uploadAttachment(
+                courseId,
+                textFile("notes.txt"),
+            );
+            await studentApi.homework.submitHomework(
+                courseId,
+                chapterId,
+                answer,
+            );
+            const submissionId = await studentApi.chapters.getSubmissionId(
+                courseId,
+                chapterId,
+            );
+            return { ...course, fileId, submissionId };
+        });
     },
 
     createEnrolledLesson: async ({ adminApi, studentApi, cleanup }, use) => {

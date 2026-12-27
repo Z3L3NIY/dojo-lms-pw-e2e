@@ -12,6 +12,15 @@ export async function dismissConfirmAndGetText(
     return dialog.message();
 }
 
+/** Clicks the button and accepts the native confirm, for a request that may never get a response. */
+export async function acceptConfirmOnly(button: Locator): Promise<void> {
+    const page = button.page();
+    const dialogPromise = page.waitForEvent("dialog");
+    page.once("dialog", (dialog) => dialog.accept());
+    await button.click();
+    await dialogPromise;
+}
+
 /** Clicks the button, accepts the native confirm and waits for the response that follows. */
 export async function acceptConfirm(
     button: Locator,

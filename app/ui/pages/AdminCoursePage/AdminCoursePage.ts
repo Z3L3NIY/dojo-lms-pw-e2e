@@ -7,7 +7,11 @@ import {
     OrderList,
     ParticipantRow,
 } from "@components";
-import { acceptConfirm, dismissConfirmAndGetText } from "@utils";
+import {
+    acceptConfirm,
+    acceptConfirmOnly,
+    dismissConfirmAndGetText,
+} from "@utils";
 import { BasePage } from "../BasePage";
 import { AdminCoursePageLocators } from "./AdminCoursePageLocators";
 
@@ -102,8 +106,8 @@ export class AdminCoursePage extends BasePage {
      * Chooses the file and clicks `Додати файл`. It doesn't wait: the form rejects some files without sending them.
      */
     async addFile(file: AttachmentData): Promise<void> {
-        await this.locators.fileInput.setInputFiles(file);
-        await this.locators.addFileButton.click();
+        await this.chooseFile(file);
+        await this.clickAddFile();
     }
 
     /** `Учасники (<count>)`. */
@@ -139,8 +143,8 @@ export class AdminCoursePage extends BasePage {
 
     /** Only fills and submits, for an e-mail that the app rejects. */
     async attemptAddStudent(email: string): Promise<void> {
-        await this.locators.studentEmailInput.fill(email);
-        await this.locators.addStudentButton.click();
+        await this.enterStudentEmail(email);
+        await this.clickAddStudent();
     }
 
     /** Accepts the confirm of the participant's `Відкликати доступ` and returns its text. */
@@ -194,5 +198,41 @@ export class AdminCoursePage extends BasePage {
                 has: this.page.getByText(`${studentName} · ${chapterTitle} ·`),
             }),
         );
+    }
+
+    /** Only fills: nothing is sent. */
+    async enterStudentEmail(email: string): Promise<void> {
+        await this.locators.studentEmailInput.fill(email);
+    }
+
+    /** Only clicks `Додати учасника`. */
+    async clickAddStudent(): Promise<void> {
+        await this.locators.addStudentButton.click();
+    }
+
+    /** Only chooses the file: nothing is sent. */
+    async chooseFile(file: AttachmentData): Promise<void> {
+        await this.locators.fileInput.setInputFiles(file);
+    }
+
+    /** Only clicks `Додати файл`. */
+    async clickAddFile(): Promise<void> {
+        await this.locators.addFileButton.click();
+    }
+
+    // The three below accept the confirm without waiting for a response, which may never come
+
+    async attemptDeleteCourse(): Promise<void> {
+        await acceptConfirmOnly(this.locators.deleteCourseButton);
+    }
+
+    /** For a course with one file. */
+    async attemptDeleteFile(): Promise<void> {
+        await acceptConfirmOnly(this.locators.deleteFileButtons);
+    }
+
+    /** For a course with one participant. */
+    async attemptRevokeAccess(): Promise<void> {
+        await acceptConfirmOnly(this.locators.revokeAccessButtons);
     }
 }

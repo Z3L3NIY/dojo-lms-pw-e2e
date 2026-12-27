@@ -49,10 +49,6 @@ export class CoursePageLocators extends BasePageLocators {
     readonly noChaptersMessage: Locator = this.page
         .getByRole("main")
         .getByText("Розділи ще готуються.", { exact: true });
-    // The link of the 404 page
-    readonly backToCoursesLink: Locator = this.page
-        .getByRole("main")
-        .getByRole("link", { name: "Повернутися до курсів →" });
     readonly errorMessage: Locator = this.page
         .getByRole("main")
         .getByRole("alert");

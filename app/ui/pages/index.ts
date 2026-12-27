@@ -9,3 +9,4 @@ export { DashboardPage } from "./DashboardPage";
 export { LessonPage } from "./LessonPage";
 export { SignInPage } from "./SignInPage";
 export { SignUpPage } from "./SignUpPage";
+export { NotFoundPage } from "./NotFoundPage";

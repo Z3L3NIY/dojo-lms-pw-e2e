@@ -20,4 +20,6 @@ export class HomeworkReviewLocators extends BaseComponentLocators {
         name: "Зберегти перевірку",
     });
     readonly savedStatus: Locator = this.root.getByRole("status");
+
+    readonly errorMessage: Locator = this.root.getByRole("alert");
 }

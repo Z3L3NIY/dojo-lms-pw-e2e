@@ -23,4 +23,17 @@ export class AdminChapterPageLocators extends BasePageLocators {
     readonly deleteChapterButton: Locator = this.page
         .getByRole("main")
         .getByRole("button", { name: "Видалити розділ" });
+
+    // Why the chapter couldn't be deleted
+    readonly deleteChapterError: Locator = this.page
+        .getByRole("main")
+        // CSS: the block is a section without an accessible name
+        .locator("section.panel")
+        .filter({
+            has: this.page.getByRole("heading", {
+                level: 2,
+                name: "Видалення розділу",
+            }),
+        })
+        .getByRole("alert");
 }

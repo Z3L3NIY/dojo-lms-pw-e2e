@@ -70,4 +70,9 @@ export class CoursesPage extends BasePage {
             exact: true,
         });
     }
+
+    /** Opens `/`, which has no page of its own and redirects here. */
+    async openSiteRoot(): Promise<void> {
+        await this.page.goto("/");
+    }
 }

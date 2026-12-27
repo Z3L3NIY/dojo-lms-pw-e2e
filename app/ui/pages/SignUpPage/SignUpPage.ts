@@ -14,13 +14,7 @@ export class SignUpPage extends BasePage {
 
     /** Signs up a new student and returns the user's ID. */
     async signUp(student: SignUpData): Promise<string> {
-        const responsePromise = this.page.waitForResponse(isSignUp);
-        await this.attemptSignUp(student);
-        const response = await responsePromise;
-
-        expect(response.status(), await response.text()).toBe(201);
-        const { user } = (await response.json()) as { user: User };
-        return user.id;
+        return this.getUserIdAfter(() => this.attemptSignUp(student));
     }
 
     /**
@@ -38,14 +32,41 @@ export class SignUpPage extends BasePage {
     }
 
     /** Only fills in and submits the form, for input that the app rejects. */
-    async attemptSignUp({ name, email, password }: SignUpData): Promise<void> {
+    async attemptSignUp(student: SignUpData): Promise<void> {
+        await this.fillForm(student);
+        await this.submit();
+    }
+
+    /** Only fills: nothing is sent. */
+    async fillForm({ name, email, password }: SignUpData): Promise<void> {
         await this.locators.nameInput.fill(name);
         await this.locators.emailInput.fill(email);
         await this.locators.passwordInput.fill(password);
-        await this.locators.signUpButton.click();
+    }
+
+    /**
+     * Calls `send`, which makes the filled form's request go out, such as a click or the release of a held request,
+     * and returns the new user's ID.
+     */
+    async getUserIdAfter(send: () => unknown): Promise<string> {
+        const responsePromise = this.page.waitForResponse(isSignUp);
+        await send();
+        const response = await responsePromise;
+        expect(response.status(), await response.text()).toBe(201);
+        const { user } = (await response.json()) as { user: User };
+        return user.id;
     }
 
     async goToSignIn(): Promise<void> {
         await this.locators.signInLink.click();
+    }
+
+    /** Only clicks the form's button. */
+    async submit(): Promise<void> {
+        await this.locators.signUpButton.click();
+    }
+
+    async pressEnterInPassword(): Promise<void> {
+        await this.locators.passwordInput.press("Enter");
     }
 }

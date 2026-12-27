@@ -20,7 +20,12 @@ test.describe("Drafts in the catalog", () => {
         test(
             "[E2E-1101] A draft course isn't in the catalog and has no public page",
             { tag: ["@e2e", "@drafts"] },
-            async ({ createCourseWithDraftTwin, coursesPage, coursePage }) => {
+            async ({
+                createCourseWithDraftTwin,
+                coursesPage,
+                coursePage,
+                notFoundPage,
+            }) => {
                 const { published, draft } =
                     await test.step("Create a published and a draft course", () =>
                         createCourseWithDraftTwin());
@@ -47,7 +52,7 @@ test.describe("Drafts in the catalog", () => {
                         messages.pageNotFound,
                     );
                     await expect(
-                        coursePage.locators.backToCoursesLink,
+                        notFoundPage.locators.backToCoursesLink,
                     ).toBeVisible();
                     await expect(coursePage.pageText(draft.title)).toHaveCount(
                         0,

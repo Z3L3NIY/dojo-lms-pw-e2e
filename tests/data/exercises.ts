@@ -12,6 +12,13 @@ export const quizExercise = {
 export const namedQuiz = (title: string) =>
     ({ ...quizExercise, title }) satisfies ExerciseData;
 
+/** `quizExercise` with the options `Так` (right) and `Ні`. */
+export const yesNoQuiz = {
+    ...quizExercise,
+    options: ["Так", "Ні"],
+    answer: 0,
+} satisfies ExerciseData;
+
 /** `Сума` with one test: a single status line. */
 export const sumExercise = {
     title: "Сума",

@@ -1,6 +1,6 @@
 # Known issues and quirks
 
-Observed 2026-12-23; B2 and Q10 on 2026-12-25; B3 on 2026-12-26; B4 to B14 on 2026-12-27; B15 to B17 on
+Observed 2026-12-23; B2 and Q10 on 2026-12-25; B3 on 2026-12-26; B4 to B14 on 2026-12-27; B15 to B21 on
 2026-12-28. **B** = confirmed app bug:
 contradicts the docs, and the user has confirmed it. **Q** = quirk: works as built, or the docs don't say what is
 right, but it breaks naive tests.
@@ -149,6 +149,37 @@ Expected (`lms.md` §Метод і Content-Type): the session and access come be
 
 Expected (`lms.md` §Метод і Content-Type): 415 `Потрібен application/json`. The type must be exactly `application/json`,
 in lower case; only parameters after `;` may follow.
+
+## B18. A form that opens another page can be sent twice
+
+After the answer and before the next page opens, the button is active again, and the fields keep their values. In
+`Новий курс`, a second click then creates a second course.
+
+Expected (`lms.md` §Надсилання форм): the button stays inactive with `Зачекайте…` until the next page opens. This also
+applies to sign-up, sign-in, sign-out, a new chapter, and deleting a course or a chapter.
+
+## B19. Long words make pages scroll sideways on a phone
+
+At 390 px, a course title of 40 × `щ` makes the course page 729 px too wide, and a file name of 60 characters makes the
+lesson 70 px too wide. Chapter titles and categories do the same. Ordinary words of up to 20 letters fit, and so do file
+names of up to 50 characters in the lesson and 34 on the admin course page.
+
+Expected (`lms.md` §Навігація і доступність): long words wrap and don't widen the page. In other tests at phone width, use
+ordinary titles and short file names.
+
+## B20. The focus is lost after a button is pressed
+
+After Enter on `Позначити як прочитане` or `Перевірити відповідь`, the focus is on `body`, because the button is disabled
+while the request runs. The next Tab continues from the same place.
+
+Expected (`lms.md` §Надсилання форм): if the pressed button is still on the page when the action ends, it has the focus,
+even if its text has changed.
+
+## B21. The upload button doesn't show that it is busy
+
+While a file is uploaded, `Додати файл` is disabled but keeps its text.
+
+Expected (`lms.md` §Надсилання форм): it shows `Зачекайте…`, like every other form.
 
 ## Q1. Extra `alert` on every page
 

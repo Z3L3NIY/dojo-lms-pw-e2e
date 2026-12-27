@@ -33,7 +33,7 @@ app/ui/
       index.ts                  # exports Header only
     CourseCard/ ...
   pages/
-    BasePage.ts                 # owns the header; open, reload, goBack, goForward
+    BasePage.ts                 # owns the header; open, reload, goBack, goForward, keyboard and page width
     BasePageLocators.ts
     index.ts
     DashboardPage/

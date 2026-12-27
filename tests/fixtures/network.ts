@@ -8,11 +8,27 @@ type HeldResponses = {
     release: () => void;
 };
 
+type AbortedRequests = {
+    /** Lets all later requests through. */
+    restore: () => void;
+};
+
 type NetworkFixtures = {
     /** API requests sent by the test's page so far, such as `POST /api/auth/sign-up`. */
     apiRequests: string[];
-    /** Holds the answers to the test page's requests for this path until `release` is called. */
-    holdResponses: (pathname: string) => Promise<HeldResponses>;
+    /**
+     * Holds the answers to the test page's requests for this path, or for every path that matches the pattern, until
+     * `release` is called.
+     */
+    holdResponses: (pathname: string | RegExp) => Promise<HeldResponses>;
+    /**
+     * Gives the test page's requests with this method and path no response: they're aborted until `restore` is
+     * called.
+     */
+    abortRequests: (
+        method: "GET" | "POST" | "PATCH" | "DELETE",
+        pathname: string,
+    ) => Promise<AbortedRequests>;
     /**
      * Answers the requests to the video host with an empty body, so that no video is loaded: those of the test's
      * page, or of the given tab, such as another user's browser.
@@ -42,7 +58,10 @@ export const test = base.extend<NetworkFixtures>({
             });
 
             await page.route(
-                (url) => url.pathname === pathname,
+                (url) =>
+                    typeof pathname === "string"
+                        ? url.pathname === pathname
+                        : pathname.test(url.pathname),
                 async (route) => {
                     heldPaths.push(new URL(route.request().url()).pathname);
                     await released;
@@ -51,6 +70,29 @@ export const test = base.extend<NetworkFixtures>({
             );
 
             return { heldPaths, release };
+        });
+    },
+
+    abortRequests: async ({ page }, use) => {
+        await use(async (method, pathname) => {
+            let restored = false;
+
+            await page.route(
+                (url) => url.pathname === pathname,
+                async (route) => {
+                    if (!restored && route.request().method() === method) {
+                        await route.abort();
+                    } else {
+                        await route.fallback();
+                    }
+                },
+            );
+
+            return {
+                restore: () => {
+                    restored = true;
+                },
+            };
         });
     },
 

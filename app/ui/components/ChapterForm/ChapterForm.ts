@@ -42,11 +42,16 @@ export class ChapterForm extends BaseComponent {
     /** Fills in the new chapter's form and submits it. */
     async create(title: string, published: boolean): Promise<void> {
         await this.fill({ title, published });
-        await this.locators.createButton.click();
+        await this.clickCreate();
     }
 
     /** Submits a chapter's content as it is filled. */
     async save(): Promise<void> {
         await this.locators.saveButton.click();
+    }
+
+    /** Only clicks, to send the new chapter's form as it is filled. */
+    async clickCreate(): Promise<void> {
+        await this.locators.createButton.click();
     }
 }
