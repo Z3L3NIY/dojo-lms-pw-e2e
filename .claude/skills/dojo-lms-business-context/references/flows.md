@@ -134,8 +134,9 @@ only for the admin; only the current one has `aria-current="page"`); `article` w
 - `Відео`: link `Відкрити відео →` (new tab) for every video. A URL whose path ends in `.mp4`, `.webm` or `.ogg`, in any
   letter case, also gets a `<video>` player. Wrong for some URLs with `#` or `?`: B4 in
   [known-issues.md](known-issues.md).
-- Files: `h3` `Файли курсу` in the side block, only if there are any; links `<name> ↓` download the file under its
-  original name.
+- Files: `h3` `Файли курсу` in the side block, only if there are any; the same list in every published lesson. Links
+  `<name> ↓` download the file under its original name, except for bugs B9 and B10 in
+  [known-issues.md](known-issues.md). Sorted by name, by character code: `ONE.PNG`, `a-first.md`, `Конспект.txt`.
 - Bottom links: `← Попередній розділ` (not in the first chapter), `Наступний розділ →`, and in the last chapter
   `До результатів →` → `/dashboard`.
 - A page that was open when the student's access was revoked keeps its content. Actions on it aren't saved and show the
@@ -210,6 +211,7 @@ find them by heading. Without content, the lists of chapters and files are empty
   buttons move one place and save at once; students get the new order. The collapsed `Новий розділ` has only
   `Назва розділу`, `Опубліковано` and `Створити розділ` → opens the chapter's page.
 - `Матеріали курсу`: file input `Файл до 5 MB`, button `Додати файл`; each file has a link and `Видалити файл`.
+  The order is the same as in the lesson. After an upload the file appears and the field empties, without `Збережено`.
   Errors: `Дозволено PDF, TXT, MD, CSV, JSON, PNG, JPG, ZIP` from the server; `Файл має бути від 1 байта до 5 MB` at once,
   without a request, so don't wait for a response.
 - `Домашні роботи`: `Робіт на перевірку поки немає.` or collapsed rows `<name> · <chapter> · <status label>`. Inside:

@@ -129,8 +129,11 @@ player response (`submission.id`).
 
 `/api/courses/:courseId/attachments[/:fileId]`
 
-- `POST` (admin): multipart, field `file`, 1 byte to 5 MiB. Extensions: pdf, txt, md, csv, json, png, jpg, jpeg, zip.
-  Only the name is checked, not the content (source). Returns `201 {"id"}`.
+- `POST` (admin): multipart, field `file`, 1 byte to 5 MiB. Extensions: pdf, txt, md, csv, json, png, jpg, jpeg, zip,
+  in any letter case. Only the extension is checked, not the content, and a file named just `.txt` is accepted. Returns
+  `201 {"id"}`.
+- Names: `/` and `\` become `_`. A name over 180 characters is shortened and should keep its extension
+  ([bug B10](known-issues.md)). Names may repeat: each upload is a separate file and never replaces another.
 - Errors, all 400: `Оберіть файл` (no file in `file`, not a multipart form, a broken form, no body),
   `Файл має бути від 1 байта до 5 MB`, `Дозволено PDF, TXT, MD, CSV, JSON, PNG, JPG, ZIP`.
 - A body over 5 MiB + 8 KiB (5 251 072 bytes): 413 `Завеликий запит`. The server stops reading, so the client may get
@@ -138,6 +141,8 @@ player response (`submission.id`).
 - `GET` (enrolled, admin): `application/octet-stream`, `Content-Disposition: attachment; filename*=UTF-8''…`,
   `X-Content-Type-Options: nosniff`. Missing, or another course's: 404 `Файл не знайдено`.
 - `DELETE` (admin): unknown, already deleted, or another course's file (which is kept): 404 `Файл не знайдено`.
+- Unknown course: 404 `Курс не знайдено` for `GET`, `DELETE` and a `POST` with a file. A `POST` without a file gives
+  400 `Оберіть файл`.
 - No endpoint lists files: keep the ID from the upload.
 
 ## Field validation (400)
