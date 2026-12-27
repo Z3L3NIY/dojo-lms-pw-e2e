@@ -27,4 +27,10 @@ export abstract class BasePage {
         // Inside the app it's a client-side navigation: no `load` event follows
         await this.page.goBack({ waitUntil: "commit" });
     }
+
+    /** The browser's Forward button. */
+    async goForward(): Promise<void> {
+        // As in `goBack`
+        await this.page.goForward({ waitUntil: "commit" });
+    }
 }

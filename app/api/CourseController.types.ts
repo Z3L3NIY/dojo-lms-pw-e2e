@@ -6,6 +6,9 @@ export type CourseData = {
     published?: boolean;
 };
 
+/** The catalog's query parameters, in the order they're sent. A name can repeat. */
+export type CatalogQuery = [name: "q" | "category", value: string][];
+
 /** A course as the admin reads it. */
 export type AdminCourse = {
     id: string;

@@ -18,6 +18,7 @@ Tests of other areas already cover parts of this. A draft course isn't in the ca
 #### 1.1. [E2E-1601] A guest sees a published course's card and opens the course from it
 
 **Priority:** P1
+**Implemented:** yes
 **Setup:** the admin creates through the API a published course with a unique title, a unique category, a unique one-line plain-text description shorter than 160 characters, and two published chapters.
 
 **Steps:**
@@ -34,6 +35,7 @@ Tests of other areas already cover parts of this. A draft course isn't in the ca
 #### 1.2. [E2E-1612] The card shows the description without Markdown marks
 
 **Priority:** P3
+**Implemented:** yes
 **Possible bug:** B12, the card shows the description as entered
 **Setup:** the admin creates through the API a published course with a unique title and the description `## Про курс`, an empty line and `Вивчаємо **Playwright** з нуля. Дивіться [програму курсу](https://example.test/program) перед стартом.`
 
@@ -45,6 +47,7 @@ Tests of other areas already cover parts of this. A draft course isn't in the ca
 #### 1.3. [E2E-1613] The card of a course without a category shows `курс`
 
 **Priority:** P3
+**Implemented:** yes
 **Possible bug:** B13, the card shows `Навчання` [Learning]
 **Setup:** the admin creates through the API a published course with a unique title and an empty category.
 
@@ -56,6 +59,7 @@ Tests of other areas already cover parts of this. A draft course isn't in the ca
 #### 1.4. [E2E-1614] The card shows the first 160 characters of a long description
 
 **Priority:** P3
+**Implemented:** yes
 **Setup:** the admin creates through the API a published course with a unique title and a plain-text description of more than 160 characters, without Markdown. Characters 160 and 161 are letters of the same word.
 
 **Steps:**
@@ -72,6 +76,7 @@ Tests of other areas already cover parts of this. A draft course isn't in the ca
 #### 2.1. [E2E-1602] The admin's card also counts only published chapters
 
 **Priority:** P3
+**Implemented:** yes
 **Setup:** a published course with a unique title, one published chapter and one draft chapter, created through the API.
 
 **Steps:**
@@ -90,6 +95,7 @@ Tests of other areas already cover parts of this. A draft course isn't in the ca
 #### 3.1. [E2E-1603] Search finds a course by part of its title or description, in any letter case
 
 **Priority:** P1
+**Implemented:** yes
 **Setup:** course A with the title `Курс <m> Їжачок` and the description `Ґрунтовний опис <m>`; course B with the title `Курс <m> Борсук` and the description `Інший опис <m>`.
 
 **Steps:**
@@ -106,6 +112,7 @@ Tests of other areas already cover parts of this. A draft course isn't in the ca
 #### 3.2. [E2E-1604] The category filter shows only the courses of exactly that category
 
 **Priority:** P1
+**Implemented:** yes
 **Setup:** course A with the unique category `<category>`; course B with the category `<category>-2`.
 
 **Steps:**
@@ -122,6 +129,7 @@ Tests of other areas already cover parts of this. A draft course isn't in the ca
 #### 3.3. [E2E-1605] Search and category together narrow the list
 
 **Priority:** P2
+**Implemented:** yes
 **Setup:** two unique categories, neither containing `<m>`. Course A: title with `<m>`, first category. Course B: title without `<m>`, first category. Course C: title with `<m>`, second category.
 
 **Steps:**
@@ -137,6 +145,7 @@ Tests of other areas already cover parts of this. A draft course isn't in the ca
 #### 3.4. [E2E-1606] A search without results says that no courses were found
 
 **Priority:** P2
+**Implemented:** yes
 **Setup:** course A with a unique title.
 
 **Steps:**
@@ -159,6 +168,7 @@ Tests of other areas already cover parts of this. A draft course isn't in the ca
 #### 4.1. [E2E-1607] Back and Forward show the URL's filters in the fields
 
 **Priority:** P2
+**Implemented:** yes
 
 **Steps:**
 
@@ -183,6 +193,7 @@ Tests of other areas already cover parts of this. A draft course isn't in the ca
 #### 4.2. [E2E-1608] `Скинути` clears the applied search and category, and Back restores them
 
 **Priority:** P2
+**Implemented:** yes
 
 **Steps:**
 
@@ -199,6 +210,7 @@ Tests of other areas already cover parts of this. A draft course isn't in the ca
 #### 4.3. [E2E-1609] With repeated parameters the fields and the list use the first value
 
 **Priority:** P2
+**Implemented:** yes
 **Setup:** instead of the group's courses: A with a unique category and the unique description `<m1>`, B with another unique category and the unique description `<m2>`.
 
 **Steps:**
@@ -213,6 +225,7 @@ Tests of other areas already cover parts of this. A draft course isn't in the ca
 #### 4.4. [E2E-1610] `Скинути` also clears values that weren't submitted
 
 **Priority:** P3
+**Implemented:** yes
 
 **Steps:**
 
@@ -227,6 +240,7 @@ Tests of other areas already cover parts of this. A draft course isn't in the ca
 #### 4.5. [E2E-1611] A category that is no longer offered stays selected
 
 **Priority:** P3
+**Implemented:** yes
 **Possible bug:** B11, `Категорія` shows `Усі категорії` instead of the URL's category
 
 **Steps:**
@@ -253,6 +267,7 @@ Tests of other areas already cover parts of this. A draft course isn't in the ca
 #### 5.1. [API-1601] A guest reads a published course in the public list
 
 **Priority:** P1
+**Implemented:** yes
 **Setup:** a published course with a unique title, description and category, one published chapter and one draft chapter, created by the admin through the API.
 
 **Steps:**
@@ -264,6 +279,7 @@ Tests of other areas already cover parts of this. A draft course isn't in the ca
 #### 5.2. [API-1602] A guest reads a published course's details and chapter titles
 
 **Priority:** P1
+**Implemented:** yes
 **Setup:** a published course with a unique title, description and category, and the published chapters `Перший` and `Другий`, created in this order.
 
 **Steps:**
@@ -276,6 +292,7 @@ Tests of other areas already cover parts of this. A draft course isn't in the ca
 #### 5.3. [API-1603] An unknown course has no public details
 
 **Priority:** P2
+**Implemented:** yes
 
 **Steps:**
 
@@ -293,9 +310,9 @@ Tests of other areas already cover parts of this. A draft course isn't in the ca
 
 | ID       | Priority | Scenario name                                        | Sender                              | `enrolled` | Implemented |
 | -------- | -------- | ---------------------------------------------------- | ----------------------------------- | ---------- | ----------- |
-| API-1616 | P2       | A guest has no access to the lessons                 | guest                               | `false`    |             |
-| API-1617 | P2       | An enrolled student has access to the lessons        | new student, enrolled in the course | `true`     |             |
-| API-1618 | P2       | An admin has access to the lessons without enrolment | seeded admin                        | `true`     |             |
+| API-1616 | P2       | A guest has no access to the lessons                 | guest                               | `false`    | yes         |
+| API-1617 | P2       | An enrolled student has access to the lessons        | new student, enrolled in the course | `true`     | yes         |
+| API-1618 | P2       | An admin has access to the lessons without enrolment | seeded admin                        | `true`     | yes         |
 
 ### 6. Course search in the API
 
@@ -316,15 +333,16 @@ Tests of other areas already cover parts of this. A draft course isn't in the ca
 
 | ID       | Priority | Scenario name                                     | Title of A          | Description of A      | Title of B          | Description of B | Query                 | Implemented |
 | -------- | -------- | ------------------------------------------------- | ------------------- | --------------------- | ------------------- | ---------------- | --------------------- | ----------- |
-| API-1604 | P1       | Part of a Cyrillic title is found in another case | `Курс <m> Їжачок`   |                       | `Курс <m> Борсук`   |                  | `<M> ЇЖАЧОК`          |             |
-| API-1605 | P1       | Part of a description is found in another case    | `A <m>`             | `Ґрунтовний опис <m>` | `B <m>`             | `Інший опис <m>` | `ҐРУНТОВНИЙ ОПИС <M>` |             |
-| API-1606 | P2       | Latin letters are found in another case           | `<m> Playwright`    |                       | `<m> Cypress`       |                  | `<M> pLAYWRIGHT`      |             |
-| API-1607 | P2       | A percent sign is a normal character              | `<m> 100% практики` |                       | `<m> 1000 практики` |                  | `%`                   |             |
-| API-1608 | P2       | An underscore is a normal character               | `<m> snake_case`    |                       | `<m> snakeXcase`    |                  | `_`                   |             |
+| API-1604 | P1       | Part of a Cyrillic title is found in another case | `Курс <m> Їжачок`   |                       | `Курс <m> Борсук`   |                  | `<M> ЇЖАЧОК`          | yes         |
+| API-1605 | P1       | Part of a description is found in another case    | `A <m>`             | `Ґрунтовний опис <m>` | `B <m>`             | `Інший опис <m>` | `ҐРУНТОВНИЙ ОПИС <M>` | yes         |
+| API-1606 | P2       | Latin letters are found in another case           | `<m> Playwright`    |                       | `<m> Cypress`       |                  | `<M> pLAYWRIGHT`      | yes         |
+| API-1607 | P2       | A percent sign is a normal character              | `<m> 100% практики` |                       | `<m> 1000 практики` |                  | `%`                   | yes         |
+| API-1608 | P2       | An underscore is a normal character               | `<m> snake_case`    |                       | `<m> snakeXcase`    |                  | `_`                   | yes         |
 
 #### 6.2. [API-1615] Spaces around the search text are ignored
 
 **Priority:** P2
+**Implemented:** yes
 **Possible bug:** B14, the app searches for the spaces too
 **Setup:** course A with the title `Основи <m>`, course B with a title without `<m>`. Neither description contains `<m>`.
 
@@ -337,6 +355,7 @@ Tests of other areas already cover parts of this. A draft course isn't in the ca
 #### 6.3. [API-1609] A search without matches returns an empty list
 
 **Priority:** P3
+**Implemented:** yes
 
 **Steps:**
 
@@ -346,6 +365,7 @@ Tests of other areas already cover parts of this. A draft course isn't in the ca
 #### 6.4. [API-1610] The public list has no category filter
 
 **Priority:** P3
+**Implemented:** yes
 **Setup:** courses A and B with two different unique categories.
 
 **Steps:**
@@ -357,6 +377,7 @@ Tests of other areas already cover parts of this. A draft course isn't in the ca
 #### 6.5. [API-1619] A search with only spaces returns all courses
 
 **Priority:** P3
+**Implemented:** yes
 **Possible bug:** B14, the app searches for the spaces
 **Setup:** courses A and B. No title or description has three spaces in a row.
 
@@ -383,13 +404,14 @@ Tests of other areas already cover parts of this. A draft course isn't in the ca
 
 | ID       | Priority | Scenario name                                | Query                             | Listed                 | Not listed | Implemented |
 | -------- | -------- | -------------------------------------------- | --------------------------------- | ---------------------- | ---------- | ----------- |
-| API-1611 | P2       | A repeated category counts only once         | `category=<catA>&category=<catB>` | `<titleA>`             | `<titleB>` |             |
-| API-1612 | P2       | A repeated search text counts only once      | `q=<m1>&q=<m2>`                   | `<titleA>`             | `<titleB>` |             |
-| API-1613 | P3       | An empty first category means all categories | `category=&category=<catB>`       | `<titleA>`, `<titleB>` | none       |             |
+| API-1611 | P2       | A repeated category counts only once         | `category=<catA>&category=<catB>` | `<titleA>`             | `<titleB>` | yes         |
+| API-1612 | P2       | A repeated search text counts only once      | `q=<m1>&q=<m2>`                   | `<titleA>`             | `<titleB>` | yes         |
+| API-1613 | P3       | An empty first category means all categories | `category=&category=<catB>`       | `<titleA>`, `<titleB>` | none       | yes         |
 
 #### 7.2. [API-1614] The public list uses the first value of a repeated `q`
 
 **Priority:** P2
+**Implemented:** yes
 
 **Steps:**
 

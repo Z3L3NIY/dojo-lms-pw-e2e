@@ -1,6 +1,10 @@
 import type { APIResponse } from "@playwright/test";
 import { BaseController, type RequestOptions } from "./BaseController";
-import type { CourseData, CourseDetails } from "./CourseController.types";
+import type {
+    CatalogQuery,
+    CourseData,
+    CourseDetails,
+} from "./CourseController.types";
 
 export class CourseController extends BaseController {
     /** Returns the new course's ID. */
@@ -18,17 +22,24 @@ export class CourseController extends BaseController {
         return this.send("POST", "/api/courses", { data }, options);
     }
 
-    /** The public list of published courses, filtered by the search text. */
+    /** The public list of published courses. A string is the search text. */
     async getCoursesRequest(
-        query: string,
+        query: string | CatalogQuery,
         options?: RequestOptions,
     ): Promise<APIResponse> {
-        return this.send(
-            "GET",
-            "/api/courses",
-            { params: { q: query } },
-            options,
+        const params = new URLSearchParams(
+            typeof query === "string" ? [["q", query]] : query,
         );
+        return this.send("GET", "/api/courses", { params }, options);
+    }
+
+    /** Not the JSON API: the HTML document of the catalog page. */
+    async getCatalogPageHtmlRequest(
+        query: CatalogQuery,
+        options?: RequestOptions,
+    ): Promise<APIResponse> {
+        const params = new URLSearchParams(query);
+        return this.send("GET", "/courses", { params }, options);
     }
 
     async getCourse(courseId: string): Promise<CourseDetails> {

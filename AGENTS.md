@@ -83,7 +83,7 @@ through their `index.ts`, and these aliases exist: `@pages`, `@components`, `@ap
 - **`app/ui/pages/`** (`@pages`): page objects. Each page is a folder `<Name>Page/` with `<Name>Page.ts` (extends
   `BasePage`, sets a path-only `url`, holds actions and a public `readonly locators`), `<Name>PageLocators.ts` (extends
   `BasePageLocators`; `readonly` `Locator` field initializers only) and `index.ts`. `BasePage.ts` (owns `header`,
-  `abstract url`, shared `open()`, `reload()`, `goBack()`) and `BasePageLocators.ts` are single files at the
+  `abstract url`, shared `open()`, `reload()`, `goBack()`, `goForward()`) and `BasePageLocators.ts` are single files at the
   layer root. Pages with IDs in the route add methods such as `openById(id)`.
 - **`app/ui/components/`** (`@components`): reusable blocks, no suffix (`Header`, `CourseCard`), same folder layout. They
   are reached through pages (`signInPage.header.locators.signInLink`), never through fixtures. When and how to extract
@@ -124,9 +124,10 @@ through their `index.ts`, and these aliases exist: `@pages`, `@components`, `@ap
   counts: `E2E-0601` and `API-0601` are two different IDs in the same block. Blocks of 100 per area: sign-up 01xx,
   sign-in 02xx, sign-out 03xx, session 04xx, admin-courses 05xx, enrolment 06xx, access-control 07xx, exercises
   08xx, homework 09xx, completion 10xx, drafts 11xx, lesson 12xx, admin-chapters 13xx, participants 14xx, files
-  15xx. A new area takes the next block that isn't in this list, `tests/` or `specs/`; the generator adds it here,
-  and adds the area's tag to the `area` options in `.github/workflows/playwright.yml` once it has tests. IDs in the skills' and agents'
-  examples are only illustrations. Never renumber. In data-driven tests, each row carries its own `testId`.
+  15xx, catalog 16xx. A new area takes the next block that isn't in this list, `tests/` or `specs/`; the
+  generator adds it here, and adds the area's tag to the `area` options in `.github/workflows/playwright.yml` once it
+  has tests. IDs in the skills' and agents' examples are only illustrations. Never renumber. In data-driven tests, each
+  row carries its own `testId`.
 - Put tags in the details argument: `{ tag: ["@e2e", "@sign-in"] }` (`@api` instead of `@e2e` for API specs), in
   kebab case. Add `@smoke` or `@regression` only when the user asks.
 - Wrap each logical step in `test.step("...")`, using the plan's wording.
