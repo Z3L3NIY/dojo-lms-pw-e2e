@@ -6,6 +6,15 @@ export type CourseData = {
     published?: boolean;
 };
 
+/** A course as the admin reads it. */
+export type AdminCourse = {
+    id: string;
+    title: string;
+    description: string;
+    category: string;
+    published: 0 | 1;
+};
+
 /** The parts of a published course's public details that tests use. */
 export type CourseDetails = {
     /** Published chapters only, in the course's order. */

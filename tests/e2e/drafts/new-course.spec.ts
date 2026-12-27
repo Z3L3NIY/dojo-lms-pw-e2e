@@ -57,10 +57,10 @@ test.describe("A new course is a draft unless published", () => {
 
                 const courseId =
                     await test.step("Type the title in `Назва курсу`, set the checkbox as the table says, and click `Створити курс`", async () => {
-                        const id = await adminCoursesPage.createCourse(
+                        const id = await adminCoursesPage.createCourse({
                             title,
-                            row.published,
-                        );
+                            published: row.published,
+                        });
                         cleanup.addCourse(id);
                         await expect(page).toHaveURL(`/admin/courses/${id}`);
                         await expect(

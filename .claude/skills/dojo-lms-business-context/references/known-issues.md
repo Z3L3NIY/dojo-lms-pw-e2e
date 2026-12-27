@@ -1,6 +1,6 @@
 # Known issues and quirks
 
-Observed 2026-12-23; B2, Q10 and Q12 on 2026-12-25; B3 on 2026-12-26; B4 and B5 on 2026-12-27. **B** = confirmed app bug:
+Observed 2026-12-23; B2, Q10 and Q12 on 2026-12-25; B3 on 2026-12-26; B4, B5 and B6 on 2026-12-27. **B** = confirmed app bug:
 contradicts the docs, and the user has confirmed it. **Q** = quirk: works as built, or the docs don't say what is
 right, but it breaks naive tests.
 
@@ -55,6 +55,19 @@ Notes of only spaces, tabs or line breaks are saved unchanged, and the tab shows
 
 Expected (`lms.md` §Вкладки розділу): such notes count as no notes, so the tab says `Конспект ще готується.` above the
 button.
+
+## B6. The course forms cut long input without a message
+
+`Новий курс` and `Налаштування курсу` have `maxlength` (title 180, description 10 000, category 80). Longer input is cut
+to the limit without a message, and the form saves the cut value.
+
+Expected (`lms.md` §Керування курсами): the form shows the API's error text, and nothing is saved:
+
+- title: `Не більше 180 символів: title`
+- description: `Не більше 10000 символів: description`
+- category: `Не більше 80 символів: category`
+
+While the bug exists, a test of the create form creates a course: register it for cleanup.
 
 ## Q1. Extra `alert` on every page
 

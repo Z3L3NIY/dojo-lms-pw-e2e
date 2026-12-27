@@ -6,6 +6,12 @@ export class CourseFormLocators extends BaseComponentLocators {
     readonly titleInput: Locator = this.root.getByRole("textbox", {
         name: "Назва курсу",
     });
+    readonly descriptionInput: Locator = this.root.getByRole("textbox", {
+        name: "Опис курсу (Markdown)",
+    });
+    readonly categoryInput: Locator = this.root.getByRole("textbox", {
+        name: "Категорія",
+    });
     readonly publishedCheckbox: Locator = this.root.getByRole("checkbox", {
         name: "Опубліковано",
     });
@@ -13,4 +19,10 @@ export class CourseFormLocators extends BaseComponentLocators {
     readonly createButton: Locator = this.root.getByRole("button", {
         name: "Створити курс",
     });
+    // A course's settings only
+    readonly saveButton: Locator = this.root.getByRole("button", {
+        name: "Зберегти курс",
+    });
+    readonly savedStatus: Locator = this.root.getByRole("status");
+    readonly errorMessage: Locator = this.root.getByRole("alert");
 }

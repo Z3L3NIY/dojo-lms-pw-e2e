@@ -10,16 +10,18 @@ export class AdminCoursePageLocators extends BasePageLocators {
     readonly newChapterSummary: Locator = this.page
         .getByRole("main")
         .getByText("Новий розділ", { exact: true });
-    // CSS: the block is a section without an accessible name
-    readonly homeworkSection: Locator = this.page
+
+    // CSS: the blocks are sections without accessible names
+    private readonly panels: Locator = this.page
         .getByRole("main")
-        .locator("section.panel")
-        .filter({
-            has: this.page.getByRole("heading", {
-                level: 2,
-                name: "Домашні роботи",
-            }),
-        });
+        .locator("section.panel");
+
+    readonly homeworkSection: Locator = this.panels.filter({
+        has: this.page.getByRole("heading", {
+            level: 2,
+            name: "Домашні роботи",
+        }),
+    });
     readonly noHomeworkMessage: Locator = this.homeworkSection.getByText(
         "Робіт на перевірку поки немає.",
         { exact: true },
@@ -27,4 +29,51 @@ export class AdminCoursePageLocators extends BasePageLocators {
     readonly participantsHeading: Locator = this.page
         .getByRole("main")
         .getByRole("heading", { level: 2, name: /^Учасники/ });
+    readonly viewCourseLink: Locator = this.page
+        .getByRole("main")
+        .getByRole("link", { name: "Переглянути курс" });
+    readonly alerts: Locator = this.page.getByRole("main").getByRole("alert");
+
+    readonly chaptersSection: Locator = this.panels.filter({
+        has: this.page.getByRole("heading", {
+            level: 2,
+            name: "Розділи",
+            exact: true,
+        }),
+    });
+    readonly chapterItems: Locator = this.chaptersSection.getByRole("listitem");
+
+    readonly materialsSection: Locator = this.panels.filter({
+        has: this.page.getByRole("heading", {
+            level: 2,
+            name: "Матеріали курсу",
+        }),
+    });
+    readonly fileItems: Locator = this.materialsSection.getByRole("listitem");
+    readonly fileInput: Locator =
+        this.materialsSection.getByLabel("Файл до 5 MB");
+    readonly addFileButton: Locator = this.materialsSection.getByRole(
+        "button",
+        {
+            name: "Додати файл",
+        },
+    );
+    readonly deleteFileButtons: Locator = this.materialsSection.getByRole(
+        "button",
+        { name: "Видалити файл" },
+    );
+
+    readonly studentEmailInput: Locator = this.page
+        .getByRole("main")
+        .getByRole("textbox", { name: "Email студента" });
+    readonly addStudentButton: Locator = this.page
+        .getByRole("main")
+        .getByRole("button", { name: "Додати учасника" });
+    readonly revokeAccessButtons: Locator = this.page
+        .getByRole("main")
+        .getByRole("button", { name: "Відкликати доступ" });
+
+    readonly deleteCourseButton: Locator = this.page
+        .getByRole("main")
+        .getByRole("button", { name: "Видалити курс" });
 }

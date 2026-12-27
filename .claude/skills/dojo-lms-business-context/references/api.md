@@ -13,7 +13,8 @@ Observed 2026-12-23, and again 2026-12-25 where fixes changed the app, unless ma
 - Pages, API and static files all have `X-Content-Type-Options: nosniff`, `Referrer-Policy: same-origin` and
   `X-Frame-Options: SAMEORIGIN`. There is no CSP or HSTS header.
 - Creating returns `201 {"id"}`, updating `200 {"id"}`, every other action `200 {"ok":true}`, unless noted below.
-- `published` is sent as a boolean but returned as `0`/`1`.
+- `published` is sent as a boolean but returned as `0`/`1`. Convert it, and `options` and `tests` (returned as JSON
+  strings), before you send an object that you read back in a PATCH; otherwise 400.
 - **PATCH replaces the whole object**: fields you leave out are reset to defaults. `{title}` alone clears the
   description and category and **unpublishes** the course. This is documented.
 
@@ -75,9 +76,9 @@ There is no endpoint that lists users. Take a user's `id` from the sign-up or si
 | --------------------------------------------- | ------ | ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
 | `GET /api/courses?q=…`                        | anyone | —                                        | Array of published courses with `chapter_count`, `[]` without matches. No category parameter. If `q` is repeated, the first counts  |
 | `GET /api/courses/:id`                        | anyone | —                                        | `{course,enrolled,chapters:[{id,title}]}`; published chapters only. `enrolled` is always `true` for admins. Drafts: 404, admins too |
-| `GET /api/admin/courses[/:id]`                | admin  | —                                        | Array, or `{course,chapters}` with drafts and full fields                                                                           |
+| `GET /api/admin/courses[/:id]`                | admin  | —                                        | Array, newest first, or `{course,chapters}` with drafts and full fields                                                             |
 | `POST /api/courses`, `PATCH /api/courses/:id` | admin  | `{title,description,category,published}` | Only `title` is required                                                                                                            |
-| `DELETE /api/courses/:id`                     | admin  | none                                     | Repeating it: 404                                                                                                                   |
+| `DELETE /api/courses/:id`                     | admin  | none                                     | Also removes its chapters, exercises, files, enrolments, progress, attempts and homework. Repeating it: 404                         |
 | `POST /api/courses/:id/enroll`                | user   | none                                     | Repeating it: 200. Draft: 404                                                                                                       |
 | `POST /api/courses/:id/students`              | admin  | `{email}`                                | Works for drafts and admins; repeating it: 200. Unknown e-mail: 404 `Користувача з таким email не знайдено`                         |
 | `DELETE /api/courses/:id/students`            | admin  | `{email}` (JSON body required)           | 200 even if the user wasn't enrolled                                                                                                |
