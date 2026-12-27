@@ -18,6 +18,10 @@ export class LessonPageLocators extends BasePageLocators {
             }),
         });
     readonly chapterLinks: Locator = this.chapterNavigation.getByRole("link");
+    // No role or name tells the current link from the others
+    readonly currentChapterLink: Locator = this.chapterNavigation.locator(
+        '[aria-current="page"]',
+    );
     readonly nextChapterLink: Locator = this.page
         .getByRole("main")
         .getByRole("link", { name: "Наступний розділ →", exact: true });
@@ -39,25 +43,46 @@ export class LessonPageLocators extends BasePageLocators {
         "✓ Конспект прочитано",
         { exact: true },
     );
+    // Replaces the link to the next chapter in the last one
+    readonly resultsLink: Locator = this.page
+        .getByRole("main")
+        .getByRole("link", { name: "До результатів →", exact: true });
     // The header has a link `Моє навчання` too, without the arrow
     readonly dashboardLink: Locator = this.page
         .getByRole("main")
         .getByRole("link", { name: "← Моє навчання", exact: true });
-    readonly exercisesTab: Locator = this.page
+    readonly tablist: Locator = this.page
         .getByRole("main")
-        .getByRole("tablist", { name: "Матеріали розділу" })
-        .getByRole("tab", { name: "Вправи", exact: true });
+        .getByRole("tablist", { name: "Матеріали розділу" });
+    readonly tabs: Locator = this.tablist.getByRole("tab");
+    readonly exercisesTab: Locator = this.tablist.getByRole("tab", {
+        name: "Вправи",
+        exact: true,
+    });
     readonly exercisesPanel: Locator = this.page
         .getByRole("main")
         .getByRole("tabpanel", { name: "Вправи" });
-    readonly notesTab: Locator = this.page
+    readonly notesTab: Locator = this.tablist.getByRole("tab", {
+        name: "Конспект",
+        exact: true,
+    });
+    readonly homeworkTab: Locator = this.tablist.getByRole("tab", {
+        name: "ДЗ",
+        exact: true,
+    });
+    readonly videoTab: Locator = this.tablist.getByRole("tab", {
+        name: "Відео",
+        exact: true,
+    });
+    readonly videoPanel: Locator = this.page
         .getByRole("main")
-        .getByRole("tablist", { name: "Матеріали розділу" })
-        .getByRole("tab", { name: "Конспект", exact: true });
-    readonly homeworkTab: Locator = this.page
-        .getByRole("main")
-        .getByRole("tablist", { name: "Матеріали розділу" })
-        .getByRole("tab", { name: "ДЗ", exact: true });
+        .getByRole("tabpanel", { name: "Відео" });
+    // A video element has no role
+    readonly videoPlayer: Locator = this.videoPanel.locator("video");
+    readonly videoLink: Locator = this.videoPanel.getByRole("link", {
+        name: "Відкрити відео →",
+        exact: true,
+    });
     readonly homeworkPanel: Locator = this.page
         .getByRole("main")
         .getByRole("tabpanel", { name: "ДЗ" });
@@ -80,4 +105,22 @@ export class LessonPageLocators extends BasePageLocators {
         "✓ Домашнє завдання зараховано",
         { exact: true },
     );
+
+    // The formatted Markdown of the notes
+    readonly notesHeadings: Locator = this.notesPanel.getByRole("heading", {
+        level: 2,
+    });
+    readonly notesListItems: Locator = this.notesPanel.getByRole("listitem");
+    readonly notesBoldText: Locator = this.notesPanel.getByRole("strong");
+    readonly notesCode: Locator = this.notesPanel.getByRole("code");
+    readonly notesTable: Locator = this.notesPanel.getByRole("table");
+    readonly notesColumnHeaders: Locator =
+        this.notesTable.getByRole("columnheader");
+    readonly notesCells: Locator = this.notesTable.getByRole("cell");
+
+    // Elements that raw HTML would create: CSS, because they have no common role
+    readonly notesRawHtmlElements: Locator =
+        this.notesPanel.locator("script, img, b");
+    readonly homeworkRawHtmlElements: Locator =
+        this.homeworkPanel.locator("script, img, b");
 }

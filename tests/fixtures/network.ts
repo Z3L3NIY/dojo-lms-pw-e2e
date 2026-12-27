@@ -12,6 +12,8 @@ type NetworkFixtures = {
     apiRequests: string[];
     /** Holds the answers to the test page's requests for this path until `release` is called. */
     holdResponses: (pathname: string) => Promise<HeldResponses>;
+    /** Answers the test page's requests to the video host with an empty body, so that no video is loaded. */
+    stubVideoHost: () => Promise<void>;
 };
 
 export const test = base.extend<NetworkFixtures>({
@@ -45,6 +47,15 @@ export const test = base.extend<NetworkFixtures>({
             );
 
             return { heldPaths, release };
+        });
+    },
+
+    stubVideoHost: async ({ page }, use) => {
+        await use(async () => {
+            await page.route(
+                (url) => url.hostname === "video.example.test",
+                (route) => route.fulfill({ status: 200, body: "" }),
+            );
         });
     },
 });

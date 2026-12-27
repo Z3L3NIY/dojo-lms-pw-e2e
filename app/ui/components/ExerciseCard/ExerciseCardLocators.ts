@@ -11,6 +11,9 @@ export class ExerciseCardLocators extends BaseComponentLocators {
     // The card's only button. No name: it reads `Перевіряємо…` while the attempt runs
     readonly submitButton: Locator = this.root.getByRole("button");
 
+    // Elements that raw HTML in the prompt would create: CSS, because they have no common role
+    readonly rawHtmlElements: Locator = this.root.locator("script, img, b");
+
     // Quiz
     readonly answerGroup: Locator = this.root.getByRole("group", {
         name: "Оберіть відповідь",
