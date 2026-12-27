@@ -4,14 +4,17 @@ Observed 2026-12-23, and again 2026-12-25 where fixes changed the app, unless ma
 
 ## Conventions
 
-- Every method except GET and HEAD needs `Origin: <BASE_URL>`. JSON bodies need `Content-Type: application/json`; a
-  `charset` may follow.
+- Every method except GET and HEAD needs `Origin: <BASE_URL>`. JSON bodies need `Content-Type: application/json`,
+  exactly and in lower case; parameters such as `charset` may follow. [Bug B17](known-issues.md): any type that contains
+  this text is accepted.
 - HEAD works on every GET route: same access checks, status, `Content-Type` and `Content-Disposition`, always an
   empty body.
 - The session is the cookie `dojo_session`. Sign-in and sign-up set it.
-- Errors are `{"error": "<message>"}`. All responses except 405 and OPTIONS have `Cache-Control: private, no-store`.
+- Errors are `{"error": "<message>"}`. All responses except 405, OPTIONS and the 308 below have
+  `Cache-Control: private, no-store`.
 - Pages, API and static files all have `X-Content-Type-Options: nosniff`, `Referrer-Policy: same-origin` and
-  `X-Frame-Options: SAMEORIGIN`. There is no CSP or HSTS header.
+  `X-Frame-Options: SAMEORIGIN`. There is no CSP or HSTS header. Documented exception: the 308 that removes a trailing or
+  doubled slash (`/courses/`, `//courses`, `/api/health/`) has none of them.
 - Creating returns `201 {"id"}`, updating `200 {"id"}`, every other action `200 {"ok":true}`, unless noted below.
 - `published` is sent as a boolean but returned as `0`/`1`. Convert it, and `options` and `tests` (returned as JSON
   strings), before you send an object that you read back in a PATCH; otherwise 400.
@@ -23,30 +26,34 @@ Observed 2026-12-23, and again 2026-12-25 where fixes changed the app, unless ma
 
 Exceptions:
 
-- `homework`, `progress` and `attempt` check content type, size and JSON before the session, and `progress` also checks
-  `done`. A guest sending a bad body gets 400 or 415, not 401.
+- `homework`, `progress` and `attempt` check content type (415), size (413) and JSON (400) before the session and access,
+  and the fields after them. So a guest gets 400 for broken JSON, but 401 for a wrong field.
+  [Bug B16](known-issues.md): `progress` checks `done` before the session.
 - PATCH of a course, chapter or exercise checks the fields before that item: 400, not 404, for an unknown ID with an
   invalid title. Parents in the URL still come first (unknown course: 404).
 - `students`, `reviews` and `reorder` (only that `ids` is a list) check fields before any resource.
 - Uploads: Origin → 401 → 403 → 413 → 400 `Оберіть файл` → 404 → 400 size → 400 extension.
 - A wrong Origin gives 403 even on unknown routes.
+- Under some admin addresses rights are checked before the 404 for a method that the route lacks:
+  `POST /api/courses/:id` gives a guest 401, a student 403 and an admin 404.
 
 ## General errors
 
-| Status | When                                      | Message                         |
-| ------ | ----------------------------------------- | ------------------------------- |
-| 400    | broken or empty JSON body                 | `Некоректний JSON`              |
-| 401    | no session, or an invalid one             | `Увійдіть до облікового запису` |
-| 403    | missing or foreign `Origin`               | `Неприпустиме джерело запиту`   |
-| 403    | student on an admin route                 | `Потрібні права адміністратора` |
-| 403    | student not enrolled                      | `Спочатку запишіться на курс`   |
-| 404    | unknown route, or a method it lacks       | `Маршрут не знайдено`           |
-| 404    | missing or hidden course                  | `Курс не знайдено`              |
-| 404    | missing, hidden or other course's chapter | `Розділ не знайдено`            |
-| 405    | `PUT` on any `/api/…`, before all checks  | empty body                      |
-| 413    | JSON body over 128 KiB                    | `Завеликий запит`               |
-| 415    | not `application/json`                    | `Потрібен application/json`     |
-| 500    | unexpected server error (source)          | `Не вдалося виконати дію`       |
+| Status | When                                                                | Message                         |
+| ------ | ------------------------------------------------------------------- | ------------------------------- |
+| 400    | broken or empty JSON body                                           | `Некоректний JSON`              |
+| 400    | incomplete percent escape in the address (bug B15)                  | `Некоректна адреса`             |
+| 401    | no session, or an invalid one                                       | `Увійдіть до облікового запису` |
+| 403    | missing or foreign `Origin`                                         | `Неприпустиме джерело запиту`   |
+| 403    | student on an admin route                                           | `Потрібні права адміністратора` |
+| 403    | student not enrolled                                                | `Спочатку запишіться на курс`   |
+| 404    | unknown route, or a method it lacks                                 | `Маршрут не знайдено`           |
+| 404    | missing or hidden course                                            | `Курс не знайдено`              |
+| 404    | missing, hidden or other course's chapter                           | `Розділ не знайдено`            |
+| 405    | `PUT` on any `/api/…`, before all checks                            | empty body                      |
+| 413    | JSON body over 128 KiB (131072 bytes, not characters, are accepted) | `Завеликий запит`               |
+| 415    | not `application/json`                                              | `Потрібен application/json`     |
+| 500    | unexpected server error (source)                                    | `Не вдалося виконати дію`       |
 
 ## Accounts
 

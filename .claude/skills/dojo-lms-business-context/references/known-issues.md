@@ -1,6 +1,7 @@
 # Known issues and quirks
 
-Observed 2026-12-23; B2 and Q10 on 2026-12-25; B3 on 2026-12-26; B4 to B14 on 2026-12-27. **B** = confirmed app bug:
+Observed 2026-12-23; B2 and Q10 on 2026-12-25; B3 on 2026-12-26; B4 to B14 on 2026-12-27; B15 to B17 on
+2026-12-28. **B** = confirmed app bug:
 contradicts the docs, and the user has confirmed it. **Q** = quirk: works as built, or the docs don't say what is
 right, but it breaks naive tests.
 
@@ -126,6 +127,28 @@ Expected (`lms.md` §Картка курсу в каталозі): `курс`. T
 `q=Playwright%20` doesn't find a course whose title and description have no space after that word.
 
 Expected (`lms.md` §Фільтри каталогу): spaces at the start and end are ignored, and only spaces work like an empty `q`.
+
+## B15. An address with an incomplete percent escape gives 500
+
+`/courses/%E0%A4%A` and `/api/courses/%E0%A4%A` answer 500 `Internal Server Error` as plain text, without the security
+headers.
+
+Expected (`lms.md` §Метод і Content-Type, §Доступ до сторінок): 400 with the security headers. The API answers
+`{"error":"Некоректна адреса"}`, and the page shows `Некоректна адреса`.
+
+## B16. `progress` checks `done` before the session and access
+
+`POST …/progress` with `{"done":"yes"}` gives a guest and an unenrolled student 400. With a valid body they get 401 and
+403 as they should.
+
+Expected (`lms.md` §Метод і Content-Type): the session and access come before the fields, so 401 and 403.
+
+## B17. Any `Content-Type` that contains `application/json` is accepted
+
+`text/plain; x=application/json` and `application/jsonx` are read as JSON.
+
+Expected (`lms.md` §Метод і Content-Type): 415 `Потрібен application/json`. The type must be exactly `application/json`,
+in lower case; only parameters after `;` may follow.
 
 ## Q1. Extra `alert` on every page
 
