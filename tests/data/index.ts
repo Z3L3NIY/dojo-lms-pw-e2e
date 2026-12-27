@@ -1,4 +1,9 @@
-export { createCategory, createCourseData, demoCourse } from "./courses";
+export {
+    createCategory,
+    createCourseData,
+    createMarker,
+    demoCourse,
+} from "./courses";
 export { namedQuiz, quizExercise, sumExercise } from "./exercises";
 export { fileContent, fileOfSize, maxFileSize, textFile } from "./files";
 export {

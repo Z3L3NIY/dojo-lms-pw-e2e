@@ -5,4 +5,9 @@ import { CatalogCourseCardLocators } from "./CatalogCourseCardLocators";
 export class CatalogCourseCard extends BaseComponent {
     readonly locators: CatalogCourseCardLocators =
         new CatalogCourseCardLocators(this.root);
+
+    /** Follows the card's link to the course page. */
+    async openCourse(): Promise<void> {
+        await this.locators.openLink.click();
+    }
 }

@@ -78,13 +78,15 @@ Success opens `/dashboard`, whatever page the user came from.
 published courses), button `Знайти`, link `Скинути` (→ `/courses`). Filters are in the URL: `?q=…&category=…`.
 A category that only draft courses have isn't offered to anyone, admins included.
 
-- Each course is an `article`: category badge (`Навчання` when empty), `h2` with a link, the first 160 characters of the
-  description as plain text, `Розділів: N` (published chapters only), link `Відкрити →`.
+- Each course is an `article`: category badge (`курс` when empty, except for bug B13), `h2` with a link, the first 160
+  characters of the description as plain text without Markdown marks (except for bug B12), `Розділів: N` (published
+  chapters only), link `Відкрити →`. Both links open the course page. Bugs: [known-issues.md](known-issues.md).
 - Newest first, up to 200 (source). Drafts are never listed, not even for admins.
 - `q` matches part of the title or description, in any letter case, also Cyrillic. `%` and `_` are normal characters.
+  Spaces at the start and end are ignored, except for bug B14.
 - If a parameter is repeated, only its first value counts, even an empty one.
-- After `Знайти`, Back and Forward the fields show the URL's filters ([Q12](known-issues.md#q12-an-unknown-category-in-the-url-isnt-shown-in-the-filter)
-  is an exception). `Скинути` also clears values that weren't submitted.
+- After `Знайти`, Back and Forward the fields show the URL's filters (bug B11: not for a
+  category that is no longer offered). `Скинути` also clears values that weren't submitted.
 - Nothing found: `Курсів не знайдено. Спробуйте інший запит.`
 
 ## Course page and enrolment

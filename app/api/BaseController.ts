@@ -18,7 +18,8 @@ type RequestContent = {
     multipart?: NonNullable<
         Parameters<APIRequestContext["fetch"]>[1]
     >["multipart"];
-    params?: Record<string, string>;
+    /** `URLSearchParams` can repeat a name. */
+    params?: Record<string, string> | URLSearchParams;
 };
 
 // The app's documented JSON API. The session is the `dojo_session` cookie of the request context.

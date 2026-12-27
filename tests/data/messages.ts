@@ -34,6 +34,9 @@ export const messages = {
     // Participants
     userNotFound: "Користувача з таким email не знайдено",
 
+    // Catalog
+    noCoursesFound: "Курсів не знайдено. Спробуйте інший запит.",
+
     // Course content
     pageNotFound: "Сторінку не знайдено",
     courseNotFound: "Курс не знайдено",
