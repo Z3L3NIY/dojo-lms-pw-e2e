@@ -40,6 +40,9 @@ export const messages = {
     submissionNotFound: "Роботу не знайдено",
     incompleteOrder: "Порядок має містити всі елементи без повторів",
 
+    // Lesson
+    notesBeingPrepared: "Конспект ще готується.",
+
     // Homework
     answerRequired: "Додайте відповідь або посилання",
     answerTooLong: "Не більше 10000 символів: content",

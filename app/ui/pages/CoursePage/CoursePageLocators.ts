@@ -19,6 +19,9 @@ export class CoursePageLocators extends BasePageLocators {
     readonly descriptionBoldText: Locator =
         this.description.getByRole("strong");
     readonly descriptionLink: Locator = this.description.getByRole("link");
+    // Elements that raw HTML would create: CSS, because they have no common role
+    readonly descriptionRawHtmlElements: Locator =
+        this.description.locator("script, img, b");
     readonly signInToLearnLink: Locator = this.page
         .getByRole("main")
         .getByRole("link", { name: "Увійти для навчання" });
@@ -42,6 +45,10 @@ export class CoursePageLocators extends BasePageLocators {
     );
     // Every line, so that an unexpected one fails a check of the whole programme
     readonly programmeItems: Locator = this.programme.getByRole("listitem");
+    // Shown in the programme of a course without published chapters
+    readonly noChaptersMessage: Locator = this.page
+        .getByRole("main")
+        .getByText("Розділи ще готуються.", { exact: true });
     // The link of the 404 page
     readonly backToCoursesLink: Locator = this.page
         .getByRole("main")

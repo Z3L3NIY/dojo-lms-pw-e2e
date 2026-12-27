@@ -18,6 +18,7 @@ Tests of other areas already cover parts of this. Markdown formatting of the cou
 #### 1.1. [E2E-1201] Student reads notes formatted from Markdown
 
 **Priority:** P1
+**Implemented:** yes
 **Setup:** the chapter's notes are `## Підзаголовок`, a list with `- перший пункт` and `- другий пункт`, the paragraph `**Важливо:** тест.`, the paragraph `[Документація](https://playwright.dev)` the paragraph ``Команда `npm test`.`` and a table with the header row `| Дія | Клавіша |`, the row `| --- | --- |` and the row `| Вперед | Tab |`, separated by empty lines.
 
 **Steps:**
@@ -46,13 +47,14 @@ Tests of other areas already cover parts of this. Markdown formatting of the cou
 
 | ID       | Priority | Scenario name                                   | Tab        | Place                       | Implemented |
 | -------- | -------- | ----------------------------------------------- | ---------- | --------------------------- | ----------- |
-| E2E-1202 | P1       | Raw HTML in notes is shown as text              | `Конспект` | the tab panel               |             |
-| E2E-1203 | P1       | Raw HTML in a homework task is shown as text    | `ДЗ`       | the tab panel               |             |
-| E2E-1204 | P1       | Raw HTML in an exercise prompt is shown as text | `Вправи`   | the exercise card of `Квіз` |             |
+| E2E-1202 | P1       | Raw HTML in notes is shown as text              | `Конспект` | the tab panel               | yes         |
+| E2E-1203 | P1       | Raw HTML in a homework task is shown as text    | `ДЗ`       | the tab panel               | yes         |
+| E2E-1204 | P1       | Raw HTML in an exercise prompt is shown as text | `Вправи`   | the exercise card of `Квіз` | yes         |
 
 #### 1.3. [E2E-1205] A chapter without notes says that they are being prepared
 
 **Priority:** P3
+**Implemented:** yes
 **Setup:** the chapter has no notes, video, homework or exercises.
 
 **Steps:**
@@ -64,6 +66,7 @@ Tests of other areas already cover parts of this. Markdown formatting of the cou
 #### 1.4. [E2E-1225] A `javascript:` link in notes never runs
 
 **Priority:** P1
+**Implemented:** yes
 **Setup:** the chapter's notes are `[Посилання](javascript:void(document.title='XSS'))`.
 
 **Steps:**
@@ -77,6 +80,7 @@ Tests of other areas already cover parts of this. Markdown formatting of the cou
 #### 1.5. [E2E-1226] Blank notes count as no notes
 
 **Priority:** P3
+**Implemented:** yes
 **Possible bug:** B5, notes of only whitespace leave the tab `Конспект` empty
 **Setup:** the chapter's notes are a space, a line break, a tab and a space, and it has no other materials.
 
@@ -96,6 +100,7 @@ Tests of other areas already cover parts of this. Markdown formatting of the cou
 #### 2.1. [E2E-1206] Student marks a chapter as read and undoes it, and both survive a reload
 
 **Priority:** P1
+**Implemented:** yes
 **Setup:** `createEnrolledCourse` with the published chapters `Перший` and `Другий`.
 
 **Steps:**
@@ -139,11 +144,11 @@ Tests of other areas already cover parts of this. Markdown formatting of the cou
 
 | ID       | Priority | Scenario name                           | Materials                        | Tabs                                | Implemented |
 | -------- | -------- | --------------------------------------- | -------------------------------- | ----------------------------------- | ----------- |
-| E2E-1207 | P2       | A chapter with no materials has one tab | none                             | `Конспект`                          |             |
-| E2E-1208 | P2       | A video adds the video tab              | a video URL                      | `Конспект`, `Відео`                 |             |
-| E2E-1209 | P2       | Homework adds the homework tab          | homework                         | `Конспект`, `ДЗ`                    |             |
-| E2E-1210 | P2       | An exercise adds the exercises tab      | one quiz                         | `Конспект`, `Вправи`                |             |
-| E2E-1211 | P2       | All materials give four tabs in order   | a video URL, homework and a quiz | `Конспект`, `Відео`, `ДЗ`, `Вправи` |             |
+| E2E-1207 | P2       | A chapter with no materials has one tab | none                             | `Конспект`                          | yes         |
+| E2E-1208 | P2       | A video adds the video tab              | a video URL                      | `Конспект`, `Відео`                 | yes         |
+| E2E-1209 | P2       | Homework adds the homework tab          | homework                         | `Конспект`, `ДЗ`                    | yes         |
+| E2E-1210 | P2       | An exercise adds the exercises tab      | one quiz                         | `Конспект`, `Вправи`                | yes         |
+| E2E-1211 | P2       | All materials give four tabs in order   | a video URL, homework and a quiz | `Конспект`, `Відео`, `ДЗ`, `Вправи` | yes         |
 
 ### 4. Lesson tabs with the keyboard
 
@@ -155,6 +160,7 @@ Tests of other areas already cover parts of this. Markdown formatting of the cou
 #### 4.1. [E2E-1212] Arrow keys, Home and End move the focus without opening a tab
 
 **Priority:** P2
+**Implemented:** yes
 **Setup:** the chapter has a video URL, homework and a quiz, and no notes.
 
 **Steps:**
@@ -191,12 +197,13 @@ Tests of other areas already cover parts of this. Markdown formatting of the cou
 
 | ID       | Priority | Scenario name               | Key     | Implemented |
 | -------- | -------- | --------------------------- | ------- | ----------- |
-| E2E-1213 | P2       | Enter opens the focused tab | `Enter` |             |
-| E2E-1214 | P2       | Space opens the focused tab | `Space` |             |
+| E2E-1213 | P2       | Enter opens the focused tab | `Enter` | yes         |
+| E2E-1214 | P2       | Space opens the focused tab | `Space` | yes         |
 
 #### 4.3. [E2E-1215] Opening another tab discards unsent text, moving the focus doesn't
 
 **Priority:** P2
+**Implemented:** yes
 **Setup:** the chapter has homework `Здайте`, the quiz `Квіз` (options `Так` and `Ні`, answer 0) and a JavaScript exercise with the starter `function solve() {}`.
 
 **Steps:**
@@ -218,6 +225,7 @@ Tests of other areas already cover parts of this. Markdown formatting of the cou
 #### 4.4. [E2E-1216] Tab enters the tab list on the open tab and leaves it from any tab
 
 **Priority:** P3
+**Implemented:** yes
 **Setup:** the chapter has homework `Здайте` and no notes.
 
 **Steps:**
@@ -253,13 +261,14 @@ Tests of other areas already cover parts of this. Markdown formatting of the cou
 
 | ID       | Priority | Scenario name           | URL                                      | Implemented |
 | -------- | -------- | ----------------------- | ---------------------------------------- | ----------- |
-| E2E-1217 | P2       | MP4 link gets a player  | `https://video.example.test/lesson.mp4`  |             |
-| E2E-1218 | P2       | WebM link gets a player | `https://video.example.test/lesson.webm` |             |
-| E2E-1219 | P2       | Ogg link gets a player  | `https://video.example.test/lesson.ogg`  |             |
+| E2E-1217 | P2       | MP4 link gets a player  | `https://video.example.test/lesson.mp4`  | yes         |
+| E2E-1218 | P2       | WebM link gets a player | `https://video.example.test/lesson.webm` | yes         |
+| E2E-1219 | P2       | Ogg link gets a player  | `https://video.example.test/lesson.ogg`  | yes         |
 
 #### 5.2. [E2E-1220] Another video link gets no player, only a link to a new tab
 
 **Priority:** P2
+**Implemented:** yes
 **Setup:** `createEnrolledCourse` with one published chapter whose video URL is `https://video.example.test/watch?v=demo`.
 
 **Steps:**
@@ -271,6 +280,7 @@ Tests of other areas already cover parts of this. Markdown formatting of the cou
 #### 5.3. [E2E-1227] A direct link with a `#` part gets a player
 
 **Priority:** P2
+**Implemented:** yes
 **Possible bug:** B4, the player check looks at the whole URL, not only its path
 **Setup:** `createEnrolledCourse` with one published chapter whose video URL is `https://video.example.test/a.mp4#t=5`.
 
@@ -283,6 +293,7 @@ Tests of other areas already cover parts of this. Markdown formatting of the cou
 #### 5.4. [E2E-1228] A page link with a file name in the query gets no player
 
 **Priority:** P2
+**Implemented:** yes
 **Possible bug:** B4, the player check looks at the whole URL, not only its path
 **Setup:** `createEnrolledCourse` with one published chapter whose video URL is `https://video.example.test/watch?file=a.mp4`.
 
@@ -302,6 +313,7 @@ Tests of other areas already cover parts of this. Markdown formatting of the cou
 #### 6.1. [E2E-1221] Student opens a chapter from the chapter list
 
 **Priority:** P2
+**Implemented:** yes
 **Setup:** `createEnrolledCourse` with the published chapters `Перший` (notes `Конспект першого`, homework `Здайте`), `Другий` and `Третій` (notes `Конспект третього`).
 
 **Steps:**
@@ -324,6 +336,7 @@ Tests of other areas already cover parts of this. Markdown formatting of the cou
 #### 6.2. [E2E-1222] The last chapter leads to the results
 
 **Priority:** P2
+**Implemented:** yes
 **Setup:** `createEnrolledCourse` with the published chapters `Перший` and `Другий`.
 
 **Steps:**
@@ -345,6 +358,7 @@ Tests of other areas already cover parts of this. Markdown formatting of the cou
 #### 7.1. [E2E-1223] Raw HTML in a course description is shown as text
 
 **Priority:** P1
+**Implemented:** yes
 **Setup:** the admin creates through the API a published course with a unique title and the description `<html>`.
 
 **Steps:**
@@ -357,6 +371,7 @@ Tests of other areas already cover parts of this. Markdown formatting of the cou
 #### 7.2. [E2E-1224] A course without published chapters says that they are being prepared
 
 **Priority:** P3
+**Implemented:** yes
 **Setup:** `createCourse` with one draft chapter `Чернетка розділу`.
 
 **Steps:**
