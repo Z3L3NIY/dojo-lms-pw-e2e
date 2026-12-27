@@ -61,7 +61,7 @@ Exceptions:
 429 on sign-in and sign-up:
 
 - `Забагато спроб. Повторіть через 15 хвилин`: from the 21st request for one e-mail, in any letter case, within 15
-  minutes of the first. Sign-ups and successful sign-ins count; requests that get 400 don't, nor 403, 413 and 415 (docs only).
+  minutes of the first. Sign-ups and successful sign-ins count; requests that get 400 don't, nor 403, 413 and 415.
 - `Сервер зайнятий. Повторіть за кілька секунд`: when 2 other passwords are being checked. Of 4 parallel sign-ins, 2
   get it.
 

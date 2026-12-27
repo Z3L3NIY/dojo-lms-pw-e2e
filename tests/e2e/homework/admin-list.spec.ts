@@ -1,10 +1,5 @@
 // plan: specs/homework.plan.md
-import {
-    createCourseData,
-    createStudentCredentials,
-    homeworkTask,
-    seededUsers,
-} from "@data";
+import { createCourseData, homeworkTask, seededUsers } from "@data";
 import { expect, test } from "@fixtures";
 
 test.describe("Homework list on the admin course page", () => {
@@ -17,7 +12,7 @@ test.describe("Homework list on the admin course page", () => {
             adminApi,
             studentApi,
             registeredStudent,
-            openApiAs,
+            signUpAnotherStudent,
             cleanup,
             adminCoursePage,
         }) => {
@@ -39,26 +34,22 @@ test.describe("Homework list on the admin course page", () => {
                     const chapterA = await addChapter("Розділ А");
                     const chapterB = await addChapter("Розділ Б");
 
-                    const secondApi = await openApiAs();
-                    const secondStudent = await secondApi.users.signUp(
-                        createStudentCredentials(),
-                    );
-                    cleanup.addUser(secondStudent.id);
+                    const secondStudent = await signUpAnotherStudent();
 
                     await studentApi.enrolments.enrol(courseId);
-                    await secondApi.enrolments.enrol(courseId);
+                    await secondStudent.api.enrolments.enrol(courseId);
                     await studentApi.homework.submitHomework(
                         courseId,
                         chapterA,
                         firstAnswer,
                     );
-                    await secondApi.homework.submitHomework(
+                    await secondStudent.api.homework.submitHomework(
                         courseId,
                         chapterB,
                         secondAnswer,
                     );
                     const submissionId =
-                        await secondApi.chapters.getSubmissionId(
+                        await secondStudent.api.chapters.getSubmissionId(
                             courseId,
                             chapterB,
                         );

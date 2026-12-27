@@ -113,12 +113,13 @@ that through the arguments:
 
 Tests never write `new XController(...)`. `tests/fixtures/api.ts` provides all controllers per user:
 
-| Fixture           | Session                                                                                                          |
-| ----------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `adminApi`        | the seeded admin                                                                                                 |
-| `studentApi`      | the test's new student, the same one as `registeredStudent` and `signedInStudent`                                |
-| `guestApi`        | none at first; signing in or up gives it one                                                                     |
-| `openApiAs(user)` | another user, such as the seeded student; without an argument, another guest who can sign up as a second student |
+| Fixture                  | Session                                                                             |
+| ------------------------ | ----------------------------------------------------------------------------------- |
+| `adminApi`               | the seeded admin                                                                    |
+| `studentApi`             | the test's new student, the same one as `registeredStudent` and `signedInStudent`   |
+| `guestApi`               | none at first; signing in or up gives it one                                        |
+| `openApiAs(user)`        | another user, such as the seeded student; without an argument, another guest        |
+| `signUpAnotherStudent()` | a second new student: their user data, `password` and `api`; deleted after the test |
 
 ```typescript
 const courseId = await adminApi.courses.createCourse(course);

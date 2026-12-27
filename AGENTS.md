@@ -124,7 +124,7 @@ through their `index.ts`, and these aliases exist: `@pages`, `@components`, `@ap
   counts: `E2E-0601` and `API-0601` are two different IDs in the same block. Blocks of 100 per area: sign-up 01xx,
   sign-in 02xx, sign-out 03xx, session 04xx, admin-courses 05xx, enrolment 06xx, access-control 07xx, exercises
   08xx, homework 09xx, completion 10xx, drafts 11xx, lesson 12xx, admin-chapters 13xx, participants 14xx, files
-  15xx, catalog 16xx. A new area takes the next block that isn't in this list, `tests/` or `specs/`; the
+  15xx, catalog 16xx, user-deletion 17xx. A new area takes the next block that isn't in this list, `tests/` or `specs/`; the
   generator adds it here, and adds the area's tag to the `area` options in `.github/workflows/playwright.yml` once it
   has tests. IDs in the skills' and agents' examples are only illustrations. Never renumber. In data-driven tests, each
   row carries its own `testId`.

@@ -89,8 +89,9 @@ dashboard. Everything is stored in SQLite. There is no e-mail, payment, password
   docs call this intentional: it is not a bug.
 - **Deleting** a course removes its chapters, files and results. Deleting a chapter removes its exercises, read marks,
   results and sent homework, whatever its status; deleting an exercise removes only it and its results. Progress is then
-  counted without them. Deleting a user removes their sessions, enrolments,
-  progress and homework, and signs them out. Admins can't delete themselves (409).
+  counted without them. Deleting a user removes their sessions, enrolments, progress, attempts and homework, and signs
+  them out. Their e-mail is free again: signing up with it creates a new account with a new ID and none of the old data.
+  Admins can't delete themselves (409).
 - **Sessions** last 7 days from the sign-in (cookie `dojo_session`, HttpOnly, SameSite=Lax), survive a reload and aren't
   extended by activity. Signing out ends only the current session, not those in other browsers.
 
